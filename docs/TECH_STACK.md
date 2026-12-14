@@ -140,6 +140,7 @@ Phone → React (Vercel) + verse.json (static / CDN)
 | [`PROJECT_HANDOFF.md`](./PROJECT_HANDOFF.md) | Product, schema summary, API sketch |
 | [`TWO_PERSON_PHASE_PLAN.md`](./TWO_PERSON_PHASE_PLAN.md) | Vertical slices, S0–S4, phases 0–6 |
 | [`TECH_STACK.md`](./TECH_STACK.md) | This file — stack, deploy, observability |
+| [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) | Monorepo directory layout |
 | [`er-diagram.md`](./er-diagram.md) | ER Mermaid |
 | [`API_CONTRACT.md`](./API_CONTRACT.md) | Live API JSON shapes (create in Phase 0) |
 | [`GitaRecite-PRD.pdf`](./GitaRecite-PRD.pdf) | Simple product PRD for stakeholders |
