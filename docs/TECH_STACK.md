@@ -1,0 +1,207 @@
+# Gita Recite — Tech stack & architecture (locked)
+
+**Read with:** [`PROJECT_HANDOFF.md`](./PROJECT_HANDOFF.md) (product, schema), [`TWO_PERSON_PHASE_PLAN.md`](./TWO_PERSON_PHASE_PLAN.md) (slices), [`er-diagram.md`](./er-diagram.md)  
+**Updated:** Dec 2026 · PRD v1.3  
+
+This document is the **engineering stack reference** for the monorepo (`apps/web`, `services/api`, `tools/`, `docs/`). Product rules (Ask/Show, plans, trial) stay in the handoff and PRD.
+
+---
+
+## Architecture (v1)
+
+```text
+Phone → React (Vercel) + verse.json (static / CDN)
+     → FastAPI (modular monolith)
+          → PostgreSQL (plans, users, confusion_rows, …)
+          → Redis protocol (OTP, rate limits)
+          → SMS vendor
+          → Payment gateway (hosted checkout + webhooks)
+     → OpenTelemetry (OTLP) → Collector → Jaeger or SigNoz (traces)
+```
+
+---
+
+## Frontend
+
+| Piece | Choice |
+|-------|--------|
+| Framework | **React 19** + **Vite** + **TypeScript** (current GitaHelper app → `apps/web`) |
+| Host | **Vercel** (Hobby → production) |
+| Data | `verse.json` in `apps/web/public/data/` — Gita text on CDN; not in Postgres |
+| API client | `fetch` + **TanStack Query** → `VITE_API_URL` |
+| Auth storage | **Access token:** in-memory (short-lived). **Refresh:** `httpOnly`, `Secure`, `SameSite` cookie from API (preferred over localStorage). **`device_id`:** stable UUID in `localStorage` + request header |
+| CORS | `credentials: true` on client when using cookie refresh; API allows Vercel origins only |
+
+---
+
+## Backend
+
+| Piece | Choice |
+|-------|--------|
+| Language | **Python 3.12+** |
+| Framework | **FastAPI** |
+| Layout | **Modular monolith:** `auth`, `billing`, `entitlements`, `confusion`, `me`, `telemetry` |
+| ORM | **SQLAlchemy 2** |
+| Migrations | **Alembic** (one migration owner per week; rotate between devs) |
+| Validation / settings | **Pydantic** / **pydantic-settings** |
+| Server (dev) | **Uvicorn** |
+| Server (prod) | **Gunicorn** + Uvicorn workers |
+| Host | **Fly.io** or **Render** or **Railway** (prefer always-on for webhooks) |
+
+---
+
+## Database & cache
+
+| Piece | Choice |
+|-------|--------|
+| Primary DB | **PostgreSQL** |
+| Host (pick one for all envs) | **Supabase** (Postgres only — no Supabase Auth / PostgREST) · or **Neon** · or **Railway Postgres** |
+| Connections | Use provider **pooler** URL in prod; keep `pool_size × workers` under DB max connections |
+| Soft delete | `deleted` / `deleted_at` on every table; always filter `deleted = FALSE` |
+| Profile | `users.metadata` JSONB → exposed as `profile` on `GET /api/me` |
+| Hard śloka list | `confusion_rows` in Postgres only — never public JSON |
+| OTP / rate limits | **Redis protocol** — **Valkey** or **Redis OSS** (OSS-friendly); managed **Upstash** OK for free tier |
+| Python Redis client | **`redis`** (`redis.asyncio` for async routes); optional **`hiredis`** |
+| Login/logout history | Optional `auth_events` table |
+
+---
+
+## Auth
+
+| Piece | Choice |
+|-------|--------|
+| Login | **Phone + password** (daily); **OTP** for first verify / recovery |
+| Tokens | Short **access JWT** + **refresh** token hash in `user_sessions` |
+| Devices | **One active session** per user; revoke others on login |
+| Password hash | **bcrypt** or **argon2** |
+| SMS | **MSG91** / **2Factor** / **Twilio** — pick after delivery tests (India DLT/templates) |
+| Dev | `SMS_DRY_RUN=true` logs OTP; Redis OTP with TTL (e.g. 5 min) + rate limits |
+
+---
+
+## Payments
+
+| Piece | Choice |
+|-------|--------|
+| Gateway (v1) | **Cashfree** (handoff default): hosted checkout + webhooks → `subscriptions` + `payments` |
+| Spike (before lock) | If needed, compare **Razorpay** vs Cashfree in sandbox only (INR, UPI, monthly plans). **Stripe** deferred unless non-INR is required |
+| Pattern | Server creates checkout session; **never trust frontend success alone**; idempotent webhook handling |
+| Plans | **FREE** / **CHAPTERS** (Rs 20/mo) / **PRO** (Rs 50/mo) / **CONFUSION** (Rs 80/mo) |
+| Trial | Not a paid plan row — `users.trial_*` + entitlement union on `/api/me` |
+
+---
+
+## Product rules (encoded in API)
+
+| Rule | Where |
+|------|--------|
+| Entitlements | `plans` + `plan_features` + active `subscriptions` ∪ trial on `users` |
+| Trial | **3 days** — uvacha + numbering + **full** confusion within chapters **1–5**; single clock |
+| Confusion Ask | First **2 words** of **previous** śloka pada 1 or 2; list only via `POST /confusion/next` |
+| Show | Up to **7** ślokas by `verse_order`; free/trial **never** show chapter **6+** |
+| Teaser (Chapters/Pro) | ~**15–20%** hard rounds — **server decides**, not client |
+
+---
+
+## Observability & security (v1)
+
+| Piece | Choice |
+|-------|--------|
+| Logs | **Structured JSON** (`request_id`, `user_id`, `trace_id` when tracing enabled) |
+| Tracing | **OpenTelemetry** on FastAPI — instrument FastAPI, SQLAlchemy, HTTPX (SMS/gateway), optional Redis |
+| Export | **OTLP** → **OpenTelemetry Collector** → **Jaeger** or **SigNoz** (open source, large community) |
+| Metrics | Prometheus-compatible via Collector (optional v1) |
+| Errors | Optional **Sentry** (API + React) — does not replace OTel for latency/dependencies |
+| Secrets | Env vars on host / platform — never in git |
+| HTTPS | Everywhere |
+| Webhooks | Signature verify; replay-safe idempotent writes |
+| Rate limits | `send-otp`, login, `POST /confusion/next` (Redis-backed) |
+
+**S3 done when (phase plan):** A `/api/me` request shows a trace span through FastAPI → DB (and optionally Redis).
+
+---
+
+## Tooling & ops
+
+| Piece | Choice |
+|-------|--------|
+| Repo | **GitHub** monorepo |
+| Frontend CI | Vercel auto-deploy from `apps/web` |
+| Backend CI | **GitHub Actions** → Docker image → Fly / Render / Railway |
+| Confusion import | `tools/confusion_import/` — offline PDF/CSV → `confusion_rows` |
+| Branching | `slice/<name>`; small PRs; one vertical owner per week |
+
+---
+
+## Docs map
+
+| File | Contents |
+|------|----------|
+| [`PROJECT_HANDOFF.md`](./PROJECT_HANDOFF.md) | Product, schema summary, API sketch |
+| [`TWO_PERSON_PHASE_PLAN.md`](./TWO_PERSON_PHASE_PLAN.md) | Vertical slices, S0–S4, phases 0–6 |
+| [`TECH_STACK.md`](./TECH_STACK.md) | This file — stack, deploy, observability |
+| [`er-diagram.md`](./er-diagram.md) | ER Mermaid |
+| [`API_CONTRACT.md`](./API_CONTRACT.md) | Live API JSON shapes (create in Phase 0) |
+| [`GitaRecite-PRD.pdf`](./GitaRecite-PRD.pdf) | Simple product PRD for stakeholders |
+
+---
+
+## Free tier & deploy notes
+
+| Component | Notes |
+|-----------|--------|
+| **Vercel** | Web + `verse.json` — good free tier |
+| **Postgres** (Supabase/Neon) | Idle pause and connection limits — use pooler |
+| **Redis** (Upstash or small Valkey VM) | Low volume for OTP |
+| **API host** | Avoid **sleeping** free tiers for **payment webhooks**; use always-on small instance or accept cold-start risk on staging only |
+| **OTel** | Full Jaeger/SigNoz on **staging**; prod can start with Collector + one OSS backend or hosted OTLP |
+
+---
+
+## Vertical slices (full-stack ownership)
+
+Both developers do frontend and backend. Each **slice owner** ships **API + UI + `API_CONTRACT` updates** for that feature; partner works on a **different** slice (no overlapping 🔒 paths). Schema/migrations: **one owner per week**.
+
+| Slice | Owner delivers |
+|-------|----------------|
+| **Drill** | Pada 1/2/Both, Ask 2w, Show 7, ch 1–5 cap (`apps/web`) |
+| **Schema** | Alembic, seeds, `/health`, DB notes |
+| **Auth** | OTP, password, sessions, one device, auth screens |
+| **Account** | `/api/me`, trial, profile, feature gates |
+| **Billing** | Checkout, webhook, plans UI, sandbox E2E |
+| **Confusion** | Import, `next`/`show`, UI, teaser rules |
+| **Ship** | Deploy, CORS, rate limits, OTel, Vercel + API |
+
+Shared learning **S0–S4** (Redis OTP, SMS, Cashfree, OTel) — **pair** on staging.
+
+---
+
+## Environment variables (sketch)
+
+**Web (`apps/web/.env.example`)**
+
+```text
+VITE_API_URL=https://api-staging.example.com
+```
+
+**API (`services/api/.env.example`)**
+
+```text
+DATABASE_URL=postgresql+asyncpg://...
+REDIS_URL=redis://...
+JWT_SECRET=...
+SMS_DRY_RUN=true
+OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
+OTEL_SERVICE_NAME=gita-recite-api
+CASHFREE_*=...   # when billing slice starts
+```
+
+---
+
+## Out of scope v1
+
+Voice / auto scoring · Supabase Auth / client DB access · email-first login · microservices · public confusion export · shipping Gita text from API instead of static `verse.json`.
+
+---
+
+*End of TECH_STACK.md*

@@ -355,6 +355,7 @@ Do not edit their 🔒 paths. Follow PRD Ask/Show/plans/trial rules.
 | File | Contents |
 |------|----------|
 | `PROJECT_HANDOFF.md` | Product, stack, schema, API sketch |
+| `TECH_STACK.md` | Locked engineering stack, deploy, OTel, vertical slices |
 | `TWO_PERSON_PHASE_PLAN.md` | Per-phase Person A + B task lists |
 | `er-diagram.md` | ER Mermaid |
 | `GitaRecite-PRD.pdf` | Simple product PRD |

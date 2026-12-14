@@ -1,6 +1,6 @@
 # Gita Recite — Two-person phase plan (task lists)
 
-**Read with:** `docs/PROJECT_HANDOFF.md` (product, schema, stack), `docs/er-diagram.md`  
+**Read with:** `docs/PROJECT_HANDOFF.md` (product, schema), `docs/TECH_STACK.md` (stack, deploy, OTel), `docs/er-diagram.md`  
 **Audience:** Person A, Person B, Cursor agents  
 **Style:** Vertical slices — both do UI + backend; each phase lists **both** people’s tasks  
 
