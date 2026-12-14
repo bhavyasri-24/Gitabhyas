@@ -8,10 +8,10 @@
 
 ## 0. How to use this doc
 
-1. Create / open the **new monorepo** (suggested: `gita-recite` or `gita-abhyas`).
+1. Use GitHub repo **`gitabhyas`** (product name: Gita Recite).
 2. Put this file at `docs/PROJECT_HANDOFF.md`. Folders: **`frontend/`** + **`backend/`** — see [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md).
 3. Assign **Person A** and **Person B** to vertical checkpoints (no overlapping 🔒 files within a week).
-4. Shared learning items (**S0–S4**) — both run on staging together.
+4. Shared learning (**S0–S4**) — pair **locally**; production deploy on Render after **`main`** merge — see [`DEPLOY_CI.md`](./DEPLOY_CI.md).
 
 ---
 
@@ -99,8 +99,10 @@ Move into monorepo as `frontend/`.
 
 | Layer | Choice |
 |-------|--------|
-| Frontend | React + Vite + TypeScript → **Vercel** |
-| Backend | **Python** + **FastAPI** + Uvicorn → Railway / Render / Fly |
+| Frontend | React + Vite + TypeScript → **Render** (Static Site or Docker) |
+| Backend | **Python** + **FastAPI** + Uvicorn → **Render** (Docker) |
+| CI | **GitHub Actions** `ci.yml` — test/build on PR only |
+| CD | **Render** — deploy on push to **`main`** — see `docs/DEPLOY_CI.md` |
 | ORM | SQLAlchemy 2 + **Alembic** |
 | Database | **PostgreSQL on Supabase (DB only)** — no Supabase Auth / no browser PostgREST |
 | Cache | **Redis** (e.g. Upstash) — OTP + rate limits |
@@ -108,11 +110,11 @@ Move into monorepo as `frontend/`.
 | Payments | **Cashfree** (checkout + webhooks) |
 | Observability | Structured JSON logs + **OpenTelemetry** on FastAPI |
 | Gita text | `verse.json` on CDN with React |
-| Repo | New **monorepo**: `frontend/`, `backend/`, `tools/`, `docs/` — see [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) |
+| Repo | **`gitabhyas`**: `frontend/`, `backend/`, `tools/`, `docs/` — see [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) |
 
 ```text
-Phone → React (Vercel) + verse.json
-     → FastAPI
+Phone → React on Render (gitabhyas-web) + verse.json
+     → FastAPI on Render (gitabhyas-api)
           → Supabase Postgres
           → Redis (OTP)
           → SMS vendor
@@ -241,7 +243,7 @@ Keep live contract in `docs/API_CONTRACT.md` as you implement.
 **Canonical tree:** [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) (`frontend/` + layered `backend/`).
 
 ```text
-gita-recite/                  # or Gitabhyas
+gitabhyas/
 ├── frontend/                 # React (from GitaHelper)
 │   └── public/data/verse.json
 ├── backend/                  # FastAPI layered monolith
@@ -262,6 +264,7 @@ gita-recite/                  # or Gitabhyas
 │   ├── TECH_STACK.md
 │   ├── FOLDER_STRUCTURE.md
 │   ├── TWO_PERSON_PHASE_PLAN.md
+│   ├── DEPLOY_CI.md
 │   ├── er-diagram.md
 │   ├── GitaRecite-PRD.pdf
 │   └── API_CONTRACT.md
@@ -274,11 +277,11 @@ gita-recite/                  # or Gitabhyas
 
 ## 6. Shared learning (both people)
 
-Do these **together** (pair or drive/navigate). Both must complete once on staging.
+Do these **together** (pair or drive/navigate). Both must complete once **locally** (sandbox gateways on production URLs after first Render deploy).
 
 | ID | Topic | Done when |
 |----|--------|-----------|
-| **S0** | Repo + Supabase project + shared staging env | Both can migrate DB |
+| **S0** | Repo **`gitabhyas`** + Supabase (production Postgres) | Both can run `alembic upgrade head` |
 | **S1** | **Redis + OTP** (store, TTL, verify, rate limit) | Dev OTP works without SMS |
 | **S2** | **SMS to real mobile** | Both phones receive OTP |
 | **S3** | **OpenTelemetry** on FastAPI | Trace for `/api/me` in exporter |
@@ -324,7 +327,7 @@ Use that doc day-to-day for “what am I doing / what is my partner doing?” �
 - Voice / auto scoring  
 - Supabase Auth / Realtime / client DB access  
 - Email-first login  
-- Microservices / Java  
+- Microservices (v1 = layered monolith on Render)  
 - Public confusion JSON  
 
 ---
@@ -347,9 +350,10 @@ Working product name: **Gita Recite**. Alternatives: Gita Abhyas, Patha / Gita P
 ## 12. Cursor agent prompt (paste for new chat)
 
 ```text
-Read docs/PROJECT_HANDOFF.md, docs/FOLDER_STRUCTURE.md, docs/TWO_PERSON_PHASE_PLAN.md, and docs/er-diagram.md.
-We are building Gita Recite: React (frontend/) + FastAPI (backend/) +
+Read docs/PROJECT_HANDOFF.md, docs/FOLDER_STRUCTURE.md, docs/TWO_PERSON_PHASE_PLAN.md, docs/DEPLOY_CI.md, docs/er-diagram.md.
+We are building Gita Recite (repo gitabhyas): React (frontend/) + Python FastAPI (backend/) +
 Supabase Postgres (DB only) + Redis OTP + Cashfree + OpenTelemetry.
+CI: GitHub Actions on PR. CD: Render on main.
 Backend layers: api/routes → services → repositories + adapters → db/models.
 I am Person [A|B] on checkpoint [Vx / Sx].
 See the other person's tasks in the same phase in TWO_PERSON_PHASE_PLAN.md.
@@ -365,8 +369,10 @@ Do not edit their 🔒 paths. Follow PRD Ask/Show/plans/trial rules.
 | `PROJECT_HANDOFF.md` | Product, stack, schema, API sketch |
 | `TECH_STACK.md` | Locked engineering stack, deploy, OTel, vertical slices |
 | `FOLDER_STRUCTURE.md` | Path source of truth (`frontend/`, `backend/` layers) |
+| `DEPLOY_CI.md` | CI = GitHub Actions (PR tests); CD = Render (`main`) |
 | `TWO_PERSON_PHASE_PLAN.md` | Per-phase Person A + B task lists |
 | `er-diagram.md` | ER Mermaid |
+| `API_CONTRACT.md` | Live API JSON shapes |
 | `GitaRecite-PRD.pdf` | Simple product PRD |
 
 ---

@@ -1,6 +1,6 @@
 # Gita Recite — Two-person phase plan (task lists)
 
-**Read with:** `docs/PROJECT_HANDOFF.md` (product, schema), `docs/TECH_STACK.md` (stack), `docs/FOLDER_STRUCTURE.md` (paths), `docs/er-diagram.md`  
+**Read with:** `docs/PROJECT_HANDOFF.md`, `docs/TECH_STACK.md`, `docs/FOLDER_STRUCTURE.md`, `docs/DEPLOY_CI.md` (CI=Actions, CD=Render), `docs/er-diagram.md`  
 **Audience:** Person A, Person B, Cursor agents  
 **Style:** Vertical slices — both do UI + backend; each phase lists **both** people’s tasks. API 🔒 paths are **files** under `backend/` (layered), not feature packages.  
 
@@ -16,11 +16,11 @@
 
 ## Shared learning (both)
 
-Do **together** (pair). Both must complete once on staging.
+Do **together** (pair). Both must complete once **locally** (no cloud staging deploy — see `DEPLOY_CI.md`).
 
 | ID | Topic | Done when |
 |----|--------|-----------|
-| **S0** | Repo + Supabase + shared staging | Both can migrate DB |
+| **S0** | GitHub repo **`gitabhyas`** + Supabase (prod Postgres) | Both can run `alembic upgrade head` |
 | **S1** | Redis + OTP (TTL, verify, rate limit) | Dev OTP works without SMS |
 | **S2** | SMS to real mobile | Both phones get OTP |
 | **S3** | OpenTelemetry on FastAPI | Trace for `/api/me` visible |
@@ -39,7 +39,7 @@ Do **together** (pair). Both must complete once on staging.
 | **2** | **V5** `/api/me` | Finish **V4**, then **V6** gates/trial | Sync `API_CONTRACT.md` |
 | **3** | **V7** Cashfree webhook | **V8** checkout + plans UI | **S4** |
 | **4** | **V9** confusion API + import | **V10** confusion UI | **S3** |
-| **5** | **V11** API deploy | **V12** Vercel + E2E | Prod checklist |
+| **5** | **V11** API on Render | **V12** web on Render + E2E | `ci.yml` + prod checklist |
 
 Swap A/B labels if you want — keep **one owner per Vx**.
 
@@ -66,7 +66,7 @@ Swap A/B labels if you want — keep **one owner per Vx**.
 
 ### Together (same day)
 
-- [ ] Create GitHub monorepo; invite both
+- [ ] GitHub repo **`gitabhyas`**; invite both
 - [ ] Copy `docs/` (PROJECT_HANDOFF, this file, ER, PRD)
 - [ ] Agree Person A / Person B names
 - [ ] Create Supabase project; share connection string via password manager (not chat)
@@ -132,7 +132,7 @@ Swap A/B labels if you want — keep **one owner per Vx**.
 
 ### ✅ Phase 1 done when
 
-- [ ] A: `alembic upgrade head` on staging succeeds; seeds visible
+- [ ] A: `alembic upgrade head` succeeds (local or prod DB); seeds visible
 - [ ] B: offline drill matches pada + 7 + ch5 rules
 - [ ] Neither touched the other’s folders
 
@@ -257,7 +257,7 @@ Swap A/B labels if you want — keep **one owner per Vx**.
 | A7.3 | Update `subscriptions` plan + period | `/me` must change |
 | A7.4 | Failed/canceled events | — |
 | A7.5 | Never trust frontend success alone | B only redirects |
-| A7.6 | 👀 Staging webhook URL + checklist for B | |
+| A7.6 | 👀 Production Render API URL + Cashfree webhook checklist for B | |
 
 🔒 Paths: `backend/app/api/routes/billing_webhook.py`, `services/billing_service.py` (webhook apply), `adapters/cashfree.py` (verify)
 
@@ -322,7 +322,7 @@ Swap A/B labels if you want — keep **one owner per Vx**.
 
 ## Phase 6 — Observability & ship · Week 4–5
 
-**Goal:** Traces; staging/prod; both know ops.
+**Goal:** Traces; production on Render; both know ops (`DEPLOY_CI.md`).
 
 ### Together — S3 OpenTelemetry
 
@@ -337,24 +337,24 @@ Swap A/B labels if you want — keep **one owner per Vx**.
 
 | # | Task | Notes for B |
 |---|------|-------------|
-| A11.1 | Deploy API staging (Railway/Render/Fly) | Give B `API_URL` |
-| A11.2 | CORS: Vercel origins only | — |
+| A11.1 | Render **gitabhyas-api** (Docker, `main` auto-deploy) | Give B prod `API_URL` |
+| A11.2 | CORS: Render web origin only | — |
 | A11.3 | Rate limits: OTP, login, confusion | — |
-| A11.4 | Secrets checklist in docs | — |
-| A11.5 | Production API when ready | — |
+| A11.4 | Secrets on Render + `DEPLOY_CI.md` checklist | — |
+| A11.5 | Add `.github/workflows/ci.yml` (PR tests) | — |
 
 ### Person B — V12 Web deploy
 
 | # | Task | Notes for A |
 |---|------|-------------|
-| B12.1 | Vercel → `frontend/` | — |
-| B12.2 | `VITE_API_URL` = staging/prod | — |
-| B12.3 | E2E: OTP → login → trial → pay → confusion | Report bugs to A |
-| B12.4 | Production Vercel | — |
+| B12.1 | Render **gitabhyas-web** (Static or Docker, `frontend/`) | — |
+| B12.2 | `VITE_API_URL` = prod API in Render **build** env | — |
+| B12.3 | E2E on prod (after green PR CI + merge) | Report bugs to A |
+| B12.4 | Document prod URLs in README / `DEPLOY_CI.md` | — |
 
 ### ✅ Phase 6 done when
 
-- [ ] Staging E2E works for both
+- [ ] Prod deploy from `main` works; E2E passed
 - [ ] OTel traces visible
 - [ ] Prod URLs documented
 
@@ -363,8 +363,9 @@ Swap A/B labels if you want — keep **one owner per Vx**.
 ## Cursor agent prompt
 
 ```text
-Read docs/PROJECT_HANDOFF.md, docs/FOLDER_STRUCTURE.md, docs/TWO_PERSON_PHASE_PLAN.md, and docs/er-diagram.md.
+Read docs/PROJECT_HANDOFF.md, docs/FOLDER_STRUCTURE.md, docs/TWO_PERSON_PHASE_PLAN.md, docs/DEPLOY_CI.md, docs/er-diagram.md.
 I am Person [A|B] working on phase checkpoint [Vx / Sx].
+Repo: gitabhyas. Python FastAPI backend. CI: GitHub Actions (PR). CD: Render (main).
 Paths: frontend/ + backend/ (api/routes → services → repositories → db).
 Both of us do UI+backend on vertical slices — see the other person's tasks in the same phase.
 Do not edit the other person's 🔒 paths. Follow PRD Ask/Show/plans/trial rules.

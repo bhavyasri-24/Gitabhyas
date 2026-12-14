@@ -16,10 +16,10 @@ This file is the **path source of truth** (`frontend/`, `backend/`).
 gitabhyas/
 ├── .github/
 │   └── workflows/
-│       ├── ci.yml                    # PR: lint/test + docker build (no deploy)
-│       └── deploy.yml                # push main → production web + api (+ migrate)
-├── frontend/                         # React 19 + Vite + TS → Docker (nginx) → prod
-├── backend/                          # FastAPI layered monolith → Docker → prod
+│       └── ci.yml                    # PR: test + build (no deploy); CD = Render on main
+│       # optional: deploy.yml        # advanced: GHCR + deploy hooks (see DEPLOY_CI.md)
+├── frontend/                         # React 19 + Vite → Render Static or Docker/nginx
+├── backend/                          # FastAPI layered monolith → Render Docker
 ├── tools/
 │   └── confusion_import/             # offline PDF/CSV → confusion_rows
 ├── docs/
@@ -99,7 +99,7 @@ frontend/
 └── README.md
 ```
 
-**Production build:** GitHub Actions passes `VITE_API_URL` as a **Docker build-arg** (production API URL). See [`DEPLOY_CI.md`](./DEPLOY_CI.md).
+**Production build:** **Render** sets `VITE_API_URL` at **build time** (production API URL). PR **CI** uses a dummy URL. See [`DEPLOY_CI.md`](./DEPLOY_CI.md).
 
 **Do not add** `public/confusion.json`. Hard-śloka list stays in Postgres; practice is one round at a time via API.
 
@@ -202,19 +202,19 @@ See [`PROJECT_HANDOFF.md`](./PROJECT_HANDOFF.md) §4 for the full API list.
 
 ---
 
-## CI/CD (Docker + GitHub Actions)
+## CI/CD (GitHub Actions CI + Render CD)
 
-Both apps ship as containers; **only `main` deploys to production**. Details: [`DEPLOY_CI.md`](./DEPLOY_CI.md).
+| Piece | Where | What |
+|-------|--------|------|
+| **CI** | `.github/workflows/ci.yml` | PR: `npm run build`, `pytest`, optional lint/docker build — **no deploy** |
+| **CD** | **Render** (dashboard) | Push **`main`**: build & run `gitabhyas-web` + `gitabhyas-api` |
 
-| Workflow | Trigger | Action |
-|----------|---------|--------|
-| `ci.yml` | `pull_request` | Test/lint web + api; optional `docker build`; **no deploy** |
-| `deploy.yml` | `push` to `main` | Build+push GHCR; deploy `gitabhyas-web` + `gitabhyas-api`; `alembic upgrade head` |
+Details, diagrams, env vars: [`DEPLOY_CI.md`](./DEPLOY_CI.md).
 
-| Image | Dockerfile | Config |
-|-------|------------|--------|
-| **web** | `frontend/Dockerfile` | Build-arg `VITE_API_URL` → prod API |
-| **api** | `backend/Dockerfile` | Runtime env: DB, Redis, JWT, CORS, Cashfree, OTel |
+| Service | Path | Render build |
+|---------|------|----------------|
+| **web** | `frontend/` | Static Site **or** `frontend/Dockerfile` (nginx) |
+| **api** | `backend/` | `backend/Dockerfile` |
 
 ---
 
@@ -290,7 +290,7 @@ Feature folders are gone on the API. Own **files** under `backend/app/…` plus 
 | Account | `routes/me.py`, `routes/trial.py`, `me_service`, `trial_service`, `entitlement_service`, profile/trial UI |
 | Billing | `billing_checkout.py` + plans UI vs `billing_webhook.py` + `adapters/cashfree.py` |
 | Confusion | `routes/confusion.py`, `confusion_service`, `confusion_repo`, `tools/confusion_import/`, `frontend/.../confusion/` |
-| Ship | `.github/workflows/`, `frontend/Dockerfile`, `backend/Dockerfile`, `docker-compose.yml`, `docs/DEPLOY_CI.md`, `backend/app/telemetry/` |
+| Ship | `.github/workflows/ci.yml`, Render web+API, optional `backend/Dockerfile`, optional `frontend/Dockerfile` (if not Static Site), `docs/DEPLOY_CI.md`, `backend/app/telemetry/` |
 
 ---
 

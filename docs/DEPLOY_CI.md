@@ -3,7 +3,63 @@
 **Repo:** `gitabhyas` (GitHub monorepo)  
 **Read with:** [`TECH_STACK.md`](./TECH_STACK.md), [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md)  
 
-**Policy:** **Production only** — no separate cloud staging. Validate on **PR CI**, **local** dev, and optional **Docker Compose** before merging to `main`.
+**Policy:** **CI** = GitHub Actions (test on PR). **CD** = Render (deploy on `main`). **Production only** — no cloud staging. Validate locally + green PR checks before merge.
+
+---
+
+## Summary (recommended)
+
+| Piece | Tool | Role | When |
+|-------|------|------|------|
+| **CI** | **GitHub Actions** (`ci.yml`) | **Test & verify** — lint, `npm run build`, `pytest`; optional `docker build` **without push** | Every **pull request** |
+| **CD** | **Render** | **Build & deploy** — clones repo on push to `main`, builds web + API, runs containers | Push to **`main`** |
+
+**CI does not deploy.** **Render does not run your PR checks** — merge only after Actions is green (branch protection recommended).
+
+There is **no GHCR required** for this model: Render builds Docker images (or static `dist/`) on each deploy.
+
+---
+
+## Flow diagram
+
+```mermaid
+flowchart TB
+  subgraph dev [Developers]
+    PR[Open pull request]
+    MERGE[Merge to main]
+  end
+
+  subgraph github [GitHub gitabhyas]
+    REPO[(frontend/ backend/)]
+  end
+
+  subgraph gha [GitHub Actions CI only]
+    CI[ci.yml]
+    FE[Job: frontend - build test]
+    BE[Job: backend - pytest]
+    CI --> FE
+    CI --> BE
+  end
+
+  subgraph render [Render CD]
+    RD[Auto-deploy on main]
+    WEB[Service: gitabhyas-web]
+    API[Service: gitabhyas-api]
+    RD --> WEB
+    RD --> API
+  end
+
+  subgraph managed [External]
+    DB[(Supabase Postgres)]
+    REDIS[(Upstash Redis)]
+  end
+
+  PR --> REPO --> CI
+  MERGE --> REPO --> RD
+  API --> DB
+  API --> REDIS
+  WEB -->|VITE_API_URL| API
+```
 
 ---
 
@@ -12,83 +68,113 @@
 | Environment | Where | When it updates |
 |-------------|--------|-----------------|
 | **Local** | `npm run dev`, `uvicorn`, `docker compose` | Developer machine |
-| **CI** | GitHub Actions | Every pull request — test/build only, **no deploy** |
-| **Production** | Hosted web + API containers | Push to **`main`** only |
+| **CI** | GitHub Actions | Pull request — **no deploy** |
+| **Production** | Render (two services) | **`main`** push |
 
-There is no `staging` branch deploy or second Fly/Railway stack unless you add it later.
-
-**Pre-production checks:** green `ci.yml` on PR, pair completion of S1–S4 (Redis OTP, SMS, Cashfree sandbox, OTel) using **local** infra and/or **sandbox** gateway keys against **production URLs** once deploy exists.
+**Pre-production checks:** green `ci.yml` on PR; S1–S4 paired locally; after first deploy, sandbox Cashfree/SMS against **production API URL** if needed.
 
 ---
 
-## Production hosts (suggested)
+## Render (CD) — production hosting
 
-| App | Image | Example Fly app name |
-|-----|--------|----------------------|
-| Web | `ghcr.io/<org>/gitabhyas-web` | `gitabhyas-web` |
-| API | `ghcr.io/<org>/gitabhyas-api` | `gitabhyas-api` |
+Connect the GitHub repo in [Render](https://render.com) (GitHub App). **Auto-Deploy:** `main`.
 
-Same pattern works on **Railway** or **Render** (two services). API must stay **always-on** for Cashfree webhooks.
+### Two services
 
-**URLs (example):**
+| Render service | Repo path | Build type | Notes |
+|----------------|-----------|------------|--------|
+| **gitabhyas-web** | `frontend/` | **Static Site** (`npm run build` → `dist/`) **or** **Docker** (`frontend/Dockerfile` + nginx) | Set **`VITE_API_URL` at build time** to production API URL |
+| **gitabhyas-api** | `backend/` | **Docker** (`backend/Dockerfile`) recommended | **Always-on** plan for Cashfree webhooks |
 
-- Web: `https://app.<your-domain>` or `https://gitabhyas-web.fly.dev`
-- API: `https://api.<your-domain>` or `https://gitabhyas-api.fly.dev`
+**Example URLs:**
+
+- Web: `https://gitabhyas-web.onrender.com`
+- API: `https://gitabhyas-api.onrender.com`
+
+Postgres and Redis are **not** on Render — use env vars on the API service (`DATABASE_URL`, `REDIS_URL`, …).
+
+### Who builds Docker images?
+
+On this path, **Render builds** on deploy (from `Dockerfile` in the repo). GitHub Actions only **verifies** that build/tests would succeed on PRs.
+
+### Render environment variables
+
+| Service | Build-time | Runtime |
+|---------|------------|---------|
+| **Web** | `VITE_API_URL=https://gitabhyas-api.onrender.com` | Usually none |
+| **API** | — | `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, `CORS_ORIGINS` (web URL), Cashfree, OTel, SMS |
+
+### Migrations
+
+Run **`alembic upgrade head`** against production `DATABASE_URL`:
+
+- Render **pre-deploy command** on API service, **or**
+- Manual / one-off job when merging schema PRs (coordinate migration owner).
+
+### CORS & cookies
+
+- API `CORS_ORIGINS`: production web origin (e.g. `https://gitabhyas-web.onrender.com`).
+- SPA: `credentials: true` if refresh uses **httpOnly** cookie.
+- HTTPS on both Render URLs.
 
 ---
 
-## GitHub Actions workflows
+## GitHub Actions (CI) — what goes in the repo
 
 ```text
 .github/workflows/
-├── ci.yml       # pull_request: lint, test, docker build (no push/deploy)
-└── deploy.yml   # push main: build+push images, deploy web+api, migrate API
+└── ci.yml          # required: pull_request → test + build, no deploy
 ```
 
-### `ci.yml` (pull requests)
+Optional later (not needed for Render CD):
 
-| Job | Paths filter | Steps |
-|-----|----------------|-------|
-| **web** | `frontend/**` | `npm ci`, lint, `npm run build` (use dummy `VITE_API_URL`) |
-| **api** | `backend/**` | install deps, ruff/pytest, `docker build` backend |
+```text
+└── deploy.yml      # advanced: push main → GHCR + trigger host (see below)
+```
 
-### `deploy.yml` (`main` only)
+### `ci.yml` — pull requests only
 
-1. Build **web** image with build-arg `VITE_API_URL=<production API URL>`.
-2. Build **api** image.
-3. Push both to **GHCR** (or host registry).
-4. Deploy **gitabhyas-web** and **gitabhyas-api**.
-5. Run **`alembic upgrade head`** against production `DATABASE_URL` (API job only).
-6. Smoke: `GET <api>/health`.
+**Purpose:** Answer *“Is this change safe to merge?”* — **testing and build verification**, not deployment.
 
-Use GitHub **Environment** `production` for secrets and optional approval gate.
+| Job | Path filter | Typical steps |
+|-----|-------------|----------------|
+| **frontend** | `frontend/**` | `npm ci` → optional lint → `VITE_API_URL=http://localhost:8000 npm run build` |
+| **backend** | `backend/**` | install deps → optional `ruff` → **`pytest`** → optional `docker build` (**no push**) |
 
----
+**Triggers:**
 
-## Secrets (production)
+```yaml
+on:
+  pull_request:
+    branches: [main]
+```
 
-Store in GitHub → Settings → Secrets and variables → Actions (`production` environment).
+**Secrets for basic CI:** none required (use dummy `VITE_API_URL` for frontend build).
 
-| Secret | Used by |
-|--------|---------|
-| `DATABASE_URL` | API runtime + migrate job |
-| `REDIS_URL` | API |
-| `JWT_SECRET` | API |
-| SMS vendor keys | API |
-| `CASHFREE_*` | API (sandbox until go-live, then live) |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | API |
-| `FLY_API_TOKEN` (or host equivalent) | deploy job |
-| Registry login | deploy job |
-
-Web image needs **no runtime secrets** (static nginx). API URL is baked at **build** time via `VITE_API_URL`.
+**Branch protection (recommended):** require `ci` checks to pass before merging to `main`.
 
 ---
 
-## CORS & cookies
+## Sequence: PR → merge → live
 
-- API `CORS_ORIGINS`: production web origin only (e.g. `https://app.<your-domain>`).
-- SPA calls API with `credentials: true` if refresh token uses **httpOnly** cookie.
-- HTTPS on both hosts.
+```mermaid
+sequenceDiagram
+  participant Dev as Developer
+  participant GH as GitHub
+  participant GHA as GitHub Actions
+  participant R as Render
+  participant U as User
+
+  Dev->>GH: Open PR
+  GH->>GHA: ci.yml
+  GHA->>GHA: frontend build + backend pytest
+  GHA-->>Dev: PR checks pass or fail
+
+  Dev->>GH: Merge to main
+  GH->>R: Webhook new commit
+  R->>R: Build and deploy web + API
+  U->>R: Production URLs
+```
 
 ---
 
@@ -97,22 +183,36 @@ Web image needs **no runtime secrets** (static nginx). API URL is baked at **bui
 | Command | Purpose |
 |---------|---------|
 | `docker compose up valkey jaeger` | Infra only; run web/api on host |
-| `docker compose --profile full up` | Optional: build `frontend` + `backend` from repo Dockerfiles |
+| `docker compose --profile full up` | Optional: local parity with Render Dockerfiles |
 
-See [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) for `Dockerfile`, `nginx.conf`, and compose layout.
-
----
-
-## Rollback
-
-- Redeploy previous image tag from GHCR via host CLI.
-- DB: Alembic downgrade only when a migration is reversible; prefer forward-fix migrations.
+See [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) for `Dockerfile`, `nginx.conf` (if using web Docker on Render).
 
 ---
 
-## Optional: add staging later
+## Rollback (Render)
 
-Add `deploy-staging.yml` on branch `staging`, second Fly apps, and a **separate** Postgres project—do not share production DB.
+- Render Dashboard → service → **Redeploy** previous successful deploy.
+- DB: prefer forward-fix Alembic migrations; downgrade only when reversible.
+
+---
+
+## Advanced (optional): CD entirely in GitHub Actions
+
+Use only if you want Actions to **push images** and control deploy timing:
+
+| Step | Action |
+|------|--------|
+| `deploy.yml` on `main` | `docker build` → push **GHCR** (`ghcr.io/<org>/gitabhyas-web`, `gitabhyas-api`) |
+| Render | **Deploy existing image from registry** + GHCR credentials, **or** POST **deploy hook** after push |
+| Secrets | In GitHub `production` environment: registry, `RENDER_DEPLOY_HOOK_*`, etc. |
+
+Fly / Railway follow the same GHCR pattern. **Default for Gitabhyas: Render builds from Git — skip GHCR until you need it.**
+
+---
+
+## Optional: cloud staging later
+
+Separate Render services + **separate** Postgres project on branch `staging` — do not share production DB.
 
 ---
 

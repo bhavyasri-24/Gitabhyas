@@ -10,8 +10,8 @@ This document is the **engineering stack reference** for the monorepo (`frontend
 ## Architecture (v1)
 
 ```text
-Phone → React (Docker/nginx, gitabhyas-web) + verse.json (static)
-     → FastAPI (layered monolith in backend/, Docker gitabhyas-api)
+Phone → React on Render (gitabhyas-web) + verse.json (static)
+     → FastAPI on Render (layered monolith in backend/, gitabhyas-api)
           → PostgreSQL (plans, users, confusion_rows, …)
           → Redis protocol (OTP, rate limits)
           → SMS vendor
@@ -26,7 +26,7 @@ Phone → React (Docker/nginx, gitabhyas-web) + verse.json (static)
 | Piece | Choice |
 |-------|--------|
 | Framework | **React 19** + **Vite** + **TypeScript** (current GitaHelper app → `frontend/`) |
-| Host | **Docker** (nginx) on Fly / Render / Railway — deploy via GitHub Actions (`gitabhyas-web`) |
+| Host | **Render** — Static Site or Docker (nginx); **CD on push to `main`** |
 | Data | `verse.json` in `frontend/public/data/` — baked into web image; not in Postgres |
 | API client | `fetch` + **TanStack Query** → `VITE_API_URL` (build-arg at image build for prod) |
 | Auth storage | **Access token:** in-memory (short-lived). **Refresh:** `httpOnly`, `Secure`, `SameSite` cookie from API (preferred over localStorage). **`device_id`:** stable UUID in `localStorage` + request header |
@@ -46,7 +46,7 @@ Phone → React (Docker/nginx, gitabhyas-web) + verse.json (static)
 | Validation / settings | **Pydantic** / **pydantic-settings** |
 | Server (dev) | **Uvicorn** |
 | Server (prod) | **Gunicorn** + Uvicorn workers |
-| Host | **Fly.io** or **Render** or **Railway** (prefer always-on for webhooks) |
+| Host | **Render** (primary); always-on for Cashfree webhooks |
 
 ---
 
@@ -126,8 +126,9 @@ Phone → React (Docker/nginx, gitabhyas-web) + verse.json (static)
 | Piece | Choice |
 |-------|--------|
 | Repo | **GitHub** monorepo **`gitabhyas`** |
-| CI/CD | **GitHub Actions** + **Docker** for **web and API** — see [`DEPLOY_CI.md`](./DEPLOY_CI.md) |
-| Deploy policy | **Production only:** `ci.yml` on PR (no deploy); `deploy.yml` on **`main`** |
+| CI | **GitHub Actions** `ci.yml` on PR — test, lint, `npm run build`, `pytest` (**no deploy**) |
+| CD | **Render** — auto-build & deploy **web + API** on **`main`** — see [`DEPLOY_CI.md`](./DEPLOY_CI.md) |
+| Deploy policy | **Production only**; validate on PR CI + local before merge |
 | Confusion import | `tools/confusion_import/` — offline PDF/CSV → `confusion_rows` |
 | Branching | `slice/<name>`; small PRs; one vertical owner per week |
 
@@ -141,9 +142,9 @@ Phone → React (Docker/nginx, gitabhyas-web) + verse.json (static)
 | [`TWO_PERSON_PHASE_PLAN.md`](./TWO_PERSON_PHASE_PLAN.md) | Vertical slices, S0–S4, phases 0–6 |
 | [`TECH_STACK.md`](./TECH_STACK.md) | This file — stack, deploy, observability |
 | [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) | Path source of truth: `frontend/`, `backend/` layers |
-| [`DEPLOY_CI.md`](./DEPLOY_CI.md) | Prod-only CI/CD, workflows, secrets |
+| [`DEPLOY_CI.md`](./DEPLOY_CI.md) | CI (Actions) + CD (Render), diagrams, secrets |
 | [`er-diagram.md`](./er-diagram.md) | ER Mermaid |
-| [`API_CONTRACT.md`](./API_CONTRACT.md) | Live API JSON shapes (create in Phase 0) |
+| [`API_CONTRACT.md`](./API_CONTRACT.md) | Live API JSON shapes (update per slice) |
 | [`GitaRecite-PRD.pdf`](./GitaRecite-PRD.pdf) | Simple product PRD for stakeholders |
 
 ---
@@ -152,7 +153,7 @@ Phone → React (Docker/nginx, gitabhyas-web) + verse.json (static)
 
 | Component | Notes |
 |-----------|--------|
-| **Web + API** | Two small containers (e.g. Fly); no separate staging stack — validate on PR CI + local |
+| **Web + API** | Two **Render** services; no cloud staging — PR **CI** + local before merge |
 | **Postgres** (Supabase/Neon) | One production project; idle pause and connection limits — use pooler |
 | **Redis** (Upstash or Valkey in compose) | Low volume for OTP |
 | **API** | **Always-on** instance required for Cashfree webhooks |
@@ -172,7 +173,7 @@ Both developers do frontend and backend. Each **slice owner** ships **API + UI +
 | **Account** | `/api/me`, trial, profile, feature gates |
 | **Billing** | Checkout, webhook, plans UI, sandbox E2E |
 | **Confusion** | Import, `next`/`show`, UI, teaser rules |
-| **Ship** | `ci.yml` / `deploy.yml`, Dockerfiles, CORS, rate limits, OTel |
+| **Ship** | `ci.yml`, Render services, Dockerfiles (API; web optional), CORS, rate limits, OTel |
 
 Shared learning **S0–S4** (Redis OTP, SMS, Cashfree, OTel) — **pair** locally (and sandbox keys on prod once deployed).
 
@@ -186,10 +187,10 @@ Shared learning **S0–S4** (Redis OTP, SMS, Cashfree, OTel) — **pair** locall
 VITE_API_URL=http://localhost:8000
 ```
 
-**Production web image (GHA build-arg):**
+**Production web (Render build env):**
 
 ```text
-VITE_API_URL=https://api.<your-production-host>
+VITE_API_URL=https://gitabhyas-api.onrender.com
 ```
 
 **API (`backend/.env.example`)**
@@ -200,7 +201,7 @@ REDIS_URL=redis://...
 JWT_SECRET=...
 SMS_DRY_RUN=true
 OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
-OTEL_SERVICE_NAME=gita-recite-api
+OTEL_SERVICE_NAME=gitabhyas-api
 CASHFREE_*=...   # when billing slice starts
 ```
 

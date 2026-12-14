@@ -136,8 +136,15 @@ def build():
     meta = [
         [P("<b>What</b>", "cell_h"), P("Website to practice Bhagavad Gita for tests (phone-first)", "cell")],
         [P("<b>Users</b>", "cell_h"), P("Often 35+, some from villages → login by phone number + OTP", "cell")],
-        [P("<b>Payment</b>", "cell_h"), P("Not decided yet (Razorpay or Stripe later)", "cell")],
-        [P("<b>Stack</b>", "cell_h"), P("React website · Java backend · PostgreSQL · hard list private in DB", "cell")],
+        [P("<b>Payment</b>", "cell_h"), P("Cashfree (INR checkout + webhooks)", "cell")],
+        [
+            P("<b>Stack</b>", "cell_h"),
+            P(
+                "React (frontend/) · Python FastAPI (backend/) · PostgreSQL · Redis OTP · "
+                "GitHub gitabhyas · CI: GitHub Actions · CD: Render · hard list private in DB",
+                "cell",
+            ),
+        ],
     ]
     mt = Table(meta, colWidths=[2.4 * cm, W - 2.4 * cm])
     mt.setStyle(
@@ -398,7 +405,7 @@ def build():
             [
                 "<b>Free:</b> Phone OTP → chapters 1–5 → Ask / Show → optional start trial.",
                 "<b>Trial:</b> 3 days uvacha + number + full hard (1–5) → all end → Free + upgrade message.",
-                "<b>Paid:</b> Choose Rs 20 / 50 / 80 → pay (gateway TBD) → features unlock.",
+                "<b>Paid:</b> Choose Rs 20 / 50 / 80 → Cashfree checkout → features unlock.",
             ]
         )
     )
@@ -414,8 +421,8 @@ def build():
                 [P("Hard-shloka trial", "cell"), P("3 days — full list within chapters 1–5", "cell")],
                 [P("Uvacha + numbering trial", "cell"), P("3 days (same clock as hard shlokas)", "cell")],
                 [P("Chapters / Pro hard mix", "cell"), P("~15–20% random per Ask (not forced stop)", "cell")],
-                [P("Login", "cell"), P("Phone number + OTP", "cell")],
-                [P("Payment gateway", "cell"), P("Not decided yet", "cell")],
+                [P("Login", "cell"), P("Phone OTP + daily password; one device", "cell")],
+                [P("Payment gateway", "cell"), P("Cashfree", "cell")],
                 [P("Ask never shows", "cell"), P("Full shloka or full pada", "cell")],
                 [P("Show default", "cell"), P("7 shlokas; free never goes to chapter 6", "cell")],
                 [
@@ -432,7 +439,7 @@ def build():
     story.append(
         P(
             "<b>M0</b> Current Ask/Show · <b>M1</b> Pada 1/2/Both + Show 7 + free ch 1–5 · "
-            "<b>M2</b> Phone OTP login · <b>M3</b> Plans + 3-day trial · <b>M4</b> Payments (when chosen) · "
+            "<b>M2</b> Phone OTP + password · <b>M3</b> Plans + 3-day trial · <b>M4</b> Cashfree payments · "
             "<b>M5</b> Hard list in DB + 15–20% mix + Rs 80 filters",
             "body",
         )
@@ -455,7 +462,7 @@ def build():
     story.append(P("11. Out of scope (v1)", "h1"))
     story.append(
         P(
-            "Voice listening / auto scoring · public hard-list file · microservices · final payment choice.",
+            "Voice listening / auto scoring · public hard-list file · microservices.",
             "body",
         )
     )
