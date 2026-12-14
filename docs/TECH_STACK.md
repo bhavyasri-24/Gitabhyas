@@ -10,8 +10,8 @@ This document is the **engineering stack reference** for the monorepo (`apps/web
 ## Architecture (v1)
 
 ```text
-Phone → React (Vercel) + verse.json (static / CDN)
-     → FastAPI (modular monolith)
+Phone → React (Docker/nginx, gitabhyas-web) + verse.json (static)
+     → FastAPI (Docker, gitabhyas-api)
           → PostgreSQL (plans, users, confusion_rows, …)
           → Redis protocol (OTP, rate limits)
           → SMS vendor
@@ -26,11 +26,11 @@ Phone → React (Vercel) + verse.json (static / CDN)
 | Piece | Choice |
 |-------|--------|
 | Framework | **React 19** + **Vite** + **TypeScript** (current GitaHelper app → `apps/web`) |
-| Host | **Vercel** (Hobby → production) |
-| Data | `verse.json` in `apps/web/public/data/` — Gita text on CDN; not in Postgres |
-| API client | `fetch` + **TanStack Query** → `VITE_API_URL` |
+| Host | **Docker** (nginx) on Fly / Render / Railway — deploy via GitHub Actions (`gitabhyas-web`) |
+| Data | `verse.json` in `apps/web/public/data/` — baked into web image; not in Postgres |
+| API client | `fetch` + **TanStack Query** → `VITE_API_URL` (build-arg at image build for prod) |
 | Auth storage | **Access token:** in-memory (short-lived). **Refresh:** `httpOnly`, `Secure`, `SameSite` cookie from API (preferred over localStorage). **`device_id`:** stable UUID in `localStorage` + request header |
-| CORS | `credentials: true` on client when using cookie refresh; API allows Vercel origins only |
+| CORS | `credentials: true` on client when using cookie refresh; API allows **production web origin** only |
 
 ---
 
@@ -125,9 +125,9 @@ Phone → React (Vercel) + verse.json (static / CDN)
 
 | Piece | Choice |
 |-------|--------|
-| Repo | **GitHub** monorepo |
-| Frontend CI | Vercel auto-deploy from `apps/web` |
-| Backend CI | **GitHub Actions** → Docker image → Fly / Render / Railway |
+| Repo | **GitHub** monorepo **`gitabhyas`** |
+| CI/CD | **GitHub Actions** + **Docker** for **web and API** — see [`DEPLOY_CI.md`](./DEPLOY_CI.md) |
+| Deploy policy | **Production only:** `ci.yml` on PR (no deploy); `deploy.yml` on **`main`** |
 | Confusion import | `tools/confusion_import/` — offline PDF/CSV → `confusion_rows` |
 | Branching | `slice/<name>`; small PRs; one vertical owner per week |
 
@@ -141,6 +141,7 @@ Phone → React (Vercel) + verse.json (static / CDN)
 | [`TWO_PERSON_PHASE_PLAN.md`](./TWO_PERSON_PHASE_PLAN.md) | Vertical slices, S0–S4, phases 0–6 |
 | [`TECH_STACK.md`](./TECH_STACK.md) | This file — stack, deploy, observability |
 | [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) | Monorepo directory layout |
+| [`DEPLOY_CI.md`](./DEPLOY_CI.md) | Prod-only CI/CD, workflows, secrets |
 | [`er-diagram.md`](./er-diagram.md) | ER Mermaid |
 | [`API_CONTRACT.md`](./API_CONTRACT.md) | Live API JSON shapes (create in Phase 0) |
 | [`GitaRecite-PRD.pdf`](./GitaRecite-PRD.pdf) | Simple product PRD for stakeholders |
@@ -151,11 +152,11 @@ Phone → React (Vercel) + verse.json (static / CDN)
 
 | Component | Notes |
 |-----------|--------|
-| **Vercel** | Web + `verse.json` — good free tier |
-| **Postgres** (Supabase/Neon) | Idle pause and connection limits — use pooler |
-| **Redis** (Upstash or small Valkey VM) | Low volume for OTP |
-| **API host** | Avoid **sleeping** free tiers for **payment webhooks**; use always-on small instance or accept cold-start risk on staging only |
-| **OTel** | Full Jaeger/SigNoz on **staging**; prod can start with Collector + one OSS backend or hosted OTLP |
+| **Web + API** | Two small containers (e.g. Fly); no separate staging stack — validate on PR CI + local |
+| **Postgres** (Supabase/Neon) | One production project; idle pause and connection limits — use pooler |
+| **Redis** (Upstash or Valkey in compose) | Low volume for OTP |
+| **API** | **Always-on** instance required for Cashfree webhooks |
+| **OTel** | Jaeger/SigNoz via **local** `docker compose` or OTLP to hosted collector in prod |
 
 ---
 
@@ -171,9 +172,9 @@ Both developers do frontend and backend. Each **slice owner** ships **API + UI +
 | **Account** | `/api/me`, trial, profile, feature gates |
 | **Billing** | Checkout, webhook, plans UI, sandbox E2E |
 | **Confusion** | Import, `next`/`show`, UI, teaser rules |
-| **Ship** | Deploy, CORS, rate limits, OTel, Vercel + API |
+| **Ship** | `ci.yml` / `deploy.yml`, Dockerfiles, CORS, rate limits, OTel |
 
-Shared learning **S0–S4** (Redis OTP, SMS, Cashfree, OTel) — **pair** on staging.
+Shared learning **S0–S4** (Redis OTP, SMS, Cashfree, OTel) — **pair** locally (and sandbox keys on prod once deployed).
 
 ---
 
@@ -182,7 +183,13 @@ Shared learning **S0–S4** (Redis OTP, SMS, Cashfree, OTel) — **pair** on sta
 **Web (`apps/web/.env.example`)**
 
 ```text
-VITE_API_URL=https://api-staging.example.com
+VITE_API_URL=http://localhost:8000
+```
+
+**Production web image (GHA build-arg):**
+
+```text
+VITE_API_URL=https://api.<your-production-host>
 ```
 
 **API (`services/api/.env.example`)**
