@@ -1,8 +1,8 @@
 # Gita Recite — Two-person phase plan (task lists)
 
-**Read with:** `docs/PROJECT_HANDOFF.md` (product, schema), `docs/TECH_STACK.md` (stack, deploy, OTel), `docs/er-diagram.md`  
+**Read with:** `docs/PROJECT_HANDOFF.md` (product, schema), `docs/TECH_STACK.md` (stack), `docs/FOLDER_STRUCTURE.md` (paths), `docs/er-diagram.md`  
 **Audience:** Person A, Person B, Cursor agents  
-**Style:** Vertical slices — both do UI + backend; each phase lists **both** people’s tasks  
+**Style:** Vertical slices — both do UI + backend; each phase lists **both** people’s tasks. API 🔒 paths are **files** under `backend/` (layered), not feature packages.  
 
 **Legend**
 
@@ -52,8 +52,8 @@ Swap A/B labels if you want — keep **one owner per Vx**.
 | One vertical ID = one primary owner until merged |
 | Shared contracts in `docs/API_CONTRACT.md` before UI gates |
 | Schema/migrations: **Person A only** unless PR reviewed |
-| Auth: `otp.py` (A) vs `sessions.py` (B) |
-| Billing: webhook (A) vs checkout + UI (B) |
+| Auth: `backend/app/api/routes/auth_otp.py` (A) vs `auth_sessions.py` (B) |
+| Billing: `billing_webhook.py` (A) vs `billing_checkout.py` + UI (B) |
 | Never commit `.env`; never add public `confusion.json` |
 | Frontend gates wait for `/api/me` from V5 |
 | Cashfree secrets: A owns webhook; B owns return URLs |
@@ -71,26 +71,26 @@ Swap A/B labels if you want — keep **one owner per Vx**.
 - [ ] Agree Person A / Person B names
 - [ ] Create Supabase project; share connection string via password manager (not chat)
 - [ ] Create Upstash Redis (or leave stub until S1)
-- [ ] Write root `README.md` (how to run web + api)
+- [ ] Write root `README.md` (how to run `frontend/` + `backend/`)
 
 ### Person A tasks
 
 | # | Task | Where |
 |---|------|--------|
-| A0.1 | Scaffold `services/api` FastAPI app | 🔒 `services/api/` |
+| A0.1 | Scaffold `backend/` FastAPI app (layers per FOLDER_STRUCTURE) | 🔒 `backend/` |
 | A0.2 | `GET /health` returns `{ "ok": true }` | 🔒 |
 | A0.3 | `.env.example` for API (`DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, …) | 🔒 |
-| A0.4 | Document how to run uvicorn locally | 🔒 README |
+| A0.4 | Document how to run uvicorn locally | 🔒 `backend/README.md` + root README |
 | A0.5 | 👀 Tell B the local API URL (`http://localhost:8000`) | — |
 
 ### Person B tasks
 
 | # | Task | Where |
 |---|------|--------|
-| B0.1 | Move current GitaHelper into `apps/web` | 🔒 `apps/web/` |
+| B0.1 | Move current GitaHelper into `frontend/` | 🔒 `frontend/` |
 | B0.2 | Ensure `npm run dev` / build works | 🔒 |
 | B0.3 | `.env.example` for web (`VITE_API_URL`) | 🔒 |
-| B0.4 | Keep `verse.json` in `apps/web/public/data/` | 🔒 |
+| B0.4 | Keep `verse.json` in `frontend/public/data/` | 🔒 |
 | B0.5 | 👀 Confirm to A that web runs without API | — |
 
 ### ✅ Phase 0 done when
@@ -115,7 +115,7 @@ Swap A/B labels if you want — keep **one owner per Vx**.
 | A1.5 | Stub OpenTelemetry init (full export in S3) | — |
 | A1.6 | 👀 Publish migration notes in PR | B must not edit `alembic/` |
 
-🔒 Paths: `services/api/`, `alembic/`, models
+🔒 Paths: `backend/alembic/`, `backend/app/db/`
 
 ### Person B — V2 Drill v1.3 (client-only)
 
@@ -128,7 +128,7 @@ Swap A/B labels if you want — keep **one owner per Vx**.
 | B2.5 | Keep uvacha UI; prepare to gate later | A exposes features in `/api/me` |
 | B2.6 | 👀 Demo A Show-7 / ch5-cap | — |
 
-🔒 Paths: `apps/web/src/**` only
+🔒 Paths: `frontend/src/**` only
 
 ### ✅ Phase 1 done when
 
@@ -170,22 +170,21 @@ Swap A/B labels if you want — keep **one owner per Vx**.
 | A3.5 | Document JSON in `docs/API_CONTRACT.md` | **B blocks on this** |
 | A3.6 | Postman collection or thin test page | B builds real UI in V4 |
 
-🔒 Paths: `services/api/app/auth/` (send/verify), Redis helpers  
-Prefer file: `auth/otp.py`
+🔒 Paths: `backend/app/api/routes/auth_otp.py`, `services/auth_service.py`, `adapters/redis.py`, `adapters/sms.py`
 
 ### Person B — V4 Password + sessions + auth UI
 
 | # | Task | Notes for A |
 |---|------|-------------|
 | B4.1 | Screens: phone → OTP → set password → login | Uses A’s V3 APIs |
-| B4.2 | Routes: `set-password`, `login`, `refresh`, `logout` | File: `auth/sessions.py` |
+| B4.2 | Routes: `set-password`, `login`, `refresh`, `logout` | File: `backend/app/api/routes/auth_sessions.py` + `session_service.py` |
 | B4.3 | Access JWT + refresh **hash** in `user_sessions` | — |
 | B4.4 | **One device:** revoke others on login | — |
 | B4.5 | Client: `device_id` + Authorization header | — |
 | B4.6 | Prove: 2nd browser kicks 1st | Demo to A |
 | B4.7 | 👀 Update `API_CONTRACT.md` token shapes | A needs for later routes |
 
-**Clash rule:** After V3, A does not edit session/login files. B PRs if touching shared auth package.
+**Clash rule:** After V3, A does not edit `auth_sessions.py` / `session_service.py`. B PRs if touching shared auth adapters.
 
 ### ✅ Phase 2 done when
 
@@ -212,7 +211,7 @@ Prefer file: `auth/otp.py`
 | A5.6 | Sample FREE `/me` JSON for B | Paste in contract |
 | A5.7 | Optional debug JSON page | — |
 
-🔒 Paths: `services/api/app/me/`, `app/entitlements/`
+🔒 Paths: `backend/app/api/routes/me.py`, `services/me_service.py`, `services/entitlement_service.py`
 
 ### Person B — V6 Profile + gates + trial
 
@@ -226,7 +225,7 @@ Prefer file: `auth/otp.py`
 | B6.6 | Cap chapters by `maxChapter` | — |
 | B6.7 | 👀 Confirm trial `/me` with A | |
 
-🔒 Paths: `apps/web` + profile/trial API routes (B). A does not edit those after V5 without PR.
+🔒 Paths: `frontend/` profile/trial UI; `backend/app/api/routes/trial.py`, `services/trial_service.py`. A does not edit those after V5 without PR.
 
 ### ✅ Phase 3 done when
 
@@ -260,7 +259,7 @@ Prefer file: `auth/otp.py`
 | A7.5 | Never trust frontend success alone | B only redirects |
 | A7.6 | 👀 Staging webhook URL + checklist for B | |
 
-🔒 Paths: `services/api/app/billing/webhook*`
+🔒 Paths: `backend/app/api/routes/billing_webhook.py`, `services/billing_service.py` (webhook apply), `adapters/cashfree.py` (verify)
 
 ### Person B — V8 Checkout UX + create order
 
@@ -273,7 +272,7 @@ Prefer file: `auth/otp.py`
 | B8.5 | Current plan + upgrade CTAs | — |
 | B8.6 | 👀 Demo A full sandbox purchase | |
 
-🔒 Paths: `apps/web` plans UI; `billing/checkout.py` (B) — do not edit webhook files
+🔒 Paths: `frontend/` plans UI; `backend/app/api/routes/billing_checkout.py` (B) — do not edit webhook files
 
 ### ✅ Phase 4 done when
 
@@ -298,7 +297,7 @@ Prefer file: `auth/otp.py`
 | A9.6 | Teaser % for CHAPTERS/PRO; full for trial/CONFUSION | Document mix choice |
 | A9.7 | 👀 Sample next/show JSON for B | |
 
-🔒 Paths: `services/api/app/confusion/`, `tools/confusion_import/`
+🔒 Paths: `backend/app/api/routes/confusion.py`, `services/confusion_service.py`, `services/show_window.py`, `repositories/confusion_repo.py`, `tools/confusion_import/`
 
 ### Person B — V10 Confusion UI + teaser UX
 
@@ -311,7 +310,7 @@ Prefer file: `auth/otp.py`
 | B10.5 | Lock after trial + upgrade CTA | — |
 | B10.6 | 👀 No confusion list in Network tab | With A |
 
-🔒 Paths: `apps/web` confusion UI — **never** `public/confusion.json`
+🔒 Paths: `frontend/` confusion UI — **never** `frontend/public/confusion.json`
 
 ### ✅ Phase 5 done when
 
@@ -348,7 +347,7 @@ Prefer file: `auth/otp.py`
 
 | # | Task | Notes for A |
 |---|------|-------------|
-| B12.1 | Vercel → `apps/web` | — |
+| B12.1 | Vercel → `frontend/` | — |
 | B12.2 | `VITE_API_URL` = staging/prod | — |
 | B12.3 | E2E: OTP → login → trial → pay → confusion | Report bugs to A |
 | B12.4 | Production Vercel | — |
@@ -364,8 +363,9 @@ Prefer file: `auth/otp.py`
 ## Cursor agent prompt
 
 ```text
-Read docs/PROJECT_HANDOFF.md, docs/TWO_PERSON_PHASE_PLAN.md, and docs/er-diagram.md.
+Read docs/PROJECT_HANDOFF.md, docs/FOLDER_STRUCTURE.md, docs/TWO_PERSON_PHASE_PLAN.md, and docs/er-diagram.md.
 I am Person [A|B] working on phase checkpoint [Vx / Sx].
+Paths: frontend/ + backend/ (api/routes → services → repositories → db).
 Both of us do UI+backend on vertical slices — see the other person's tasks in the same phase.
 Do not edit the other person's 🔒 paths. Follow PRD Ask/Show/plans/trial rules.
 ```

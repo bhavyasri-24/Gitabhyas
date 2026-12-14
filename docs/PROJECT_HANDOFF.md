@@ -9,9 +9,9 @@
 ## 0. How to use this doc
 
 1. Create / open the **new monorepo** (suggested: `gita-recite` or `gita-abhyas`).
-2. Put this file at `docs/PROJECT_HANDOFF.md`.
-3. Assign **Person A** and **Person B** to vertical checkpoints below (no overlapping folders within a week).
-4. Shared learning items (**S1–S5**) — both run on staging together.
+2. Put this file at `docs/PROJECT_HANDOFF.md`. Folders: **`frontend/`** + **`backend/`** — see [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md).
+3. Assign **Person A** and **Person B** to vertical checkpoints (no overlapping 🔒 files within a week).
+4. Shared learning items (**S0–S4**) — both run on staging together.
 
 ---
 
@@ -91,7 +91,7 @@ Local / GitHub **GitaHelper / GitaRecite**:
 - Devanagari → Telugu mapping; book-style Show (currently 3-verse chain — **product now requires 7**)  
 - No voice/mic in v1  
 
-Move into monorepo as `apps/web`.
+Move into monorepo as `frontend/`.
 
 ---
 
@@ -108,7 +108,7 @@ Move into monorepo as `apps/web`.
 | Payments | **Cashfree** (checkout + webhooks) |
 | Observability | Structured JSON logs + **OpenTelemetry** on FastAPI |
 | Gita text | `verse.json` on CDN with React |
-| Repo | New **monorepo**: `apps/web`, `services/api`, `tools/`, `docs/` |
+| Repo | New **monorepo**: `frontend/`, `backend/`, `tools/`, `docs/` — see [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) |
 
 ```text
 Phone → React (Vercel) + verse.json
@@ -238,30 +238,37 @@ Keep live contract in `docs/API_CONTRACT.md` as you implement.
 
 ## 5. Monorepo layout
 
+**Canonical tree:** [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) (`frontend/` + layered `backend/`).
+
 ```text
-gita-recite/
-├── apps/web/                 # React (from GitaHelper)
+gita-recite/                  # or Gitabhyas
+├── frontend/                 # React (from GitaHelper)
 │   └── public/data/verse.json
-├── services/api/             # FastAPI
+├── backend/                  # FastAPI layered monolith
 │   ├── app/
-│   │   ├── auth/
-│   │   ├── billing/
-│   │   ├── entitlements/
-│   │   ├── confusion/
-│   │   ├── me/
+│   │   ├── api/routes/       # HTTP
+│   │   ├── schemas/          # Pydantic request/response
+│   │   ├── services/         # business rules
+│   │   ├── repositories/     # SQL
+│   │   ├── db/models/        # ORM (not API JSON)
+│   │   ├── adapters/         # Redis, SMS, Cashfree
+│   │   ├── core/
 │   │   └── telemetry/
 │   └── alembic/
 ├── tools/confusion_import/
+├── data/                     # verse.json + confusion PDFs (not shipped)
 ├── docs/
-│   ├── PROJECT_HANDOFF.md           # product, schema, stack
-│   ├── TWO_PERSON_PHASE_PLAN.md     # A/B tasks per phase
+│   ├── PROJECT_HANDOFF.md
+│   ├── TECH_STACK.md
+│   ├── FOLDER_STRUCTURE.md
+│   ├── TWO_PERSON_PHASE_PLAN.md
 │   ├── er-diagram.md
 │   ├── GitaRecite-PRD.pdf
 │   └── API_CONTRACT.md
 └── README.md
 ```
 
-**Git:** feature branches `slice/<name>`; small PRs; avoid both editing same files in one PR.
+**Git:** feature branches `slice/<name>`; small PRs; avoid both editing same files in one PR. API ownership is **by file** under `backend/app/api/routes/` (e.g. `auth_otp.py` vs `auth_sessions.py`).
 
 ---
 
@@ -294,7 +301,7 @@ That file includes:
 - Week calendar + conflict rules
 - Cursor agent prompt for vertical slices
 
-Use that doc day-to-day for “what am I doing / what is my partner doing?”
+Use that doc day-to-day for “what am I doing / what is my partner doing?” 🔒 paths match `FOLDER_STRUCTURE.md`.
 
 ---
 
@@ -340,9 +347,10 @@ Working product name: **Gita Recite**. Alternatives: Gita Abhyas, Patha / Gita P
 ## 12. Cursor agent prompt (paste for new chat)
 
 ```text
-Read docs/PROJECT_HANDOFF.md, docs/TWO_PERSON_PHASE_PLAN.md, and docs/er-diagram.md.
-We are building Gita Recite: React (apps/web) + FastAPI (services/api) +
+Read docs/PROJECT_HANDOFF.md, docs/FOLDER_STRUCTURE.md, docs/TWO_PERSON_PHASE_PLAN.md, and docs/er-diagram.md.
+We are building Gita Recite: React (frontend/) + FastAPI (backend/) +
 Supabase Postgres (DB only) + Redis OTP + Cashfree + OpenTelemetry.
+Backend layers: api/routes → services → repositories + adapters → db/models.
 I am Person [A|B] on checkpoint [Vx / Sx].
 See the other person's tasks in the same phase in TWO_PERSON_PHASE_PLAN.md.
 Do not edit their 🔒 paths. Follow PRD Ask/Show/plans/trial rules.
@@ -356,7 +364,7 @@ Do not edit their 🔒 paths. Follow PRD Ask/Show/plans/trial rules.
 |------|----------|
 | `PROJECT_HANDOFF.md` | Product, stack, schema, API sketch |
 | `TECH_STACK.md` | Locked engineering stack, deploy, OTel, vertical slices |
-| `FOLDER_STRUCTURE.md` | Monorepo folder layout (`apps/web`, `services/api`, …) |
+| `FOLDER_STRUCTURE.md` | Path source of truth (`frontend/`, `backend/` layers) |
 | `TWO_PERSON_PHASE_PLAN.md` | Per-phase Person A + B task lists |
 | `er-diagram.md` | ER Mermaid |
 | `GitaRecite-PRD.pdf` | Simple product PRD |

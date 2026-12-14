@@ -1,9 +1,9 @@
 # Gita Recite — Tech stack & architecture (locked)
 
-**Read with:** [`PROJECT_HANDOFF.md`](./PROJECT_HANDOFF.md) (product, schema), [`TWO_PERSON_PHASE_PLAN.md`](./TWO_PERSON_PHASE_PLAN.md) (slices), [`er-diagram.md`](./er-diagram.md)  
+**Read with:** [`PROJECT_HANDOFF.md`](./PROJECT_HANDOFF.md) (product, schema), [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) (paths), [`TWO_PERSON_PHASE_PLAN.md`](./TWO_PERSON_PHASE_PLAN.md) (slices), [`er-diagram.md`](./er-diagram.md)  
 **Updated:** Dec 2026 · PRD v1.3  
 
-This document is the **engineering stack reference** for the monorepo (`apps/web`, `services/api`, `tools/`, `docs/`). Product rules (Ask/Show, plans, trial) stay in the handoff and PRD.
+This document is the **engineering stack reference** for the monorepo (`frontend/`, `backend/`, `tools/`, `docs/`). Product rules (Ask/Show, plans, trial) stay in the handoff and PRD. Paths: [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md).
 
 ---
 
@@ -11,7 +11,7 @@ This document is the **engineering stack reference** for the monorepo (`apps/web
 
 ```text
 Phone → React (Vercel) + verse.json (static / CDN)
-     → FastAPI (modular monolith)
+     → FastAPI (layered monolith in backend/)
           → PostgreSQL (plans, users, confusion_rows, …)
           → Redis protocol (OTP, rate limits)
           → SMS vendor
@@ -25,9 +25,9 @@ Phone → React (Vercel) + verse.json (static / CDN)
 
 | Piece | Choice |
 |-------|--------|
-| Framework | **React 19** + **Vite** + **TypeScript** (current GitaHelper app → `apps/web`) |
-| Host | **Vercel** (Hobby → production) |
-| Data | `verse.json` in `apps/web/public/data/` — Gita text on CDN; not in Postgres |
+| Framework | **React 19** + **Vite** + **TypeScript** (current GitaHelper app → `frontend/`) |
+| Host | **Vercel** (Hobby → production; root directory `frontend`) |
+| Data | `verse.json` in `frontend/public/data/` — Gita text on CDN; not in Postgres |
 | API client | `fetch` + **TanStack Query** → `VITE_API_URL` |
 | Auth storage | **Access token:** in-memory (short-lived). **Refresh:** `httpOnly`, `Secure`, `SameSite` cookie from API (preferred over localStorage). **`device_id`:** stable UUID in `localStorage` + request header |
 | CORS | `credentials: true` on client when using cookie refresh; API allows Vercel origins only |
@@ -40,7 +40,7 @@ Phone → React (Vercel) + verse.json (static / CDN)
 |-------|--------|
 | Language | **Python 3.12+** |
 | Framework | **FastAPI** |
-| Layout | **Modular monolith:** `auth`, `billing`, `entitlements`, `confusion`, `me`, `telemetry` |
+| Layout | **Layered monolith** in `backend/`: `api/routes` → `services` → `repositories` + `adapters` → `db/models`. Pydantic `schemas/` ≠ ORM. See [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) |
 | ORM | **SQLAlchemy 2** |
 | Migrations | **Alembic** (one migration owner per week; rotate between devs) |
 | Validation / settings | **Pydantic** / **pydantic-settings** |
@@ -126,8 +126,8 @@ Phone → React (Vercel) + verse.json (static / CDN)
 | Piece | Choice |
 |-------|--------|
 | Repo | **GitHub** monorepo |
-| Frontend CI | Vercel auto-deploy from `apps/web` |
-| Backend CI | **GitHub Actions** → Docker image → Fly / Render / Railway |
+| Frontend CI | Vercel auto-deploy from `frontend/` |
+| Backend CI | **GitHub Actions** → Docker image (`backend/`) → Fly / Render / Railway |
 | Confusion import | `tools/confusion_import/` — offline PDF/CSV → `confusion_rows` |
 | Branching | `slice/<name>`; small PRs; one vertical owner per week |
 
@@ -140,7 +140,7 @@ Phone → React (Vercel) + verse.json (static / CDN)
 | [`PROJECT_HANDOFF.md`](./PROJECT_HANDOFF.md) | Product, schema summary, API sketch |
 | [`TWO_PERSON_PHASE_PLAN.md`](./TWO_PERSON_PHASE_PLAN.md) | Vertical slices, S0–S4, phases 0–6 |
 | [`TECH_STACK.md`](./TECH_STACK.md) | This file — stack, deploy, observability |
-| [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) | Monorepo directory layout |
+| [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) | Path source of truth: `frontend/`, `backend/` layers |
 | [`er-diagram.md`](./er-diagram.md) | ER Mermaid |
 | [`API_CONTRACT.md`](./API_CONTRACT.md) | Live API JSON shapes (create in Phase 0) |
 | [`GitaRecite-PRD.pdf`](./GitaRecite-PRD.pdf) | Simple product PRD for stakeholders |
@@ -165,7 +165,7 @@ Both developers do frontend and backend. Each **slice owner** ships **API + UI +
 
 | Slice | Owner delivers |
 |-------|----------------|
-| **Drill** | Pada 1/2/Both, Ask 2w, Show 7, ch 1–5 cap (`apps/web`) |
+| **Drill** | Pada 1/2/Both, Ask 2w, Show 7, ch 1–5 cap (`frontend/`) |
 | **Schema** | Alembic, seeds, `/health`, DB notes |
 | **Auth** | OTP, password, sessions, one device, auth screens |
 | **Account** | `/api/me`, trial, profile, feature gates |
@@ -179,13 +179,13 @@ Shared learning **S0–S4** (Redis OTP, SMS, Cashfree, OTel) — **pair** on sta
 
 ## Environment variables (sketch)
 
-**Web (`apps/web/.env.example`)**
+**Web (`frontend/.env.example`)**
 
 ```text
 VITE_API_URL=https://api-staging.example.com
 ```
 
-**API (`services/api/.env.example`)**
+**API (`backend/.env.example`)**
 
 ```text
 DATABASE_URL=postgresql+asyncpg://...

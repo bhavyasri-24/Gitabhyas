@@ -3,7 +3,9 @@
 **Read with:** [`TECH_STACK.md`](./TECH_STACK.md), [`PROJECT_HANDOFF.md`](./PROJECT_HANDOFF.md)  
 **Updated:** Dec 2026  
 
-Target layout for Phase 0 onward. The repo may start as `docs/` + `data/` only; scaffold `apps/` and `services/` when bootstrapping.
+Target layout for Phase 0 onward. The repo may start as `docs/` + `data/` only; scaffold `frontend/` and `backend/` when bootstrapping.
+
+This file is the **path source of truth** (`frontend/`, `backend/`).
 
 ---
 
@@ -15,34 +17,55 @@ gita-recite/                          # or Gitabhyas (same layout)
 │   └── workflows/
 │       ├── api-ci.yml                # lint/test → Docker → deploy
 │       └── (optional) api-migrate.yml
-├── apps/
-│   └── web/                          # React 19 + Vite + TS → Vercel
-├── services/
-│   └── api/                          # FastAPI modular monolith
+├── frontend/                         # React 19 + Vite + TS → Vercel
+├── backend/                          # FastAPI layered monolith
 ├── tools/
 │   └── confusion_import/             # offline PDF/CSV → confusion_rows
 ├── docs/                             # product + contract
-├── data/                             # optional: source assets (not shipped to users)
-│   ├── verse.json                    # copy/sync → apps/web/public/data/
+├── data/                             # source assets (not shipped to users)
+│   ├── verse.json                    # copy/sync → frontend/public/data/
 │   └── *.pdf                         # confusion source PDFs (git or gitignore)
 ├── docker-compose.yml                # optional: local Valkey + OTel Collector + Jaeger
 ├── .gitignore
 └── README.md
 ```
 
+Run locally: `cd frontend && npm run dev`; `cd backend && uvicorn app.main:app`.
+
 ---
 
-## `apps/web/` (frontend)
+## Layers (backend)
+
+Call direction is one-way:
 
 ```text
-apps/web/
+api/routes  →  services  →  repositories + adapters  →  db/models
+```
+
+| Layer | Role |
+|-------|------|
+| `api/routes` | HTTP only: status codes, deps, call a service, return a schema |
+| `schemas` | Pydantic **request/response** — public contract (`API_CONTRACT.md`) |
+| `services` | Business rules (entitlements, trial, Show window, teaser %, webhook apply) |
+| `repositories` | SQLAlchemy queries; always `deleted = FALSE` |
+| `db/models` | ORM tables — **not** API JSON |
+| `adapters` | Redis, SMS, Cashfree HTTP — not Postgres |
+
+Routes never import `db.models`. Repositories never import API schemas. Services map ORM → schema (or a small mapper). Redis OTP is an **adapter**, not a repository.
+
+---
+
+## `frontend/`
+
+```text
+frontend/
 ├── public/
 │   └── data/
 │       └── verse.json                # Gita text (CDN/static)
 ├── src/
 │   ├── main.tsx
 │   ├── App.tsx
-│   ├── api/                          # fetch + TanStack Query clients
+│   ├── api/                          # fetch + TanStack Query (DTOs match backend schemas)
 │   │   ├── client.ts                 # VITE_API_URL, credentials
 │   │   ├── auth.ts
 │   │   ├── me.ts
@@ -67,82 +90,104 @@ apps/web/
 ├── tsconfig.json
 ├── package.json
 ├── .env.example                      # VITE_API_URL
-└── vercel.json                       # optional: root directory apps/web
+└── vercel.json                       # Vercel root directory: frontend
 ```
 
 **Do not add** `public/confusion.json`. Hard-śloka list stays in Postgres; practice is one round at a time via API.
 
 ---
 
-## `services/api/` (backend)
+## `backend/`
 
 ```text
-services/api/
+backend/
 ├── app/
-│   ├── main.py                       # FastAPI app, mount routers, CORS
+│   ├── main.py                       # FastAPI app, CORS, include api.router
 │   ├── config.py                     # pydantic-settings (DATABASE_URL, REDIS, JWT, OTEL, …)
+│   ├── api/
+│   │   ├── deps.py                   # get_current_user, rate limits (uses core + db session)
+│   │   ├── router.py                 # include all route modules
+│   │   └── routes/                   # HTTP handlers only
+│   │       ├── health.py             # GET /health
+│   │       ├── auth_otp.py           # POST /auth/send-otp, verify-otp
+│   │       ├── auth_sessions.py      # set-password, login, refresh, logout
+│   │       ├── me.py                 # GET /api/me, PATCH /api/me/profile
+│   │       ├── trial.py              # POST /api/trial/start
+│   │       ├── billing_checkout.py   # POST /api/billing/checkout
+│   │       ├── billing_webhook.py    # POST /api/billing/webhook/cashfree
+│   │       └── confusion.py          # POST /api/confusion/next, /show
+│   ├── schemas/                      # Pydantic request/response (not ORM)
+│   │   ├── auth.py
+│   │   ├── me.py
+│   │   ├── billing.py
+│   │   └── confusion.py
+│   ├── services/                     # business logic; no FastAPI Request
+│   │   ├── auth_service.py           # OTP verify, create user + FREE subscription
+│   │   ├── session_service.py        # password, JWT, one-device revoke
+│   │   ├── entitlement_service.py    # plan features ∪ trial; maxChapter; teaser %
+│   │   ├── me_service.py
+│   │   ├── trial_service.py
+│   │   ├── billing_service.py        # checkout session; apply webhook events
+│   │   ├── confusion_service.py      # pick row, askText, entitlement 403
+│   │   └── show_window.py            # 7 verses by verse_order; free never ch 6+
+│   ├── repositories/                 # SQL only
+│   │   ├── user_repo.py
+│   │   ├── session_repo.py
+│   │   ├── plan_repo.py
+│   │   ├── subscription_repo.py
+│   │   ├── payment_repo.py
+│   │   └── confusion_repo.py
+│   ├── db/
+│   │   ├── session.py                # engine, Session, get_db
+│   │   ├── base.py                   # DeclarativeBase + soft-delete mixin
+│   │   └── models/                   # SQLAlchemy tables
+│   │       ├── user.py
+│   │       ├── session.py
+│   │       ├── plan.py
+│   │       ├── subscription.py
+│   │       ├── payment.py
+│   │       ├── confusion.py
+│   │       └── locale.py
+│   ├── adapters/                     # external I/O
+│   │   ├── redis.py                  # OTP TTL, rate limits
+│   │   ├── sms.py
+│   │   └── cashfree.py               # signature verify, hosted checkout HTTP
 │   ├── core/
-│   │   ├── database.py               # SQLAlchemy engine/session
-│   │   ├── redis.py                  # redis.asyncio client
-│   │   ├── security.py               # JWT encode/decode, password helpers
-│   │   ├── deps.py                   # get_db, get_current_user, rate limit deps
+│   │   ├── security.py               # JWT encode/decode, password hash
+│   │   ├── exceptions.py             # NotEntitled, OtpInvalid, TrialAlreadyUsed
 │   │   └── logging.py                # structured JSON + trace context
-│   ├── models/                       # SQLAlchemy ORM (all tables)
-│   │   ├── __init__.py
-│   │   ├── user.py
-│   │   ├── session.py
-│   │   ├── plan.py
-│   │   ├── subscription.py
-│   │   ├── payment.py
-│   │   ├── confusion.py
-│   │   └── locale.py
-│   ├── schemas/                      # shared Pydantic DTOs (optional split per module)
-│   ├── auth/
-│   │   ├── router.py                 # /auth/*
-│   │   ├── otp.py                    # send-otp, verify-otp
-│   │   ├── sessions.py               # set-password, login, refresh, logout
-│   │   └── service.py                # user create + FREE subscription
-│   ├── entitlements/
-│   │   ├── service.py                # resolve features, maxChapter, teaser %
-│   │   └── constants.py              # feature ids, trial bundle
-│   ├── me/
-│   │   ├── router.py                 # /api/me, /api/me/profile, /api/trial/start
-│   │   └── service.py
-│   ├── billing/
-│   │   ├── router.py
-│   │   ├── checkout.py               # POST /api/billing/checkout
-│   │   ├── webhook_cashfree.py       # POST /api/billing/webhook/cashfree
-│   │   └── service.py
-│   ├── confusion/
-│   │   ├── router.py                 # /api/confusion/next, /show
-│   │   ├── service.py                # pick row, askText, verse_orders window
-│   │   └── teaser.py                 # 15–20% mix for CHAPTERS/PRO
 │   └── telemetry/
-│       ├── otel.py                   # OTel init + instrumentors
+│       ├── otel.py
 │       └── middleware.py             # request_id (if not only OTel)
-├── alembic/
-│   ├── env.py
+├── alembic/                          # migrations (not inside db/models)
+│   ├── env.py                        # imports app.db.models
 │   ├── script.py.mako
 │   └── versions/                     # one migration owner per week
-├── tests/                            # optional v1: auth, entitlements, webhook
-│   ├── test_health.py
-│   └── …
+├── tests/
+│   ├── api/                          # HTTP / auth headers
+│   ├── services/                     # entitlements, show window, teaser, webhook apply
+│   └── repositories/
 ├── Dockerfile
-├── pyproject.toml                    # or requirements.txt + requirements-dev.txt
+├── pyproject.toml
 ├── .env.example
-└── README.md                         # uvicorn locally, migrate, env vars
+└── README.md                         # uvicorn, migrate, env vars
 ```
 
-### HTTP routes → modules
+Split `auth_otp` vs `auth_sessions` and `billing_checkout` vs `billing_webhook` so two people can own files without sharing one route module.
 
-| Route | Module |
-|-------|--------|
-| `GET /health` | `main.py` or `core/health.py` |
-| `/auth/*` | `auth/` |
-| `/api/me`, `/api/me/profile`, `/api/trial/start` | `me/` |
-| `/api/billing/*` | `billing/` |
-| `/api/confusion/*` | `confusion/` |
-| (library only) | `entitlements/`, `telemetry/` |
+### HTTP routes → files
+
+| Route | File |
+|-------|------|
+| `GET /health` | `app/api/routes/health.py` |
+| `POST /auth/send-otp`, `/auth/verify-otp` | `app/api/routes/auth_otp.py` |
+| `/auth/set-password`, `/login`, `/refresh`, `/logout` | `app/api/routes/auth_sessions.py` |
+| `GET /api/me`, `PATCH /api/me/profile` | `app/api/routes/me.py` |
+| `POST /api/trial/start` | `app/api/routes/trial.py` |
+| `POST /api/billing/checkout` | `app/api/routes/billing_checkout.py` |
+| `POST /api/billing/webhook/cashfree` | `app/api/routes/billing_webhook.py` |
+| `POST /api/confusion/next`, `/show` | `app/api/routes/confusion.py` |
+| (no HTTP) | `entitlement_service`, `show_window`, `telemetry/` |
 
 See [`PROJECT_HANDOFF.md`](./PROJECT_HANDOFF.md) §4 for the full API list.
 
@@ -153,13 +198,13 @@ See [`PROJECT_HANDOFF.md`](./PROJECT_HANDOFF.md) §4 for the full API list.
 ```text
 tools/confusion_import/
 ├── README.md                         # CSV columns, run against staging/prod DB
-├── import_confusion.py               # upsert confusion_rows
-├── requirements.txt                  # thin deps if not using services/api venv
+├── import_confusion.py               # upsert via confusion_repo / db.models
+├── requirements.txt                  # thin deps if not using backend venv
 └── samples/
     └── confusion.template.csv        # chapter, verse, verse_order, forced_prev_pada, …
 ```
 
-Source PDFs can live in repo root `data/`; export to CSV offline, then import—never expose the full list via the web app.
+Uses `backend` models/repos, **not** HTTP. Source PDFs live in repo `data/`; export to CSV offline — never expose the full list via the web app.
 
 ---
 
@@ -182,7 +227,7 @@ docs/
 ## Optional local stack (`docker-compose.yml`)
 
 ```text
-# Infra only — run API via uvicorn on host
+# Infra only — run API via uvicorn on host (backend/)
 services:
   valkey:        # Redis protocol (OTP, rate limits)
   otel-collector:
@@ -196,23 +241,26 @@ services:
 | Today | Target |
 |-------|--------|
 | `docs/*` | Keep |
-| `data/verse.json` | Also `apps/web/public/data/verse.json` after web move |
-| `data/*.pdf` | Import sources only; not under `apps/web/public` |
-| No `apps/`, `services/` | Create in Phase 0 (`TWO_PERSON_PHASE_PLAN.md`) |
+| `data/verse.json` | Also `frontend/public/data/verse.json` after web move |
+| `data/*.pdf` | Import sources only; not under `frontend/public` |
+| No `frontend/`, `backend/` | Create in Phase 0 (`TWO_PERSON_PHASE_PLAN.md`) |
 
 ---
 
 ## Vertical slice → folders (ownership)
 
+Feature folders are gone on the API. Own **files** under `backend/app/…` plus `frontend/` screens. Do not both edit the same route file.
+
 | Slice | Primary paths |
 |-------|----------------|
-| Schema | `services/api/alembic/`, `app/models/` |
-| Drill | `apps/web/src/features/drill/`, `lib/verseOrder.ts` |
-| Auth | `app/auth/`, `apps/web/src/features/auth/` |
-| Account | `app/me/`, `app/entitlements/`, profile/trial UI |
-| Billing | `app/billing/`, `apps/web/src/features/plans/` |
-| Confusion | `app/confusion/`, `tools/confusion_import/`, `features/confusion/` |
-| Ship | `app/telemetry/`, `.github/`, Docker, Vercel config |
+| Schema | `backend/alembic/`, `backend/app/db/` |
+| Drill | `frontend/src/features/drill/`, `frontend/src/lib/verseOrder.ts` |
+| Auth (OTP) | `backend/app/api/routes/auth_otp.py`, `services/auth_service.py`, `adapters/sms.py`, `adapters/redis.py` |
+| Auth (sessions) | `backend/app/api/routes/auth_sessions.py`, `services/session_service.py`, `frontend/src/features/auth/` |
+| Account | `routes/me.py`, `routes/trial.py`, `me_service`, `trial_service`, `entitlement_service`, profile/trial UI |
+| Billing | `billing_checkout.py` + plans UI vs `billing_webhook.py` + `adapters/cashfree.py` |
+| Confusion | `routes/confusion.py`, `confusion_service`, `confusion_repo`, `tools/confusion_import/`, `frontend/.../confusion/` |
+| Ship | `backend/app/telemetry/`, `.github/`, `backend/Dockerfile`, Vercel `frontend` |
 
 ---
 
