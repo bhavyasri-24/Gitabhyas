@@ -1,6 +1,7 @@
-# Gita Recite — Monorepo folder structure
+# Gitabhyas — Monorepo folder structure
 
-**Read with:** [`TECH_STACK.md`](./TECH_STACK.md), [`PROJECT_HANDOFF.md`](./PROJECT_HANDOFF.md)  
+**Repo name:** `gitabhyas` · **Product:** Gita Recite  
+**Read with:** [`TECH_STACK.md`](./TECH_STACK.md), [`DEPLOY_CI.md`](./DEPLOY_CI.md), [`PROJECT_HANDOFF.md`](./PROJECT_HANDOFF.md)  
 **Updated:** Dec 2026  
 
 Target layout for Phase 0 onward. The repo may start as `docs/` + `data/` only; scaffold `frontend/` and `backend/` when bootstrapping.
@@ -12,20 +13,22 @@ This file is the **path source of truth** (`frontend/`, `backend/`).
 ## Root
 
 ```text
-gita-recite/                          # or Gitabhyas (same layout)
+gitabhyas/
 ├── .github/
 │   └── workflows/
-│       ├── api-ci.yml                # lint/test → Docker → deploy
-│       └── (optional) api-migrate.yml
-├── frontend/                         # React 19 + Vite + TS → Vercel
-├── backend/                          # FastAPI layered monolith
+│       ├── ci.yml                    # PR: lint/test + docker build (no deploy)
+│       └── deploy.yml                # push main → production web + api (+ migrate)
+├── frontend/                         # React 19 + Vite + TS → Docker (nginx) → prod
+├── backend/                          # FastAPI layered monolith → Docker → prod
 ├── tools/
 │   └── confusion_import/             # offline PDF/CSV → confusion_rows
-├── docs/                             # product + contract
+├── docs/
+│   ├── DEPLOY_CI.md                  # CI/CD, prod-only policy, secrets
+│   └── …
 ├── data/                             # source assets (not shipped to users)
 │   ├── verse.json                    # copy/sync → frontend/public/data/
 │   └── *.pdf                         # confusion source PDFs (git or gitignore)
-├── docker-compose.yml                # optional: local Valkey + OTel Collector + Jaeger
+├── docker-compose.yml                # local: valkey, otel, jaeger (+ optional full profile)
 ├── .gitignore
 └── README.md
 ```
@@ -61,7 +64,7 @@ Routes never import `db.models`. Repositories never import API schemas. Services
 frontend/
 ├── public/
 │   └── data/
-│       └── verse.json                # Gita text (CDN/static)
+│       └── verse.json                # Gita text (served by nginx in prod)
 ├── src/
 │   ├── main.tsx
 │   ├── App.tsx
@@ -89,9 +92,14 @@ frontend/
 ├── vite.config.ts
 ├── tsconfig.json
 ├── package.json
-├── .env.example                      # VITE_API_URL
-└── vercel.json                       # Vercel root directory: frontend
+├── Dockerfile                        # multi-stage: Vite build → nginx serves dist/
+├── nginx.conf                        # SPA try_files, static asset caching
+├── .dockerignore
+├── .env.example                      # VITE_API_URL for local dev
+└── README.md
 ```
+
+**Production build:** GitHub Actions passes `VITE_API_URL` as a **Docker build-arg** (production API URL). See [`DEPLOY_CI.md`](./DEPLOY_CI.md).
 
 **Do not add** `public/confusion.json`. Hard-śloka list stays in Postgres; practice is one round at a time via API.
 
@@ -168,7 +176,8 @@ backend/
 │   ├── services/                     # entitlements, show window, teaser, webhook apply
 │   └── repositories/
 ├── Dockerfile
-├── pyproject.toml
+├── .dockerignore
+├── pyproject.toml                    # or requirements.txt + requirements-dev.txt
 ├── .env.example
 └── README.md                         # uvicorn, migrate, env vars
 ```
@@ -193,11 +202,27 @@ See [`PROJECT_HANDOFF.md`](./PROJECT_HANDOFF.md) §4 for the full API list.
 
 ---
 
+## CI/CD (Docker + GitHub Actions)
+
+Both apps ship as containers; **only `main` deploys to production**. Details: [`DEPLOY_CI.md`](./DEPLOY_CI.md).
+
+| Workflow | Trigger | Action |
+|----------|---------|--------|
+| `ci.yml` | `pull_request` | Test/lint web + api; optional `docker build`; **no deploy** |
+| `deploy.yml` | `push` to `main` | Build+push GHCR; deploy `gitabhyas-web` + `gitabhyas-api`; `alembic upgrade head` |
+
+| Image | Dockerfile | Config |
+|-------|------------|--------|
+| **web** | `frontend/Dockerfile` | Build-arg `VITE_API_URL` → prod API |
+| **api** | `backend/Dockerfile` | Runtime env: DB, Redis, JWT, CORS, Cashfree, OTel |
+
+---
+
 ## `tools/confusion_import/`
 
 ```text
 tools/confusion_import/
-├── README.md                         # CSV columns, run against staging/prod DB
+├── README.md                         # CSV columns; import to production DB with care
 ├── import_confusion.py               # upsert via confusion_repo / db.models
 ├── requirements.txt                  # thin deps if not using backend venv
 └── samples/
@@ -215,6 +240,7 @@ docs/
 ├── PROJECT_HANDOFF.md
 ├── TECH_STACK.md
 ├── FOLDER_STRUCTURE.md               # this file
+├── DEPLOY_CI.md
 ├── TWO_PERSON_PHASE_PLAN.md
 ├── er-diagram.md
 ├── API_CONTRACT.md                   # live JSON shapes (Phase 0)
@@ -224,14 +250,18 @@ docs/
 
 ---
 
-## Optional local stack (`docker-compose.yml`)
+## Local stack (`docker-compose.yml`)
 
 ```text
-# Infra only — run API via uvicorn on host (backend/)
+# Default profile: infra only — run web (`frontend/`) and API (`backend/`) on the host
 services:
-  valkey:        # Redis protocol (OTP, rate limits)
+  valkey:            # Redis protocol (OTP, rate limits)
   otel-collector:
-  jaeger:        # traces UI (or SigNoz)
+  jaeger:            # trace UI (or SigNoz)
+
+# Optional profile `full`:
+  web:               # build context frontend
+  api:               # build context backend; depends_on valkey
 ```
 
 ---
@@ -240,10 +270,10 @@ services:
 
 | Today | Target |
 |-------|--------|
-| `docs/*` | Keep |
+| `docs/*` | Keep; add/update CI docs |
 | `data/verse.json` | Also `frontend/public/data/verse.json` after web move |
 | `data/*.pdf` | Import sources only; not under `frontend/public` |
-| No `frontend/`, `backend/` | Create in Phase 0 (`TWO_PERSON_PHASE_PLAN.md`) |
+| No `frontend/`, `backend/`, `.github/` | Phase 0 + Phase 6 (ship) |
 
 ---
 
@@ -260,7 +290,7 @@ Feature folders are gone on the API. Own **files** under `backend/app/…` plus 
 | Account | `routes/me.py`, `routes/trial.py`, `me_service`, `trial_service`, `entitlement_service`, profile/trial UI |
 | Billing | `billing_checkout.py` + plans UI vs `billing_webhook.py` + `adapters/cashfree.py` |
 | Confusion | `routes/confusion.py`, `confusion_service`, `confusion_repo`, `tools/confusion_import/`, `frontend/.../confusion/` |
-| Ship | `backend/app/telemetry/`, `.github/`, `backend/Dockerfile`, Vercel `frontend` |
+| Ship | `.github/workflows/`, `frontend/Dockerfile`, `backend/Dockerfile`, `docker-compose.yml`, `docs/DEPLOY_CI.md`, `backend/app/telemetry/` |
 
 ---
 
