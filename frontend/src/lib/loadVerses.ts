@@ -1,4 +1,5 @@
 import { parseAllVerses } from './parseVerse'
+import { withEffectiveSpeakers } from './uvachaSpeaker'
 import { sortByOrder } from './verseOrder'
 import type { GitaScript, ParsedVerse, TeluguVerseRow, VerseRaw } from './types'
 
@@ -38,7 +39,7 @@ export async function loadVerseCorpus(): Promise<{
   const rawRes = await fetch('/data/verse.json')
   if (!rawRes.ok) throw new Error(`verse.json HTTP ${rawRes.status}`)
   const raw = (await rawRes.json()) as VerseRaw[]
-  const parsed = sortByOrder(parseAllVerses(raw))
+  const parsed = withEffectiveSpeakers(sortByOrder(parseAllVerses(raw)))
 
   let telugu: TeluguVerseRow[] | null = null
   try {
@@ -51,9 +52,12 @@ export async function loadVerseCorpus(): Promise<{
   }
 
   if (telugu?.length) {
-    return mergeTeluguOverlay(parsed, telugu)
+    const merged = mergeTeluguOverlay(parsed, telugu)
+    return {
+      verses: withEffectiveSpeakers(merged.verses),
+      script: merged.script,
+    }
   }
 
-  // Display: Devanagari source in verse.json → toTelugu() at parse time
   return { verses: parsed, script: 'telugu' }
 }
