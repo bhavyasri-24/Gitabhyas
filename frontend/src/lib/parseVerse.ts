@@ -1,4 +1,5 @@
 import { toTelugu } from './toTelugu'
+import { speakerFromUvachaDev } from './uvachaSpeaker'
 import type { ParsedVerse, VerseRaw } from './types'
 
 const UVACHA_LINE_END_RE = /उवाच\s*$/u
@@ -36,11 +37,13 @@ function fromPadas(
   const pada1 = cleanPada(pada1Dev)
   const pada2 = cleanPada(pada2Dev)
   if (!pada1 || !pada2) return null
+  const uvachaTrim = uvachaDev?.trim() ?? null
   return {
     chapter: raw.chapter_number,
     verse: raw.verse_number,
     verseOrder: raw.verse_order,
-    uvacha: uvachaDev ? toTelugu(uvachaDev.trim()) : null,
+    uvacha: uvachaTrim ? toTelugu(uvachaTrim) : null,
+    speakerAtHeading: uvachaTrim ? speakerFromUvachaDev(uvachaTrim) : undefined,
     pada1: toTelugu(pada1),
     pada2: toTelugu(pada2),
   }

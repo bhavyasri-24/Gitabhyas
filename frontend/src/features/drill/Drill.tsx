@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { BookPanel } from '../../components/BookPanel'
+import { FREE_ENTITLEMENTS, hasFeature } from '../../lib/entitlements'
 import { loadVerseCorpus } from '../../lib/loadVerses'
+import {
+  applyPracticeFilters,
+  clampChaptersForEntitlements,
+  defaultPracticeFilters,
+  effectivePadaSlots,
+  filtersSummaryPills,
+  type UpgradeReason,
+} from '../../lib/practiceFilters'
 import {
   buildDeck,
   createQueue,
@@ -13,29 +22,42 @@ import {
 import {
   FREE_MAX_CHAPTER,
   SHOW_WINDOW,
+  buildAskByNumber,
   buildAskForPada,
-  filterByChapters,
   showWindow,
 } from '../../lib/verseOrder'
-import type { AskRound, GitaScript, PadaChoice, ParsedVerse } from '../../lib/types'
+import type { AskRound, GitaScript, ParsedVerse, PracticeFilters } from '../../lib/types'
+import { FilterBar } from './FilterBar'
+import { FilterSheet } from './FilterSheet'
+import { UpgradeSheet } from './UpgradeSheet'
 import './Drill.css'
 
-const FREE_CHAPTERS = [1, 2, 3, 4, 5] as const
-
-function chaptersKey(chapters: number[]): string {
-  return [...chapters].sort((a, b) => a - b).join(',')
+function filtersKey(f: PracticeFilters): string {
+  return JSON.stringify({
+    chapters: [...f.chapters].sort((a, b) => a - b),
+    uvachas: [...f.uvachas].sort(),
+    padas: [...f.padas].sort(),
+    askByNumber: f.askByNumber,
+    confusionOnly: f.confusionOnly,
+  })
 }
 
 export function Drill() {
+  const entitlements = FREE_ENTITLEMENTS
+
   const [all, setAll] = useState<ParsedVerse[]>([])
   const [gitaScript, setGitaScript] = useState<GitaScript>('devanagari')
   const [loadError, setLoadError] = useState<string | null>(null)
-  const [padaChoice, setPadaChoice] = useState<PadaChoice>('pada1')
-  const [chapters, setChapters] = useState<number[]>([...FREE_CHAPTERS])
+  const [filters, setFilters] = useState<PracticeFilters>(() => defaultPracticeFilters())
+  const [filterSheetOpen, setFilterSheetOpen] = useState(false)
+  const [upgradeReason, setUpgradeReason] = useState<UpgradeReason | null>(null)
   const [practiceQueue, setPracticeQueue] = useState<PracticeQueue | null>(null)
   const [currentCard, setCurrentCard] = useState<PracticeCard | null>(null)
   const [round, setRound] = useState<AskRound | null>(null)
   const [shown, setShown] = useState<ParsedVerse[] | null>(null)
+
+  const canNumber = hasFeature(entitlements, 'NUMBERING')
+  const canConfusion = hasFeature(entitlements, 'CONFUSION')
 
   useEffect(() => {
     let cancelled = false
@@ -55,15 +77,26 @@ export function Drill() {
   }, [])
 
   const pool = useMemo(
-    () => filterByChapters(all, chapters.length ? chapters : [...FREE_CHAPTERS]),
-    [all, chapters],
+    () => applyPracticeFilters(all, filters, entitlements),
+    [all, filters, entitlements],
   )
 
-  const allCards = useMemo(() => buildDeck(pool, padaChoice), [pool, padaChoice])
+  const padas = useMemo(() => effectivePadaSlots(filters.padas), [filters.padas])
+  const allCards = useMemo(() => buildDeck(pool, padas), [pool, padas])
 
   const deckSettingsKey = useMemo(
-    () => `${chaptersKey(chapters)}|${padaChoice}|${pool.length}`,
-    [chapters, padaChoice, pool.length],
+    () => `${filtersKey(filters)}|${pool.length}`,
+    [filters, pool.length],
+  )
+
+  const buildRound = useCallback(
+    (verse: ParsedVerse, pada: 'pada1' | 'pada2') => {
+      if (filters.askByNumber && canNumber) {
+        return buildAskByNumber(verse, pada)
+      }
+      return buildAskForPada(verse, pada, 2)
+    },
+    [filters.askByNumber, canNumber],
   )
 
   useEffect(() => {
@@ -80,13 +113,16 @@ export function Drill() {
     setShown(null)
   }, [deckSettingsKey, allCards])
 
-  const applyCard = useCallback((card: PracticeCard) => {
-    const verse = findVerse(all, card.verseOrder)
-    if (!verse) return
-    setCurrentCard(card)
-    setRound(buildAskForPada(verse, card.pada, 2))
-    setShown(null)
-  }, [all])
+  const applyCard = useCallback(
+    (card: PracticeCard) => {
+      const verse = findVerse(all, card.verseOrder)
+      if (!verse) return
+      setCurrentCard(card)
+      setRound(buildRound(verse, card.pada))
+      setShown(null)
+    },
+    [all, buildRound],
+  )
 
   const pullNextCard = useCallback(() => {
     if (!practiceQueue || allCards.length === 0) return
@@ -110,14 +146,13 @@ export function Drill() {
   }, [all, round])
 
   const onNextWord = useCallback(() => {
-    if (!round) return
+    if (!round || filters.askByNumber) return
     if (round.wordCount >= round.maxWords) return
     const nextCount = round.wordCount + 1
     setRound(buildAskForPada(round.verse, round.pada, nextCount))
     setShown(null)
-  }, [round])
+  }, [round, filters.askByNumber])
 
-  /** Missed / forgot / practice again — same card goes to end, then next random hint. */
   const onPracticeAgainLater = useCallback(() => {
     if (!currentCard || !practiceQueue) return
     const withRequeue = requeueAtEnd(practiceQueue, currentCard)
@@ -131,31 +166,35 @@ export function Drill() {
     }
   }, [currentCard, practiceQueue, allCards, applyCard])
 
-  const isAllChapters =
-    chapters.length === FREE_CHAPTERS.length &&
-    FREE_CHAPTERS.every((ch) => chapters.includes(ch))
-
-  const selectAllChapters = () => {
-    setChapters([...FREE_CHAPTERS])
-  }
-
-  const toggleChapter = (ch: number) => {
-    setChapters((prev) => {
-      const allOn =
-        prev.length === FREE_CHAPTERS.length && FREE_CHAPTERS.every((c) => prev.includes(c))
-      if (allOn) {
-        return [ch]
+  const applyFilters = useCallback(
+    (next: PracticeFilters) => {
+      const chapters = clampChaptersForEntitlements(next.chapters, entitlements)
+      let uvachas = next.uvachas
+      if (uvachas.length > 0 && !hasFeature(entitlements, 'UVACHA')) {
+        uvachas = []
       }
-      if (prev.includes(ch)) {
-        const next = prev.filter((c) => c !== ch)
-        return next.length ? next : prev
-      }
-      return [...prev, ch].sort((a, b) => a - b)
-    })
-  }
+      let askByNumber = next.askByNumber
+      if (askByNumber && !canNumber) askByNumber = false
+      let confusionOnly = next.confusionOnly
+      if (confusionOnly && !canConfusion) confusionOnly = false
+      setFilters({ ...next, chapters, uvachas, askByNumber, confusionOnly })
+    },
+    [entitlements, canNumber, canConfusion],
+  )
 
+  const openUpgrade = useCallback((reason: UpgradeReason) => {
+    setUpgradeReason(reason)
+  }, [])
+
+  const summaryPills = useMemo(
+    () => filtersSummaryPills(filters, entitlements),
+    [filters, entitlements],
+  )
+  const showVerseNumbers = filters.askByNumber && canNumber
   const inRound = Boolean(currentCard && round)
-  const canNextWord = Boolean(round && round.wordCount < round.maxWords)
+  const canNextWord = Boolean(
+    round && !filters.askByNumber && round.wordCount < round.maxWords,
+  )
 
   if (loadError) {
     return (
@@ -179,68 +218,46 @@ export function Drill() {
         <span className="app-bar-title">Gitabhyas</span>
       </header>
 
+      <FilterBar
+        pills={summaryPills}
+        onOpenFilters={() => setFilterSheetOpen(true)}
+      />
+
       <div className="drill-scroll">
-        <section className="drill-controls" aria-label="Practice settings">
-          <p className="control-label">Pada</p>
-          <div className="seg" role="group" aria-label="Pada">
-            {(
-              [
-                ['pada1', 'Pada 1'],
-                ['pada2', 'Pada 2'],
-                ['both', 'Both'],
-              ] as const
-            ).map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                className={padaChoice === value ? 'seg-btn active' : 'seg-btn'}
-                onClick={() => setPadaChoice(value)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <p className="control-label">Chapters</p>
-          <div className="chapters">
-            <button
-              type="button"
-              className={isAllChapters ? 'chip chip-all active' : 'chip chip-all'}
-              onClick={selectAllChapters}
-              aria-pressed={isAllChapters}
-            >
-              All
-            </button>
-            {FREE_CHAPTERS.map((ch) => (
-              <button
-                key={ch}
-                type="button"
-                className={
-                  !isAllChapters && chapters.includes(ch) ? 'chip active' : 'chip'
-                }
-                onClick={() => toggleChapter(ch)}
-                aria-pressed={chapters.includes(ch)}
-              >
-                {ch}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="hint-card" aria-live="polite">
+        <section className="hint-card" aria-live="polite" aria-label="Ask hint">
           {round ? (
             <>
-              <p className="hint-kicker">Recite from memory</p>
-              <p className="hint-text">{round.askText}</p>
+              <p className="hint-kicker">
+                {filters.askByNumber && canNumber ? 'Recite this śloka' : 'Recite from memory'}
+              </p>
+              <p className="hint-text" dir="auto">
+                {round.askText
+                  .trim()
+                  .split(/\s+/)
+                  .filter(Boolean)
+                  .map((word, idx) => (
+                    <span
+                      key={`${round.verse.verseOrder}-${round.pada}-${round.wordCount}-${idx}`}
+                      className="hint-word"
+                    >
+                      {word}
+                    </span>
+                  ))}
+              </p>
             </>
           ) : (
-            <p className="hint-empty">Tap <strong>Ask</strong> for a short hint. Recite, then <strong>Show</strong>.</p>
+            <>
+              <p className="hint-kicker">Ask</p>
+              <p className="hint-empty">
+                Tap <strong>Ask</strong> for a short hint. Recite, then <strong>Show</strong>.
+              </p>
+            </>
           )}
         </section>
 
         {shown ? (
-          <section className="answer-block">
-            <BookPanel verses={shown} />
+          <section className="answer-block" aria-label="Shown passage">
+            <BookPanel verses={shown} showVerseNumbers={showVerseNumbers} />
           </section>
         ) : null}
       </div>
@@ -276,6 +293,19 @@ export function Drill() {
           </button>
         </div>
       </footer>
+
+      <FilterSheet
+        open={filterSheetOpen}
+        applied={filters}
+        entitlements={entitlements}
+        onClose={() => setFilterSheetOpen(false)}
+        onApply={applyFilters}
+        onRequestUpgrade={openUpgrade}
+      />
+
+      {upgradeReason ? (
+        <UpgradeSheet reason={upgradeReason} onClose={() => setUpgradeReason(null)} />
+      ) : null}
     </div>
   )
 }
