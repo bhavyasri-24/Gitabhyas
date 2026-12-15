@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gitabhyas Telugu verses",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["verse_order", "pada1", "pada2"],
+    "properties": {
+      "verse_order": { "type": "integer", "minimum": 1 },
+      "uvacha": { "type": ["string", "null"] },
+      "pada1": { "type": "string", "minLength": 1 },
+      "pada2": { "type": "string", "minLength": 1 }
+    },
+    "additionalProperties": false
+  }
+}

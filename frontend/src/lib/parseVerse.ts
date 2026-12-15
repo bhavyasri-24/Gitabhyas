@@ -1,8 +1,19 @@
 import { toTelugu } from './toTelugu'
 import type { ParsedVerse, VerseRaw } from './types'
 
-const UVACHA_LINE_RE = /उवाच\s*$/u
+const UVACHA_LINE_END_RE = /उवाच\s*$/u
 const UVACHA_PREFIX_RE = /^(.*?उवाच)\s*/u
+
+/** Speaker-only line (no śloka text). Handles e.g. `श्री भगवानुवाच` where `ु` is on `न`, not ` उवाच`. */
+function isUvachaOnlyLine(line: string): boolean {
+  const t = line.trim()
+  if (!t) return false
+  if (UVACHA_LINE_END_RE.test(t)) return true
+  // Attribution only — no pada danda on this line
+  if (t.includes('।') || t.includes('॥')) return false
+  if (/वाच\s*$/u.test(t) && t.length <= 64) return true
+  return false
+}
 const VERSE_REF_RE = /।।\s*\d+\.\d+\s*।।\s*$/u
 const TRAILING_DANDA_RE = /[।॥]+\s*$/u
 /** Single danda that is not part of a double danda. */
@@ -70,11 +81,16 @@ export function parseVerse(raw: VerseRaw): ParsedVerse | null {
   const body: string[] = []
 
   for (const line of lines) {
-    if (UVACHA_LINE_RE.test(line) && body.length === 0) {
+    if (body.length === 0 && isUvachaOnlyLine(line)) {
       uvachaDev = line
       continue
     }
     body.push(line)
+  }
+
+  while (body.length > 0 && isUvachaOnlyLine(body[0]!)) {
+    uvachaDev = uvachaDev ? `${uvachaDev} ${body[0]}` : body[0]!
+    body.shift()
   }
 
   if (body.length >= 2) {

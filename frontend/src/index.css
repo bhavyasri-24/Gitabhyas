@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@400;600&family=Outfit:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif+Telugu:wght@400;600&family=Outfit:wght@400;600;700&display=swap');
 
 :root {
   --ink: #1c2430;
@@ -14,9 +14,12 @@
   --book-bg: #f8f1e3;
   --book-ink: #2a2418;
   --book-edge: #e2d5bc;
+  --card-shadow: 0 8px 24px rgba(28, 36, 48, 0.06);
 
   --font-display: 'Outfit', sans-serif;
   --font-telugu: 'Noto Serif Telugu', 'Noto Sans Telugu', serif;
+  --font-devanagari: 'Noto Serif Devanagari', 'Noto Sans Devanagari', serif;
+  --font-gita: var(--font-devanagari);
 
   font-family: var(--font-display);
   font-size: 16px;
@@ -46,10 +49,7 @@ body {
 #root {
   min-height: 100svh;
   width: 100%;
-  max-width: 32rem;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
+  margin: 0;
 }
 
 button:focus-visible {
