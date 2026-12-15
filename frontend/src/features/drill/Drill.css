@@ -1,0 +1,253 @@
+.drill {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.1rem 2.5rem;
+  text-align: left;
+}
+
+.drill-header {
+  margin-bottom: 1.25rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.35rem;
+}
+
+.drill-header h1 {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+}
+
+.drill-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.drill-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 1.1rem;
+}
+
+.control-block {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.control-block legend {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+  padding: 0;
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+}
+
+.seg-btn,
+.chip,
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.seg-btn {
+  padding: 0.55rem 0.4rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.seg-btn.active,
+.chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chip {
+  min-width: 2.4rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.ask-panel {
+  min-height: 5.5rem;
+  padding: 1rem 1.05rem;
+  border-radius: 12px;
+  background: var(--ask-bg);
+  border: 1px solid var(--line);
+  margin-bottom: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ask-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.4rem;
+}
+
+.ask-text {
+  font-family: var(--font-telugu);
+  font-size: 1.55rem;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+  font-weight: 600;
+}
+
+.ask-placeholder {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.btn {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn.primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn:not(.primary):hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.show-section {
+  animation: rise 0.28s ease;
+}
+
+.show-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0 0 0.55rem;
+}
+
+.book {
+  background: var(--book-bg);
+  color: var(--book-ink);
+  border: 1px solid var(--book-edge);
+  border-radius: 4px;
+  padding: 1.15rem 1rem 1.25rem;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.book-verse + .book-verse {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(60, 48, 28, 0.12);
+}
+
+.book-uvacha {
+  font-family: var(--font-telugu);
+  text-align: center;
+  font-style: italic;
+  margin: 0 0 0.45rem;
+  color: #5a4a32;
+}
+
+.book-ref {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: #7a6a50;
+  margin: 0 0 0.35rem;
+  text-align: center;
+}
+
+.book-pada {
+  font-family: var(--font-telugu);
+  font-size: 1.15rem;
+  line-height: 1.65;
+  margin: 0.15rem 0;
+  text-align: center;
+}
+
+.danda {
+  margin-left: 0.15em;
+  opacity: 0.85;
+}
+
+.drill-muted,
+.drill-error {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.drill-error {
+  color: #b42318;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .show-section {
+    animation: none;
+  }
+}
