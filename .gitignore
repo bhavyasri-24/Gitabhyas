@@ -28,3 +28,12 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local PDF extraction experiments
+data/_bg_*
+data/_sample_*.png
+data/bg_telugu_unicode_chunks/*.pdf
+tools/verse_telugu/maps/indicpdf_main.js
+tools/verse_telugu/maps/teckit_release.json
+tools/verse_telugu/maps/wsresources_tree.json
+tools/verse_telugu/maps/TeleguAnu.map

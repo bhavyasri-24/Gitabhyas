@@ -1,0 +1,791 @@
+﻿unicode,codepoints,kind,anu7,anu7Hex,anu6,anu6Hex
+అ,U+0C05,base,n,6E,J,4A
+ఆ,U+0C06,base,€,80,P,50
+ఇ,U+0C07,base,‚,82,W,57
+ఈ,U+0C08,base,‡,87,D,44
+ఉ,U+0C09,base,–,96,L,4C
+ఊ,U+0C0A,base,},7D,T,54
+ఋ,U+0C0B,base,‹TT,8B 54 54,|°°,7C B0 B0
+ఎ,U+0C0E,base,m,6D,Z,5A
+ఏ,U+0C0F,base,@,40,U,55
+ఒ,U+0C12,base,ÿ,FF,X,58
+ఓ,U+0C13,base,z,7A,F,46
+ం,U+0C02,base,+,2B,O,4F
+‘,U+2018,base,»,BB,',27
+’,U+2019,base,µ,B5,Ñ,D1
+“,U+201C,base,»»,BB BB,'',27 27
+”,U+201D,base,µµ,B5 B5,ÑÑ,D1 D1
+ౠ,U+0C60,base,‹T¶,8B 54 B6,|°¶,7C B0 B6
+ౡ,U+0C61,base,~L,7E 4C,~L,7E 4C
+ఐ,U+0C10,base,×,D7,S,53
+ఔ,U+0C14,base,W,57,B,42
+ః,U+0C03,base,',27,:,3A
+ఁ,U+0C01,base,"""",22,–,96
+ా,U+0C3E,base,Œ,8C,Œ,8C
+ి,U+0C3F,base,,8D,,8D
+ీ,U+0C40,base,™,99,™,99
+ు,U+0C41,base,•,95,•,95
+ూ,U+0C42,base,¯,AF,¯,AF
+ృ,U+0C43,base,,7F,$,24
+ౄ,U+0C44,base,²,7F B2,,
+ె,U+0C46,base,³,B3,³,B3
+ే,U+0C47,base,À,C0,À,C0
+ొ,U+0C4A,base,¸,B8,¸,B8
+ో,U+0C4B,base,Ë,CB,Ë,CB
+ౖ,U+0C56,base,Õ,D5,Ø,D8
+ై,U+0C48,base,îÕ,EE D5,³Ø,B3 D8
+ ై,U+0020 U+0C46 U+0C56,base,³Õ,B3 D5,,
+ౌ,U+0C4C,base,º,BA,º,BA
+క,U+0C15,base,¿£,BF A3,H,48
+ఖ,U+0C16,base,K,4B,M,4D
+గ,U+0C17,base,>·,3E B7,Q,51
+ఘ,U+0C18,base,|˜ŸT,7C 98 9F 54,„¦°,84 A6 B0
+చ,U+0C1A,base,#á,23 E1,K,4B
+ఛ,U+0C1B,base,#óá,23 F3 E1,K,4B 8F
+జ,U+0C1C,base,È,C8,*,2A
+ఝ,U+0C1D,base,sÁa,73 C1 61,~­,7E AD
+ట,U+0C1F,base,³,B3,>,3E
+ఠ,U+0C20,base,sÄÁ,73 C4 C1,,
+డ,U+0C21,base,&ƒ,26 83,_,5F
+ఢ,U+0C22,base,&óƒ,26 F3 83,_,5F 8F
+ణ,U+0C23,base,D,44,},7D
+త,U+0C24,base,Ôá,D4 E1,`,60
+థ,U+0C25,base,<¸Š,3C B8 8A,^‰,5E 89
+ద,U+0C26,base,<Š,3C 8A,^,5E
+న,U+0C28,base,q,71,#,23
+ప,U+0C2A,base,|Ÿ,7C 9F,„,84
+బ,U+0C2C,base,‹,8B,|,7C
+భ,U+0C2D,base,uó„,75 F3 84,ƒ,83 8F
+మ,U+0C2E,base,eT,65 54,=°,3D B0
+య,U+0C2F,base,jáT,6A E1 54,†,86
+ర,U+0C30,base,sÁ,73 C1,~,7E
+ల,U+0C32,base,\,5C,,81
+వ,U+0C35,base,e,65,,
+శ,U+0C36,base,Xø,58 F8,‰,89
+ష,U+0C37,base,wŸ,77 9F,+,2B
+స,U+0C38,base,dŸ,64 9F,‹,8B
+హ,U+0C39,base,VŸ²,56 9F B2,‚,82
+ళ,U+0C33,base,Þø,DE F8,ˆ,88
+ఱ,U+0C31,base,i,69,Ž,8E
+ఙ,U+0C19,base,v,76,V,56
+ఞ,U+0C1E,base,x,78,&,26
+క్ష,U+0C15 U+0C4D U+0C37,base,¿£Œ,BF A3 8C,,
+౦,U+0C66,base,0,30,0,30
+౧,U+0C67,base,1,31,1,31
+౨,U+0C68,base,2,32,2,32
+౩,U+0C69,base,3,33,3,33
+౪,U+0C6A,base,4,34,4,34
+౫,U+0C6B,base,5,35,5,35
+౬,U+0C6C,base,6,36,6,36
+౭,U+0C6D,base,7,37,7,37
+౮,U+0C6E,base,8,38,8,38
+౯,U+0C6F,base,9,39,9,39
+।,U+0964,base,ö,F6,I,49
+॥,U+0965,base,öö,F6 F6,II,49 49
+ఫ,U+0C2B,base,,,„¦,84 A6
+ధ,U+0C27,base,,,^,5E 8F
+క,U+0C15,gunintam,¿£,BF A3,H›,48 9B
+కా,U+0C15 U+0C3E,gunintam,¿±,BF B1,Hê,48 EA
+కి,U+0C15 U+0C3F,gunintam,¿ì,BF EC,H÷,48 F7
+కీ,U+0C15 U+0C40,gunintam,¿¡,BF A1,H©,48 A9
+కు,U+0C15 U+0C41,gunintam,Å£”,C5 A3 94,ä›½,E4 9B BD
+కూ,U+0C15 U+0C42,gunintam,Å£L,C5 A3 4C,ä›€,E4 9B 80
+కె,U+0C15 U+0C46,gunintam,Â¿,C2 BF,ïH,EF 48
+కే,U+0C15 U+0C47,gunintam,¹¿,B9 BF,öH,F6 48
+కై,U+0C15 U+0C48,gunintam,Â¿Õ,C2 BF D5,ïHá,EF 48 E1
+కొ,U+0C15 U+0C4A,gunintam,¿=,BF 3D,Hù,48 F9
+కో,U+0C15 U+0C4B,gunintam,¿Ã,BF C3,HË,48 CB
+కౌ,U+0C15 U+0C4C,gunintam,¿š,BF 9A,HÒ,48 D2
+కం,U+0C15 U+0C02,gunintam,¿£+,BF A3 2B,H›O,48 9B 4F
+కః,U+0C15 U+0C03,gunintam,¿£',BF A3 27,H›:,48 9B 3A
+ఖ,U+0C16,gunintam,K,4B,Y,59
+ఖా,U+0C16 U+0C3E,gunintam,U²,55 B2,Mì,4D EC
+ఖి,U+0C16 U+0C3F,gunintam,Ï,CF,d,64
+ఖీ,U+0C16 U+0C40,gunintam,F,46,v,76
+ఖు,U+0C16 U+0C41,gunintam,KT,4B 54,Y°,59 B0
+ఖూ,U+0C16 U+0C42,gunintam,KÖ,4B D6,Y¶,59 B6
+ఖె,U+0C16 U+0C46,gunintam,UÉ,55 C9,Mÿ,4D FF
+ఖే,U+0C16 U+0C47,gunintam,Uñ,55 F1,Mè,4D E8
+ఖై,U+0C16 U+0C48,gunintam,UÉÕ,55 C9 D5,Mÿá,4D FF E1
+ఖొ,U+0C16 U+0C4A,gunintam,U¤,55 A4,Mç,4D E7
+ఖో,U+0C16 U+0C4B,gunintam,UË,55 CB,MÕ,4D D5
+ఖౌ,U+0C16 U+0C4C,gunintam,U…,55 85,Mº,4D BA
+ఖం,U+0C16 U+0C02,gunintam,K+,4B 2B,YO,59 4F
+ఖః,U+0C16 U+0C03,gunintam,K',4B 27,Y:,59 3A
+గ,U+0C17,gunintam,>·,3E B7,Q®,51 AE
+గా,U+0C17 U+0C3E,gunintam,>±,3E B1,Qê,51 EA
+గి,U+0C17 U+0C3F,gunintam,Ð,D0,y,79
+గీ,U+0C17 U+0C40,gunintam,^,5E,w,77
+గు,U+0C17 U+0C41,gunintam,>·T,3E B7 54,Q®°,51 AE B0
+గూ,U+0C17 U+0C42,gunintam,>·Ö,3E B7 D6,Q®¶,51 AE B6
+గె,U+0C17 U+0C46,gunintam,Â>,C2 3E,ïQ,EF 51
+గే,U+0C17 U+0C47,gunintam,¹>,B9 3E,öQ,F6 51
+గై,U+0C17 U+0C48,gunintam,Â>Õ,C2 3E D5,ïQá,EF 51 E1
+గొ,U+0C17 U+0C4A,gunintam,>=,3E 3D,Qù,51 F9
+గో,U+0C17 U+0C4B,gunintam,>Ã,3E C3,QË,51 CB
+గౌ,U+0C17 U+0C4C,gunintam,>š,3E 9A,QÒ,51 D2
+గం,U+0C17 U+0C02,gunintam,>·+,3E B7 2B,Q®O,51 AE 4F
+గః,U+0C17 U+0C03,gunintam,>·',3E B7 27,Q®:,51 AE 3A
+ఘ,U+0C18,gunintam,|˜ŸT,7C 98 9F 54,„¦¬°,84 A6 AC B0
+ఘా,U+0C18 U+0C3E,gunintam,|˜ŸÖ,7C 98 9F D6,„¦¬¶,84 A6 AC B6
+ఘి,U+0C18 U+0C3F,gunintam,|˜¾T,7C 98 BE 54,„¦²°,84 A6 B2 B0
+ఘీ,U+0C18 U+0C40,gunintam,|˜ÓT,7C 98 D3 54,„¦Ô°,84 A6 D4 B0
+ఘు,U+0C18 U+0C41,gunintam,|˜ŸTT,7C 98 9F 54 54,„¦¬ò,84 A6 AC F2
+ఘూ,U+0C18 U+0C42,gunintam,|˜ŸTÖ,7C 98 9F 54 D6,„¦¬ü,84 A6 AC FC
+ఘె,U+0C18 U+0C46,gunintam,™|˜T,99 7C 98 54,Ì„¦°,CC 84 A6 B0
+ఘే,U+0C18 U+0C47,gunintam,|˜T,9D 7C 98 54,À„¦°,C0 84 A6 B0
+ఘై,U+0C18 U+0C48,gunintam,™|˜T®,99 7C 98 54 AE,Ì„¦°Ø,CC 84 A6 B0 D8
+ఘొ,U+0C18 U+0C4A,gunintam,|˜ŸT¤,7C 98 9F 54 A4,„¦¬°ç,84 A6 AC B0 E7
+ఘో,U+0C18 U+0C4B,gunintam,|˜ŸTË,7C 98 9F 54 CB,„¦¬°Õ,84 A6 AC B0 D5
+ఘౌ,U+0C18 U+0C4C,gunintam,|˜ŸTò,7C 98 9F 54 F2,„¦¬°¿,84 A6 AC B0 BF
+ఘం,U+0C18 U+0C02,gunintam,|˜ŸT+,7C 98 9F 54 2B,„¦¬°O,84 A6 AC B0 4F
+ఘః,U+0C18 U+0C03,gunintam,|˜ŸT',7C 98 9F 54 27,„¦¬°:,84 A6 AC B0 3A
+చ,U+0C1A,gunintam,#á,23 E1,KÇ,4B C7
+చా,U+0C1A U+0C3E,gunintam,#,23 90,KŒ,4B 8C
+చి,U+0C1A U+0C3F,gunintam,º,BA,z,7A
+చీ,U+0C1A U+0C40,gunintam,N,4E,p,70
+చు,U+0C1A U+0C41,gunintam,#áT,23 E1 54,KÇ°,4B C7 B0
+చూ,U+0C1A U+0C42,gunintam,#áÖ,23 E1 D6,KÇ¶,4B C7 B6
+చె,U+0C1A U+0C46,gunintam,#î,23 EE,K³,4B B3
+చే,U+0C1A U+0C47,gunintam,#û,23 FB,KÍ,4B CD
+చై,U+0C1A U+0C48,gunintam,#îÕ,23 EE D5,K³á,4B B3 E1
+చొ,U+0C1A U+0C4A,gunintam,#=,23 3D,Kù,4B F9
+చో,U+0C1A U+0C4B,gunintam,#Ã,23 C3,KË,4B CB
+చౌ,U+0C1A U+0C4C,gunintam,#ê,23 EA,Kñ,4B F1
+చం,U+0C1A U+0C02,gunintam,#á+,23 E1 2B,KÇO,4B C7 4F
+చః,U+0C1A U+0C03,gunintam,#á',23 E1 27,KÇ:,4B C7 3A
+ఛ,U+0C1B,gunintam,#óá,23 F3 E1,KÇ,4B 8F C7
+ఛా,U+0C1B U+0C3E,gunintam,#ó,23 F3 90,KŒ,4B 8F 8C
+ఛి,U+0C1B U+0C3F,gunintam,ºó,BA F3,z,7A 8F
+ఛీ,U+0C1B U+0C40,gunintam,Nó,4E F3,p,70 8F
+ఛు,U+0C1B U+0C41,gunintam,#óáT,23 F3 E1 54,KÇ°,4B 8F C7 B0
+ఛూ,U+0C1B U+0C42,gunintam,#óáÖ,23 F3 E1 D6,KÇ¶,4B 8F C7 B6
+ఛె,U+0C1B U+0C46,gunintam,#óî,23 F3 EE,K³,4B 8F B3
+ఛే,U+0C1B U+0C47,gunintam,#óû,23 F3 FB,KÍ,4B 8F CD
+ఛై,U+0C1B U+0C48,gunintam,#óîÕ,23 F3 EE D5,K³á,4B 8F B3 E1
+ఛొ,U+0C1B U+0C4A,gunintam,#ó=,23 F3 3D,Kù,4B 8F F9
+ఛో,U+0C1B U+0C4B,gunintam,#óÃ,23 F3 C3,KË,4B 8F CB
+ఛౌ,U+0C1B U+0C4C,gunintam,#óê,23 F3 EA,Kñ,4B 8F F1
+ఛం,U+0C1B U+0C02,gunintam,#óá+,23 F3 E1 2B,KÇO,4B 8F C7 4F
+ఛః,U+0C1B U+0C03,gunintam,#óá',23 F3 E1 27,KÇ:,4B 8F C7 3A
+జ,U+0C1C,gunintam,È,C8,[,5B
+జా,U+0C1C U+0C3E,gunintam,C²,43 B2,*ì,2A EC
+జి,U+0C1C U+0C3F,gunintam,›,9B,l,6C
+జీ,U+0C1C U+0C40,gunintam,J,4A,r,72
+జు,U+0C1C U+0C41,gunintam,E,45,A,41
+జూ,U+0C1C U+0C42,gunintam,p,70,E,45
+జె,U+0C1C U+0C46,gunintam,CÉ,43 C9,*ÿ,2A FF
+జే,U+0C1C U+0C47,gunintam,Cñ,43 F1,*è,2A E8
+జై,U+0C1C U+0C48,gunintam,CÉÕ,43 C9 D5,*ÿá,2A FF E1
+జొ,U+0C1C U+0C4A,gunintam,C¤,43 A4,*ç,2A E7
+జో,U+0C1C U+0C4B,gunintam,CË,43 CB,*Õ,2A D5
+జౌ,U+0C1C U+0C4C,gunintam,C…,43 85,*º,2A BA
+జం,U+0C1C U+0C02,gunintam,È+,C8 2B,[O,5B 4F
+జః,U+0C1C U+0C03,gunintam,È',C8 27,[:,5B 3A
+ఝ,U+0C1D,gunintam,sÁa,73 C1 61,~¡­,7E A1 AD
+ఝా,U+0C1D U+0C3E,gunintam,sÁa²,73 C1 61 B2,~¡­ì,7E A1 AD EC
+ఝి,U+0C1D U+0C3F,gunintam,]a,5D 61,i­,69 AD
+ఝీ,U+0C1D U+0C40,gunintam,¯a,AF 61,s­,73 AD
+ఝు,U+0C1D U+0C41,gunintam,sÁaT,73 C1 61 54,~¡­°,7E A1 AD B0
+ఝూ,U+0C1D U+0C42,gunintam,sÁaÖ,73 C1 61 D6,~¡­¶,7E A1 AD B6
+ఝె,U+0C1D U+0C46,gunintam,Âsa,C2 73 61,ï~­,EF 7E AD
+ఝే,U+0C1D U+0C47,gunintam,¹sa,B9 73 61,ö~­,F6 7E AD
+ఝై,U+0C1D U+0C48,gunintam,Âsa®,C2 73 61 AE,ï~­Ø,EF 7E AD D8
+ఝొ,U+0C1D U+0C4A,gunintam,ÂsaT,C2 73 61 54,ï~­°,EF 7E AD B0
+ఝో,U+0C1D U+0C4B,gunintam,Âsa²,C2 73 61 B2,ï~­ì,EF 7E AD EC
+ఝౌ,U+0C1D U+0C4C,gunintam,sÁaò,73 C1 61 F2,~¡­¿,7E A1 AD BF
+ఝం,U+0C1D U+0C02,gunintam,sÁa+,73 C1 61 2B,~¡­O,7E A1 AD 4F
+ఝః,U+0C1D U+0C03,gunintam,sÁa',73 C1 61 27,~¡­:,7E A1 AD 3A
+ట,U+0C1F,gunintam,³,B3,@,40
+టా,U+0C1F U+0C3E,gunintam,{²,7B B2,\ì,5C EC
+టి,U+0C1F U+0C3F,gunintam,{ì,7B EC,\÷,5C F7
+టీ,U+0C1F U+0C40,gunintam,{¡,7B A1,\©,5C A9
+టు,U+0C1F U+0C41,gunintam,³T,B3 54,@°,40 B0
+టూ,U+0C1F U+0C42,gunintam,³Ö,B3 D6,@¶,40 B6
+టె,U+0C1F U+0C46,gunintam,fÉ,66 C9,>ÿ,3E FF
+టే,U+0C1F U+0C47,gunintam,fñ,66 F1,>è,3E E8
+టై,U+0C1F U+0C48,gunintam,fÉ®,66 C9 AE,>ÿØ,3E FF D8
+టొ,U+0C1F U+0C4A,gunintam,{¤,7B A4,\ç,5C E7
+టో,U+0C1F U+0C4B,gunintam,{Ë,7B CB,\Õ,5C D5
+టౌ,U+0C1F U+0C4C,gunintam,{…,7B 85,\º,5C BA
+టం,U+0C1F U+0C02,gunintam,³+,B3 2B,@O,40 4F
+టః,U+0C1F U+0C03,gunintam,³',B3 27,@:,40 3A
+ఠ,U+0C20,gunintam,sÄÁ,73 C4 C1,~”¡,7E 94 A1
+ఠా,U+0C20 U+0C3E,gunintam,sÄ,73 C4 90,~”Œ,7E 94 8C
+ఠి,U+0C20 U+0C3F,gunintam,]Ä,5D C4,i”,69 94
+ఠీ,U+0C20 U+0C40,gunintam,¯Ä,AF C4,s”,73 94
+ఠు,U+0C20 U+0C41,gunintam,sÄÁT,73 C4 C1 54,~”¡°,7E 94 A1 B0
+ఠూ,U+0C20 U+0C42,gunintam,sÄÁÖ,73 C4 C1 D6,~”¡¶,7E 94 A1 B6
+ఠె,U+0C20 U+0C46,gunintam,ÂsÄ,C2 73 C4,ï~”,EF 7E 94
+ఠే,U+0C20 U+0C47,gunintam,¹sÄ,B9 73 C4,ö~”,F6 7E 94
+ఠై,U+0C20 U+0C48,gunintam,ÂsÄÕ,C2 73 C4 D5,ï~”á,EF 7E 94 E1
+ఠొ,U+0C20 U+0C4A,gunintam,sÄ=,73 C4 3D,~”ù,7E 94 F9
+ఠో,U+0C20 U+0C4B,gunintam,sÄÃ,73 C4 C3,~”Ë,7E 94 CB
+ఠౌ,U+0C20 U+0C4C,gunintam,sÄš,73 C4 9A,~”Ò,7E 94 D2
+ఠం,U+0C20 U+0C02,gunintam,sÄÁ+,73 C4 C1 2B,~”¡O,7E 94 A1 4F
+ఠః,U+0C20 U+0C03,gunintam,sÄÁ',73 C4 C1 27,~”¡:,7E 94 A1 3A
+డ,U+0C21,gunintam,&ƒ,26 83,_È,5F C8
+డా,U+0C21 U+0C3E,gunintam,&†,26 86,_¨,5F A8
+డి,U+0C21 U+0C3F,gunintam,&,26 8D,_,5F 8D
+డీ,U+0C21 U+0C40,gunintam,&ž,26 9E,_™,5F 99
+డు,U+0C21 U+0C41,gunintam,&ƒT,26 83 54,_È°,5F C8 B0
+డూ,U+0C21 U+0C42,gunintam,&ƒÖ,26 83 D6,_È¶,5F C8 B6
+డె,U+0C21 U+0C46,gunintam,&î,26 EE,_³,5F B3
+డే,U+0C21 U+0C47,gunintam,&û,26 FB,_Í,5F CD
+డై,U+0C21 U+0C48,gunintam,&îÕ,26 EE D5,_³á,5F B3 E1
+డొ,U+0C21 U+0C4A,gunintam,&=,26 3D,_ù,5F F9
+డో,U+0C21 U+0C4B,gunintam,&Ã,26 C3,_Ë,5F CB
+డౌ,U+0C21 U+0C4C,gunintam,&ê,26 EA,_ñ,5F F1
+డం,U+0C21 U+0C02,gunintam,&ƒ+,26 83 2B,_ÈO,5F C8 4F
+డః,U+0C21 U+0C03,gunintam,&ƒ',26 83 27,_È:,5F C8 3A
+ఢ,U+0C22,gunintam,&óƒ,26 F3 83,_È,5F 8F C8
+ఢా,U+0C22 U+0C3E,gunintam,&ó†,26 F3 86,_¨,5F 8F A8
+ఢి,U+0C22 U+0C3F,gunintam,&ó,26 F3 8D,_,5F 8F 8D
+ఢీ,U+0C22 U+0C40,gunintam,&óž,26 F3 9E,_™,5F 8F 99
+ఢు,U+0C22 U+0C41,gunintam,&óƒT,26 F3 83 54,_È°,5F 8F C8 B0
+ఢూ,U+0C22 U+0C42,gunintam,&óƒÖ,26 F3 83 D6,_È¶,5F 8F C8 B6
+ఢె,U+0C22 U+0C46,gunintam,&óî,26 F3 EE,_³,5F 8F B3
+ఢే,U+0C22 U+0C47,gunintam,&óû,26 F3 FB,_Í,5F 8F CD
+ఢై,U+0C22 U+0C48,gunintam,&óîÕ,26 F3 EE D5,_³á,5F 8F B3 E1
+ఢొ,U+0C22 U+0C4A,gunintam,&ó=,26 F3 3D,_ù,5F 8F F9
+ఢో,U+0C22 U+0C4B,gunintam,&óÃ,26 F3 C3,_Ë,5F 8F CB
+ఢౌ,U+0C22 U+0C4C,gunintam,&óê,26 F3 EA,_ñ,5F 8F F1
+ఢం,U+0C22 U+0C02,gunintam,&óƒ+,26 F3 83 2B,_ÈO,5F 8F C8 4F
+ఢః,U+0C22 U+0C03,gunintam,&óƒ',26 F3 83 27,_È:,5F 8F C8 3A
+ణ,U+0C23,gunintam,D,44,},7D
+ణా,U+0C23 U+0C3E,gunintam,D²,44 B2,}ì,7D EC
+ణి,U+0C23 U+0C3F,gunintam,Dì,44 EC,}÷,7D F7
+ణీ,U+0C23 U+0C40,gunintam,D¡,44 A1,}©,7D A9
+ణు,U+0C23 U+0C41,gunintam,DT,44 54,}°,7D B0
+ణూ,U+0C23 U+0C42,gunintam,DÖ,44 D6,}¶,7D B6
+ణె,U+0C23 U+0C46,gunintam,DÉ,44 C9,}ÿ,7D FF
+ణే,U+0C23 U+0C47,gunintam,Dñ,44 F1,}è,7D E8
+ణై,U+0C23 U+0C48,gunintam,DÉ®,44 C9 AE,}ÿØ,7D FF D8
+ణొ,U+0C23 U+0C4A,gunintam,D=,44 3D,}ù,7D F9
+ణో,U+0C23 U+0C4B,gunintam,DÃ,44 C3,}Ë,7D CB
+ణౌ,U+0C23 U+0C4C,gunintam,D…,44 85,}º,7D BA
+ణం,U+0C23 U+0C02,gunintam,D+,44 2B,}O,7D 4F
+ణః,U+0C23 U+0C03,gunintam,D',44 27,}:,7D 3A
+త,U+0C24,gunintam,Ôá,D4 E1,`Ç,60 C7
+తా,U+0C24 U+0C3E,gunintam,Ô,D4 90,`Œ,60 8C
+తి,U+0C24 U+0C3F,gunintam,Ü,DC,u,75
+తీ,U+0C24 U+0C40,gunintam,r,72,f,66
+తు,U+0C24 U+0C41,gunintam,ÔáT,D4 E1 54,`Ç°,60 C7 B0
+తూ,U+0C24 U+0C42,gunintam,ÔáÖ,D4 E1 D6,`Ç¶,60 C7 B6
+తె,U+0C24 U+0C46,gunintam,Ôî,D4 EE,`³,60 B3
+తే,U+0C24 U+0C47,gunintam,Ôû,D4 FB,`Í,60 CD
+తై,U+0C24 U+0C48,gunintam,ÔîÕ,D4 EE D5,`³á,60 B3 E1
+తొ,U+0C24 U+0C4A,gunintam,Ô=,D4 3D,`ù,60 F9
+తో,U+0C24 U+0C4B,gunintam,ÔÃ,D4 C3,`Ë,60 CB
+తౌ,U+0C24 U+0C4C,gunintam,Ôê,D4 EA,`ñ,60 F1
+తం,U+0C24 U+0C02,gunintam,Ôá+,D4 E1 2B,`ÇO,60 C7 4F
+తః,U+0C24 U+0C03,gunintam,Ôá',D4 E1 27,`Ç:,60 C7 3A
+థ,U+0C25,gunintam,<¸Š,3C B8 8A,^ŠÎ,5E 8A CE
+థా,U+0C25 U+0C3E,gunintam,<¸‘,3C B8 91,^Š¥,5E 8A A5
+థి,U+0C25 U+0C3F,gunintam,~¸,7E B8,kŠ,6B 8A
+థీ,U+0C25 U+0C40,gunintam,B¸,42 B8,nŠ,6E 8A
+థు,U+0C25 U+0C41,gunintam,<¸ŠT,3C B8 8A 54,^ŠÎ°,5E 8A CE B0
+థూ,U+0C25 U+0C42,gunintam,<¸ŠÖ,3C B8 8A D6,^ŠÎ¶,5E 8A CE B6
+థె,U+0C25 U+0C46,gunintam,<¸î,3C B8 EE,^Š³,5E 8A B3
+థే,U+0C25 U+0C47,gunintam,<¸û,3C B8 FB,^ŠÍ,5E 8A CD
+థై,U+0C25 U+0C48,gunintam,<¸îÕ,3C B8 EE D5,^Š³á,5E 8A B3 E1
+థొ,U+0C25 U+0C4A,gunintam,<¸=,3C B8 3D,^Šù,5E 8A F9
+థో,U+0C25 U+0C4B,gunintam,<¸Ã,3C B8 C3,^ŠË,5E 8A CB
+థౌ,U+0C25 U+0C4C,gunintam,<¸ê,3C B8 EA,^Šñ,5E 8A F1
+థం,U+0C25 U+0C02,gunintam,<¸Š+,3C B8 8A 2B,^ŠÎO,5E 8A CE 4F
+థః,U+0C25 U+0C03,gunintam,<¸Š',3C B8 8A 27,^ŠÎ:,5E 8A CE 3A
+ద,U+0C26,gunintam,<Š,3C 8A,^Î,5E CE
+దా,U+0C26 U+0C3E,gunintam,<‘,3C 91,^¥,5E A5
+ది,U+0C26 U+0C3F,gunintam,~,7E,k,6B
+దీ,U+0C26 U+0C40,gunintam,B,42,n,6E
+దు,U+0C26 U+0C41,gunintam,<ŠT,3C 8A 54,^Î°,5E CE B0
+దూ,U+0C26 U+0C42,gunintam,<ŠÖ,3C 8A D6,^Î¶,5E CE B6
+దె,U+0C26 U+0C46,gunintam,<î,3C EE,^³,5E B3
+దే,U+0C26 U+0C47,gunintam,<û,3C FB,^Í,5E CD
+దై,U+0C26 U+0C48,gunintam,<îÕ,3C EE D5,^³á,5E B3 E1
+దొ,U+0C26 U+0C4A,gunintam,<=,3C 3D,^ù,5E F9
+దో,U+0C26 U+0C4B,gunintam,<Ã,3C C3,^Ë,5E CB
+దౌ,U+0C26 U+0C4C,gunintam,<ê,3C EA,^ñ,5E F1
+దం,U+0C26 U+0C02,gunintam,<Š+,3C 8A 2B,^ÎO,5E CE 4F
+దః,U+0C26 U+0C03,gunintam,<Š',3C 8A 27,^Î:,5E CE 3A
+ధ,U+0C27,gunintam,<óŠ,3C F3 8A,^Î,5E 8F CE
+ధా,U+0C27 U+0C3E,gunintam,<ó‘,3C F3 91,^¥,5E 8F A5
+ధి,U+0C27 U+0C3F,gunintam,~ó,7E F3,k,6B 8F
+ధీ,U+0C27 U+0C40,gunintam,Bó,42 F3,n,6E 8F
+ధు,U+0C27 U+0C41,gunintam,<óŠT,3C F3 8A 54,^Î°,5E 8F CE B0
+ధూ,U+0C27 U+0C42,gunintam,<óŠÖ,3C F3 8A D6,^Î¶,5E 8F CE B6
+ధె,U+0C27 U+0C46,gunintam,<óî,3C F3 EE,^³,5E 8F B3
+ధే,U+0C27 U+0C47,gunintam,<óû,3C F3 FB,^Í,5E 8F CD
+ధై,U+0C27 U+0C48,gunintam,<óîÕ,3C F3 EE D5,^³á,5E 8F B3 E1
+ధొ,U+0C27 U+0C4A,gunintam,<ó=,3C F3 3D,^ù,5E 8F F9
+ధో,U+0C27 U+0C4B,gunintam,<óÃ,3C F3 C3,^Ë,5E 8F CB
+ధౌ,U+0C27 U+0C4C,gunintam,<óê,3C F3 EA,^ñ,5E 8F F1
+ధం,U+0C27 U+0C02,gunintam,<óŠ+,3C F3 8A 2B,^ÎO,5E 8F CE 4F
+ధః,U+0C27 U+0C03,gunintam,<óŠ',3C F3 8A 27,^Î:,5E 8F CE 3A
+న,U+0C28,gunintam,q,71,#,23
+నా,U+0C28 U+0C3E,gunintam,H,48 90,<Œ,3C 8C
+ని,U+0C28 U+0C3F,gunintam,“,93,x,78
+నీ,U+0C28 U+0C40,gunintam,ú,FA,h,68
+ను,U+0C28 U+0C41,gunintam,qT,71 54,#°,23 B0
+నూ,U+0C28 U+0C42,gunintam,qÖ,71 D6,#¶,23 B6
+నె,U+0C28 U+0C46,gunintam,Hî,48 EE,<³,3C B3
+నే,U+0C28 U+0C47,gunintam,Hû,48 FB,<Í,3C CD
+నై,U+0C28 U+0C48,gunintam,HîÕ,48 EE D5,<³á,3C B3 E1
+నొ,U+0C28 U+0C4A,gunintam,H=,48 3D,<ù,3C F9
+నో,U+0C28 U+0C4B,gunintam,HÃ,48 C3,<Ë,3C CB
+నౌ,U+0C28 U+0C4C,gunintam,Hê,48 EA,<ñ,3C F1
+నం,U+0C28 U+0C02,gunintam,q+,71 2B,#O,23 4F
+నః,U+0C28 U+0C03,gunintam,q',71 27,#:,23 3A
+ప,U+0C2A,gunintam,|Ÿ,7C 9F,„¬,84 AC
+పా,U+0C2A U+0C3E,gunintam,bÍ,62 CD,‡,87 90
+పి,U+0C2A U+0C3F,gunintam,|¾,7C BE,„²,84 B2
+పీ,U+0C2A U+0C40,gunintam,|Ó,7C D3,„Ô,84 D4
+పు,U+0C2A U+0C41,gunintam,|ŸÚ,7C 9F DA,„¬ô,84 AC F4
+పూ,U+0C2A U+0C42,gunintam,|ŸP,7C 9F 50,„¬î,84 AC EE
+పె,U+0C2A U+0C46,gunintam,™|,99 7C,Ì„,CC 84
+పే,U+0C2A U+0C47,gunintam,|,9D 7C,À„,C0 84
+పై,U+0C2A U+0C48,gunintam,™|Õ,99 7C D5,Ì„á,CC 84 E1
+పొ,U+0C2A U+0C4A,gunintam,bõ,62 F5,‡Ú,87 DA
+పో,U+0C2A U+0C4B,gunintam,bþ,62 FE,‡é,87 E9
+పౌ,U+0C2A U+0C4C,gunintam,bå,62 E5,‡Ï,87 CF
+పం,U+0C2A U+0C02,gunintam,|Ÿ+,7C 9F 2B,„¬O,84 AC 4F
+పః,U+0C2A U+0C03,gunintam,|Ÿ',7C 9F 27,„¬:,84 AC 3A
+ఫ,U+0C2B,gunintam,|˜Ÿ,7C 98 9F,„¦¬,84 A6 AC
+ఫా,U+0C2B U+0C3E,gunintam,b˜Í,62 98 CD,‡¦,87 A6 90
+ఫి,U+0C2B U+0C3F,gunintam,|˜¾,7C 98 BE,„¦²,84 A6 B2
+ఫీ,U+0C2B U+0C40,gunintam,|˜Ó,7C 98 D3,„¦Ô,84 A6 D4
+ఫు,U+0C2B U+0C41,gunintam,|˜ŸÚ,7C 98 9F DA,„¦¬ô,84 A6 AC F4
+ఫూ,U+0C2B U+0C42,gunintam,|˜ŸP,7C 98 9F 50,„¦¬î,84 A6 AC EE
+ఫె,U+0C2B U+0C46,gunintam,™|˜,99 7C 98,Ì„¦,CC 84 A6
+ఫే,U+0C2B U+0C47,gunintam,|˜,9D 7C 98,À„¦,C0 84 A6
+ఫై,U+0C2B U+0C48,gunintam,™|˜Õ,99 7C 98 D5,Ì„¦á,CC 84 A6 E1
+ఫొ,U+0C2B U+0C4A,gunintam,b˜õ,62 98 F5,‡¦Ú,87 A6 DA
+ఫో,U+0C2B U+0C4B,gunintam,b˜þ,62 98 FE,‡¦é,87 A6 E9
+ఫౌ,U+0C2B U+0C4C,gunintam,b˜å,62 98 E5,‡¦Ï,87 A6 CF
+ఫం,U+0C2B U+0C02,gunintam,|˜Ÿ+,7C 98 9F 2B,„¦¬O,84 A6 AC 4F
+ఫః,U+0C2B U+0C03,gunintam,|˜Ÿ',7C 98 9F 27,„¦¬:,84 A6 AC 3A
+బ,U+0C2C,gunintam,‹,8B,|,7C
+బా,U+0C2C U+0C3E,gunintam,u²,75 B2,ƒì,83 EC
+బి,U+0C2C U+0C3F,gunintam,_,5F,a,61
+బీ,U+0C2C U+0C40,gunintam,;,3B,c,63
+బు,U+0C2C U+0C41,gunintam,‹T,8B 54,|°,7C B0
+బూ,U+0C2C U+0C42,gunintam,‹Ö,8B D6,|¶,7C B6
+బె,U+0C2C U+0C46,gunintam,uÉ,75 C9,ƒÿ,83 FF
+బే,U+0C2C U+0C47,gunintam,uñ,75 F1,ƒè,83 E8
+బై,U+0C2C U+0C48,gunintam,uÉÕ,75 C9 D5,ƒÿá,83 FF E1
+బొ,U+0C2C U+0C4A,gunintam,u¤,75 A4,ƒç,83 E7
+బో,U+0C2C U+0C4B,gunintam,uË,75 CB,ƒÕ,83 D5
+బౌ,U+0C2C U+0C4C,gunintam,u…,75 85,ƒº,83 BA
+బం,U+0C2C U+0C02,gunintam,‹+,8B 2B,|O,7C 4F
+బః,U+0C2C U+0C03,gunintam,‹',8B 27,|:,7C 3A
+భ,U+0C2D,gunintam,uó„,75 F3 84,ƒ’,83 8F 92
+భా,U+0C2D U+0C3E,gunintam,uó²,75 F3 B2,ƒì,83 8F EC
+భి,U+0C2D U+0C3F,gunintam,_ó,5F F3,a,61 8F
+భీ,U+0C2D U+0C40,gunintam,;ó,3B F3,c,63 8F
+భు,U+0C2D U+0C41,gunintam,uó„T,75 F3 84 54,ƒ’°,83 8F 92 B0
+భూ,U+0C2D U+0C42,gunintam,uó„Ö,75 F3 84 D6,ƒ’¶,83 8F 92 B6
+భె,U+0C2D U+0C46,gunintam,uóÉ,75 F3 C9,ƒÿ,83 8F FF
+భే,U+0C2D U+0C47,gunintam,uóñ,75 F3 F1,ƒè,83 8F E8
+భై,U+0C2D U+0C48,gunintam,uóÉÕ,75 F3 C9 D5,ƒÿá,83 8F FF E1
+భొ,U+0C2D U+0C4A,gunintam,uó¤,75 F3 A4,ƒç,83 8F E7
+భో,U+0C2D U+0C4B,gunintam,uóË,75 F3 CB,ƒÕ,83 8F D5
+భౌ,U+0C2D U+0C4C,gunintam,uó…,75 F3 85,ƒº,83 8F BA
+భం,U+0C2D U+0C02,gunintam,uó„+,75 F3 84 2B,ƒ’O,83 8F 92 4F
+భః,U+0C2D U+0C03,gunintam,uó„',75 F3 84 27,ƒ’:,83 8F 92 3A
+మ,U+0C2E,gunintam,eT,65 54,=°,3D B0
+మా,U+0C2E U+0C3E,gunintam,eÖ,65 D6,=¶,3D B6
+మి,U+0C2E U+0C3F,gunintam,$T,24 54,q°,71 B0
+మీ,U+0C2E U+0C40,gunintam,MT,4D 54,g°,67 B0
+ము,U+0C2E U+0C41,gunintam,eTT,65 54 54,=ò,3D F2
+మూ,U+0C2E U+0C42,gunintam,eTÖ,65 54 D6,=ü,3D FC
+మె,U+0C2E U+0C46,gunintam,yîT,79 EE 54,"""³°",22 B3 B0
+మే,U+0C2E U+0C47,gunintam,yûT,79 FB 54,"""Í°",22 CD B0
+మై,U+0C2E U+0C48,gunintam,yîT®,79 EE 54 AE,"""³°Ø",22 B3 B0 D8
+మొ,U+0C2E U+0C4A,gunintam,yîTT,79 EE 54 54,"""³ò",22 B3 F2
+మో,U+0C2E U+0C4B,gunintam,yîÖ,79 EE D6,"""³¶",22 B3 B6
+మౌ,U+0C2E U+0C4C,gunintam,eTò,65 54 F2,=°¿,3D B0 BF
+మం,U+0C2E U+0C02,gunintam,eT+,65 54 2B,=°O,3D B0 4F
+మః,U+0C2E U+0C03,gunintam,eT',65 54 27,=°:,3D B0 3A
+య,U+0C2F,gunintam,jáT,6A E1 54,†Ç°,86 C7 B0
+యా,U+0C2F U+0C3E,gunintam,jáÖ,6A E1 D6,†Ç¶,86 C7 B6
+యి,U+0C2F U+0C3F,gunintam,sTT,73 54 54,~ò,7E F2
+యీ,U+0C2F U+0C40,gunintam,sTÖ,73 54 D6,~ü,7E FC
+యు,U+0C2F U+0C41,gunintam,jáTT,6A E1 54 54,†Çò,86 C7 F2
+యూ,U+0C2F U+0C42,gunintam,jáTÖ,6A E1 54 D6,†Çü,86 C7 FC
+యె,U+0C2F U+0C46,gunintam,jîT,6A EE 54,†³°,86 B3 B0
+యే,U+0C2F U+0C47,gunintam,jûT,6A FB 54,†Í°,86 CD B0
+యై,U+0C2F U+0C48,gunintam,jî®T,6A EE AE 54,†³Ø°,86 B3 D8 B0
+యొ,U+0C2F U+0C4A,gunintam,jîTT,6A EE 54 54,†³ò,86 B3 F2
+యో,U+0C2F U+0C4B,gunintam,jîÖ,6A EE D6,†³¶,86 B3 B6
+యౌ,U+0C2F U+0C4C,gunintam,jáTò,6A E1 54 F2,†Ç°¿,86 C7 B0 BF
+యం,U+0C2F U+0C02,gunintam,jáT+,6A E1 54 2B,†Ç°O,86 C7 B0 4F
+యః,U+0C2F U+0C03,gunintam,jáT',6A E1 54 27,†Ç°:,86 C7 B0 3A
+ర,U+0C30,gunintam,sÁ,73 C1,~¡,7E A1
+రా,U+0C30 U+0C3E,gunintam,s,73 90,~Œ,7E 8C
+రి,U+0C30 U+0C3F,gunintam,],5D,i,69
+రీ,U+0C30 U+0C40,gunintam,¯,AF,s,73
+రు,U+0C30 U+0C41,gunintam,sÁT,73 C1 54,~¡°,7E A1 B0
+రూ,U+0C30 U+0C42,gunintam,sÁÖ,73 C1 D6,~¡¶,7E A1 B6
+రె,U+0C30 U+0C46,gunintam,Âs,C2 73,ï~,EF 7E
+రే,U+0C30 U+0C47,gunintam,¹s,B9 73,ö~,F6 7E
+రై,U+0C30 U+0C48,gunintam,ÂsÕ,C2 73 D5,ï~á,EF 7E E1
+రొ,U+0C30 U+0C4A,gunintam,s=,73 3D,~ù,7E F9
+రో,U+0C30 U+0C4B,gunintam,sÃ,73 C3,~Ë,7E CB
+రౌ,U+0C30 U+0C4C,gunintam,sš,73 9A,~Ò,7E D2
+రం,U+0C30 U+0C02,gunintam,sÁ+,73 C1 2B,~¡O,7E A1 4F
+రః,U+0C30 U+0C03,gunintam,sÁ',73 C1 27,~¡:,7E A1 3A
+ల,U+0C32,gunintam,\,5C,,81
+లా,U+0C32 U+0C3E,gunintam,ý²,FD B2,…ì,85 EC
+లి,U+0C32 U+0C3F,gunintam,*,2A,e,65
+లీ,U+0C32 U+0C40,gunintam,©,A9,b,62
+లు,U+0C32 U+0C41,gunintam,\T,5C 54,°,81 B0
+లూ,U+0C32 U+0C42,gunintam,\Ö,5C D6,¶,81 B6
+లె,U+0C32 U+0C46,gunintam,ýÉ,FD C9,…ÿ,85 FF
+లే,U+0C32 U+0C47,gunintam,ýñ,FD F1,…è,85 E8
+లై,U+0C32 U+0C48,gunintam,ýÉÕ,FD C9 D5,…ÿá,85 FF E1
+లొ,U+0C32 U+0C4A,gunintam,ý¤,FD A4,…ç,85 E7
+లో,U+0C32 U+0C4B,gunintam,ýË,FD CB,…Õ,85 D5
+లౌ,U+0C32 U+0C4C,gunintam,ý…,FD 85,…º,85 BA
+లం,U+0C32 U+0C02,gunintam,\+,5C 2B,O,81 4F
+లః,U+0C32 U+0C03,gunintam,\',5C 27,:,81 3A
+వ,U+0C35,gunintam,e,65,=,3D
+వా,U+0C35 U+0C3E,gunintam,y,79 90,"""Œ",22 8C
+వి,U+0C35 U+0C3F,gunintam,$,24,q,71
+వీ,U+0C35 U+0C40,gunintam,M,4D,g,67
+వు,U+0C35 U+0C41,gunintam,eÚ,65 DA,=ô,3D F4
+వూ,U+0C35 U+0C42,gunintam,eP,65 50,=î,3D EE
+వె,U+0C35 U+0C46,gunintam,yî,79 EE,"""³",22 B3
+వే,U+0C35 U+0C47,gunintam,yû,79 FB,"""Í",22 CD
+వై,U+0C35 U+0C48,gunintam,yîÕ,79 EE D5,"""³á",22 B3 E1
+వొ,U+0C35 U+0C4A,gunintam,y=,79 3D,"""ù",22 F9
+వో,U+0C35 U+0C4B,gunintam,yÃ,79 C3,"""Ë",22 CB
+వౌ,U+0C35 U+0C4C,gunintam,yê,79 EA,"""ñ",22 F1
+వం,U+0C35 U+0C02,gunintam,e+,65 2B,=O,3D 4F
+వః,U+0C35 U+0C03,gunintam,e',65 27,=:,3D 3A
+శ,U+0C36,gunintam,Xø,58 F8,‰×,89 D7
+శా,U+0C36 U+0C3E,gunintam,Xæ,58 E6,‰§,89 A7
+శి,U+0C36 U+0C3F,gunintam,¥,A5,t,74
+శీ,U+0C36 U+0C40,gunintam,o,6F,j,6A
+శు,U+0C36 U+0C41,gunintam,Xø—,58 F8 97,‰×Ã,89 D7 C3
+శూ,U+0C36 U+0C42,gunintam,XøS,58 F8 53,‰×´,89 D7 B4
+శె,U+0C36 U+0C46,gunintam,Xè,58 E8,‰Ü,89 DC
+శే,U+0C36 U+0C47,gunintam,Xâ,58 E2,‰õ,89 F5
+శై,U+0C36 U+0C48,gunintam,XèÕ,58 E8 D5,‰Üá,89 DC E1
+శొ,U+0C36 U+0C4A,gunintam,X¤,58 A4,‰ç,89 E7
+శో,U+0C36 U+0C4B,gunintam,XË,58 CB,‰Õ,89 D5
+శౌ,U+0C36 U+0C4C,gunintam,X…,58 85,‰º,89 BA
+శం,U+0C36 U+0C02,gunintam,Xø+,58 F8 2B,‰×O,89 D7 4F
+శః,U+0C36 U+0C03,gunintam,Xø',58 F8 27,‰×:,89 D7 3A
+ష,U+0C37,gunintam,wŸ,77 9F,+¬,2B AC
+షా,U+0C37 U+0C3E,gunintam,cÍ,63 CD,‘,91 90
+షి,U+0C37 U+0C3F,gunintam,w¾,77 BE,+²,2B B2
+షీ,U+0C37 U+0C40,gunintam,wÓ,77 D3,+Ô,2B D4
+షు,U+0C37 U+0C41,gunintam,wŸ§,77 9F A7,+¬µ,2B AC B5
+షూ,U+0C37 U+0C42,gunintam,wŸO,77 9F 4F,+¬¯,2B AC AF
+షె,U+0C37 U+0C46,gunintam,™w,99 77,Ì+,CC 2B
+షే,U+0C37 U+0C47,gunintam,w,9D 77,À+,C0 2B
+షై,U+0C37 U+0C48,gunintam,™wÕ,99 77 D5,Ì+á,CC 2B E1
+షొ,U+0C37 U+0C4A,gunintam,cþ,63 FE,‘Ú,91 DA
+షో,U+0C37 U+0C4B,gunintam,cþ,63 FE,‘é,91 E9
+షౌ,U+0C37 U+0C4C,gunintam,cå,63 E5,‘Ï,91 CF
+షం,U+0C37 U+0C02,gunintam,wŸ+,77 9F 2B,+¬O,2B AC 4F
+షః,U+0C37 U+0C03,gunintam,wŸ',77 9F 27,+¬:,2B AC 3A
+స,U+0C38,gunintam,dŸ,64 9F,‹¬,8B AC
+సా,U+0C38 U+0C3E,gunintam,kÍ,6B CD,ª,AA 90
+సి,U+0C38 U+0C3F,gunintam,d¾,64 BE,‹²,8B B2
+సీ,U+0C38 U+0C40,gunintam,dÓ,64 D3,‹Ô,8B D4
+సు,U+0C38 U+0C41,gunintam,dŸT,64 9F 54,‹¬°,8B AC B0
+సూ,U+0C38 U+0C42,gunintam,dŸÖ,64 9F D6,‹¬¶,8B AC B6
+సె,U+0C38 U+0C46,gunintam,™d,99 64,Ì‹,CC 8B
+సే,U+0C38 U+0C47,gunintam,d,9D 64,À‹,C0 8B
+సై,U+0C38 U+0C48,gunintam,™dÕ,99 64 D5,Ì‹á,CC 8B E1
+సొ,U+0C38 U+0C4A,gunintam,kõ,6B F5,ªÚ,AA DA
+సో,U+0C38 U+0C4B,gunintam,kþ,6B FE,ªé,AA E9
+సౌ,U+0C38 U+0C4C,gunintam,kå,6B E5,ªÏ,AA CF
+సం,U+0C38 U+0C02,gunintam,dŸ+,64 9F 2B,‹¬O,8B AC 4F
+సః,U+0C38 U+0C03,gunintam,dŸ',64 9F 27,‹¬:,8B AC 3A
+హ,U+0C39,gunintam,VŸ²,56 9F B2,‚¬ì,82 AC EC
+హా,U+0C39 U+0C3E,gunintam,VŸä,56 9F E4,‚¬ð,82 AC F0
+హి,U+0C39 U+0C3F,gunintam,V¾²,56 BE B2,‚²ì,82 B2 EC
+హీ,U+0C39 U+0C40,gunintam,VÓ²,56 D3 B2,‚Ôì,82 D4 EC
+హు,U+0C39 U+0C41,gunintam,VŸQ,56 9F 51,‚¬•,82 AC 95
+హూ,U+0C39 U+0C42,gunintam,VŸA,56 9F 41,‚¬ú,82 AC FA
+హె,U+0C39 U+0C46,gunintam,™V²,99 56 B2,Ì‚ì,CC 82 EC
+హే,U+0C39 U+0C47,gunintam,V²,9D 56 B2,À‚ì,C0 82 EC
+హై,U+0C39 U+0C48,gunintam,™VÕ²,99 56 D5 B2,Ì‚áì,CC 82 E1 EC
+హొ,U+0C39 U+0C4A,gunintam,™VQ,99 56 51,‚¬ì¸,82 AC EC B8
+హో,U+0C39 U+0C4B,gunintam,¬,AC,‚¬ìÙ,82 AC EC D9
+హౌ,U+0C39 U+0C4C,gunintam,VŸ²…,56 9F B2 85,‚¬ìº,82 AC EC BA
+హం,U+0C39 U+0C02,gunintam,VŸ²+,56 9F B2 2B,‚¬ìO,82 AC EC 4F
+హః,U+0C39 U+0C03,gunintam,VŸ²',56 9F B2 27,‚¬ì:,82 AC EC 3A
+ళ,U+0C33,gunintam,Þø,DE F8,ˆ×,88 D7
+ళా,U+0C33 U+0C3E,gunintam,Þ²,DE B2,ˆì,88 EC
+ళి,U+0C33 U+0C3F,gunintam,[,5B,o,6F
+ళీ,U+0C33 U+0C40,gunintam,°,B0,m,6D
+ళు,U+0C33 U+0C41,gunintam,Þø—,DE F8 97,ˆ×Ã,88 D7 C3
+ళూ,U+0C33 U+0C42,gunintam,ÞøS,DE F8 53,ˆ×´,88 D7 B4
+ళె,U+0C33 U+0C46,gunintam,Þè,DE E8,ˆÜ,88 DC
+ళే,U+0C33 U+0C47,gunintam,Þâ,DE E2,ˆõ,88 F5
+ళై,U+0C33 U+0C48,gunintam,ÞèÕ,DE E8 D5,ˆÜá,88 DC E1
+ళొ,U+0C33 U+0C4A,gunintam,Þ¤,DE A4,ˆç,88 E7
+ళో,U+0C33 U+0C4B,gunintam,ÞË,DE CB,ˆÕ,88 D5
+ళౌ,U+0C33 U+0C4C,gunintam,Þ…,DE 85,ˆº,88 BA
+ళం,U+0C33 U+0C02,gunintam,Þø+,DE F8 2B,ˆ×O,88 D7 4F
+ళః,U+0C33 U+0C03,gunintam,Þø',DE F8 27,ˆ×:,88 D7 3A
+ఱ,U+0C31,gunintam,i,69,Ž,8E
+ఱా,U+0C31 U+0C3E,gunintam,i²,69 B2,Žì,8E EC
+ఱి,U+0C31 U+0C3F,gunintam,iì,69 EC,Ž÷,8E F7
+ఱీ,U+0C31 U+0C40,gunintam,i¡,69 A1,Ž©,8E A9
+ఱు,U+0C31 U+0C41,gunintam,iT,69 54,Ž°,8E B0
+ఱూ,U+0C31 U+0C42,gunintam,iÖ,69 D6,Ž¶,8E B6
+ఱె,U+0C31 U+0C46,gunintam,iÉ,69 C9,Žÿ,8E FF
+ఱే,U+0C31 U+0C47,gunintam,iñ,69 F1,Žè,8E E8
+ఱై,U+0C31 U+0C48,gunintam,iÉ®,69 C9 AE,ŽÿØ,8E FF D8
+ఱొ,U+0C31 U+0C4A,gunintam,i=,69 3D,Žù,8E F9
+ఱో,U+0C31 U+0C4B,gunintam,iÃ,69 C3,ŽÕ,8E D5
+ఱౌ,U+0C31 U+0C4C,gunintam,i…,69 85,Žº,8E BA
+ఱం,U+0C31 U+0C02,gunintam,i+,69 2B,ŽO,8E 4F
+ఱః,U+0C31 U+0C03,gunintam,i',69 27,Ž:,8E 3A
+క్ష,U+0C15 U+0C4D U+0C37,gunintam,¿£Œ,BF A3 8C,H›Æ,48 9B C6
+క్షా,U+0C15 U+0C4D U+0C37 U+0C3E,gunintam,¿Œ±,BF 8C B1,HÆê,48 C6 EA
+క్షి,U+0C15 U+0C4D U+0C37 U+0C3F,gunintam,¿ìŒ,BF EC 8C,H÷Æ,48 F7 C6
+క్షీ,U+0C15 U+0C4D U+0C37 U+0C40,gunintam,¿¡Œ,BF A1 8C,H©Æ,48 A9 C6
+క్షు,U+0C15 U+0C4D U+0C37 U+0C41,gunintam,Å£Œ”,C5 A3 8C 94,ä›Æ½,E4 9B C6 BD
+క్షూ,U+0C15 U+0C4D U+0C37 U+0C42,gunintam,Å£ŒL,C5 A3 8C 4C,ä›Æ€,E4 9B C6 80
+క్షె,U+0C15 U+0C4D U+0C37 U+0C46,gunintam,Â¿Œ,C2 BF 8C,ïHÆ,EF 48 C6
+క్షే,U+0C15 U+0C4D U+0C37 U+0C47,gunintam,¹¿Œ,B9 BF 8C,öHÆ,F6 48 C6
+క్షై,U+0C15 U+0C4D U+0C37 U+0C48,gunintam,Â¿Œí,C2 BF 8C ED,ïHÆå,EF 48 C6 E5
+క్షొ,U+0C15 U+0C4D U+0C37 U+0C4A,gunintam,¿Œ=,BF 8C 3D,HÆù,48 C6 F9
+క్షో,U+0C15 U+0C4D U+0C37 U+0C4B,gunintam,¿ŒÃ,BF 8C C3,HÆË,48 C6 CB
+క్షౌ,U+0C15 U+0C4D U+0C37 U+0C4C,gunintam,¿Œš,BF 8C 9A,HÆÒ,48 C6 D2
+క్షం,U+0C15 U+0C4D U+0C37 U+0C02,gunintam,¿£Œ+,BF A3 8C 2B,H›ÆO,48 9B C6 4F
+క్షః,U+0C15 U+0C4D U+0C37 U+0C03,gunintam,¿£Œ',BF A3 8C 27,H›Æ:,48 9B C6 3A
+క్,U+0C15 U+0C4D,gunintam,¿ù,BF F9,H±,48 B1
+ఖ్,U+0C16 U+0C4D,gunintam,UÙ,55 D9,M˜,4D 98
+గ్,U+0C17 U+0C4D,gunintam,>´,3E B4,Q·,51 B7
+ఘ్,U+0C18 U+0C4D,gunintam,|˜tT,7C 98 74 54,„¦¹°,84 A6 B9 B0
+చ్,U+0C1A U+0C4D,gunintam,#Y,23 59,KŸ,4B 9F
+ఛ్,U+0C1B U+0C4D,gunintam,#óY,23 F3 59,KŸ,4B 8F 9F
+జ్,U+0C1C U+0C4D,gunintam,CÙ,43 D9,*˜,2A 98
+ఝ్,U+0C1D U+0C4D,gunintam,sYa,73 59 61,~Ÿ­,7E 9F AD
+ట్,U+0C1F U+0C4D,gunintam,{Ù,7B D9,\˜,5C 98
+ఠ్,U+0C20 U+0C4D,gunintam,sÄY,73 C4 59,~”Ÿ,7E 94 9F
+డ్,U+0C21 U+0C4D,gunintam,&Ž,26 8E,_£,5F A3
+ఢ్,U+0C22 U+0C4D,gunintam,&óŽ,26 F3 8E,_£,5F 8F A3
+ణ్,U+0C23 U+0C4D,gunintam,DY,44 59,}Ÿ,7D 9F
+త్,U+0C24 U+0C4D,gunintam,ÔY,D4 59,`Ÿ,60 9F
+థ్,U+0C25 U+0C4D,gunintam,<¸Ž,3C B8 8E,^Š£,5E 8A A3
+ద్,U+0C26 U+0C4D,gunintam,<Ž,3C 8E,^£,5E A3
+ధ్,U+0C27 U+0C4D,gunintam,<óŽ,3C F3 8E,^£,5E 8F A3
+న్,U+0C28 U+0C4D,gunintam,HŽ,48 8E,<£,3C A3
+ప్,U+0C2A U+0C4D,gunintam,|t,7C 74,„¹,84 B9
+ఫ్,U+0C2B U+0C4D,gunintam,|˜t,7C 98 74,„¦¹,84 A6 B9
+బ్,U+0C2C U+0C4D,gunintam,uÙ,75 D9,ƒ˜,83 98
+భ్,U+0C2D U+0C4D,gunintam,uóÙ,75 F3 D9,ƒ˜,83 8F 98
+మ్,U+0C2E U+0C4D,gunintam,yŽT,79 8E 54,"""£°",22 A3 B0
+య్,U+0C2F U+0C4D,gunintam,jYT,6A 59 54,†Ÿ°,86 9F B0
+ర్,U+0C30 U+0C4D,gunintam,sY,73 59,~Ÿ,7E 9F
+ల్,U+0C32 U+0C4D,gunintam,ýÙ,FD D9,…˜,85 98
+వ్,U+0C35 U+0C4D,gunintam,yŽ,79 8E,"""£",22 A3
+శ్,U+0C36 U+0C4D,gunintam,XÙ,58 D9,‰˜,89 98
+ష్,U+0C37 U+0C4D,gunintam,wt,77 74,+¹,2B B9
+స్,U+0C38 U+0C4D,gunintam,dt,64 74,‹¹,8B B9
+హ్,U+0C39 U+0C4D,gunintam,Vt²,56 74 B2,‚¹ì,82 B9 EC
+ళ్,U+0C33 U+0C4D,gunintam,ÞÙ,DE D9,ˆ˜,88 98
+క్ష్,U+0C15 U+0C4D U+0C37 U+0C4D,gunintam,¿Œù,BF 8C F9,HÆ±,48 C6 B1
+ఱ్,U+0C31 U+0C4D,gunintam,iY,69 59,ŽŸ,8E 9F
+స్త్ర,U+0C38 U+0C4D U+0C24 U+0C4D U+0C30,gunintam,g,67,G,47
+ష్ట్ర,U+0C37 U+0C4D U+0C1F U+0C4D U+0C30,gunintam,h,68,R,52
+శ్రీ,U+0C36 U+0C4D U+0C30 U+0C40,gunintam,l,6C,N,4E
+కృ,U+0C15 U+0C43,gunintam,,,H›$,48 9B 24
+కౄ,U+0C15 U+0C44,gunintam,,,H›$ì,48 9B 24 EC
+కఁ,U+0C15 U+0C01,gunintam,,,H›–,48 9B 96
+ఖృ,U+0C16 U+0C43,gunintam,,,Y$,59 24
+ఖౄ,U+0C16 U+0C44,gunintam,,,Y$ì,59 24 EC
+ఖఁ,U+0C16 U+0C01,gunintam,,,Y–,59 96
+గృ,U+0C17 U+0C43,gunintam,,,Q®$,51 AE 24
+గౄ,U+0C17 U+0C44,gunintam,,,Q®$ì,51 AE 24 EC
+గఁ,U+0C17 U+0C01,gunintam,,,Q®–,51 AE 96
+ఘృ,U+0C18 U+0C43,gunintam,,,„¦¬°$,84 A6 AC B0 24
+ఘౄ,U+0C18 U+0C44,gunintam,,,„¦¬°$ì,84 A6 AC B0 24 EC
+ఘఁ,U+0C18 U+0C01,gunintam,,,„¦¬°–,84 A6 AC B0 96
+చృ,U+0C1A U+0C43,gunintam,,,KÇ$,4B C7 24
+చౄ,U+0C1A U+0C44,gunintam,,,KÇ$ì,4B C7 24 EC
+చఁ,U+0C1A U+0C01,gunintam,,,KÇ–,4B C7 96
+ఛృ,U+0C1B U+0C43,gunintam,,,KÇ$,4B 8F C7 24
+ఛౄ,U+0C1B U+0C44,gunintam,,,KÇ$ì,4B 8F C7 24 EC
+ఛఁ,U+0C1B U+0C01,gunintam,,,KÇ–,4B 8F C7 96
+జృ,U+0C1C U+0C43,gunintam,,,[$,5B 24
+జౄ,U+0C1C U+0C44,gunintam,,,[$ì,5B 24 EC
+జఁ,U+0C1C U+0C01,gunintam,,,[–,5B 96
+ఝృ,U+0C1D U+0C43,gunintam,,,~¡­$,7E A1 AD 24
+ఝౄ,U+0C1D U+0C44,gunintam,,,~¡­$ì,7E A1 AD 24 EC
+ఝఁ,U+0C1D U+0C01,gunintam,,,~¡­–,7E A1 AD 96
+టృ,U+0C1F U+0C43,gunintam,,,@$,40 24
+టౄ,U+0C1F U+0C44,gunintam,,,@$ì,40 24 EC
+టఁ,U+0C1F U+0C01,gunintam,,,@–,40 96
+ఠృ,U+0C20 U+0C43,gunintam,,,~”¡$,7E 94 A1 24
+ఠౄ,U+0C20 U+0C44,gunintam,,,~”¡$ì,7E 94 A1 24 EC
+ఠఁ,U+0C20 U+0C01,gunintam,,,~”¡–,7E 94 A1 96
+డృ,U+0C21 U+0C43,gunintam,,,_È$,5F C8 24
+డౄ,U+0C21 U+0C44,gunintam,,,_È$ì,5F C8 24 EC
+డఁ,U+0C21 U+0C01,gunintam,,,_È–,5F C8 96
+ఢృ,U+0C22 U+0C43,gunintam,,,_È$,5F 8F C8 24
+ఢౄ,U+0C22 U+0C44,gunintam,,,_È$ì,5F 8F C8 24 EC
+ఢఁ,U+0C22 U+0C01,gunintam,,,_È–,5F 8F C8 96
+ణృ,U+0C23 U+0C43,gunintam,,,}$,7D 24
+ణౄ,U+0C23 U+0C44,gunintam,,,}$ì,7D 24 EC
+ణఁ,U+0C23 U+0C01,gunintam,,,}–,7D 96
+తృ,U+0C24 U+0C43,gunintam,,,`Ç$,60 C7 24
+తౄ,U+0C24 U+0C44,gunintam,,,`Ç$ì,60 C7 24 EC
+తఁ,U+0C24 U+0C01,gunintam,,,`Ç–,60 C7 96
+థృ,U+0C25 U+0C43,gunintam,,,^ŠÎ$,5E 8A CE 24
+థౄ,U+0C25 U+0C44,gunintam,,,^ŠÎ$ì,5E 8A CE 24 EC
+థఁ,U+0C25 U+0C01,gunintam,,,^ŠÎ–,5E 8A CE 96
+దృ,U+0C26 U+0C43,gunintam,,,^Î$,5E CE 24
+దౄ,U+0C26 U+0C44,gunintam,,,^Î$ì,5E CE 24 EC
+దఁ,U+0C26 U+0C01,gunintam,,,^Î–,5E CE 96
+ధృ,U+0C27 U+0C43,gunintam,,,^Î$,5E 8F CE 24
+ధౄ,U+0C27 U+0C44,gunintam,,,^Î$ì,5E 8F CE 24 EC
+ధఁ,U+0C27 U+0C01,gunintam,,,^Î–,5E 8F CE 96
+నృ,U+0C28 U+0C43,gunintam,,,#$,23 24
+నౄ,U+0C28 U+0C44,gunintam,,,#$ì,23 24 EC
+నఁ,U+0C28 U+0C01,gunintam,,,#–,23 96
+పృ,U+0C2A U+0C43,gunintam,,,„¬$,84 AC 24
+పౄ,U+0C2A U+0C44,gunintam,,,„¬$ì,84 AC 24 EC
+పఁ,U+0C2A U+0C01,gunintam,,,„¬–,84 AC 96
+ఫృ,U+0C2B U+0C43,gunintam,,,„¦¬$,84 A6 AC 24
+ఫౄ,U+0C2B U+0C44,gunintam,,,„¦¬$ì,84 A6 AC 24 EC
+ఫఁ,U+0C2B U+0C01,gunintam,,,„¦¬–,84 A6 AC 96
+బృ,U+0C2C U+0C43,gunintam,,,|$,7C 24
+బౄ,U+0C2C U+0C44,gunintam,,,|$ì,7C 24 EC
+బఁ,U+0C2C U+0C01,gunintam,,,|–,7C 96
+భృ,U+0C2D U+0C43,gunintam,,,ƒ’$,83 8F 92 24
+భౄ,U+0C2D U+0C44,gunintam,,,ƒ’$ì,83 8F 92 24 EC
+భఁ,U+0C2D U+0C01,gunintam,,,ƒ’–,83 8F 92 96
+మృ,U+0C2E U+0C43,gunintam,,,=°$,3D B0 24
+మౄ,U+0C2E U+0C44,gunintam,,,=°$ì,3D B0 24 EC
+మఁ,U+0C2E U+0C01,gunintam,,,=°–,3D B0 96
+యృ,U+0C2F U+0C43,gunintam,,,†Ç°$,86 C7 B0 24
+యౄ,U+0C2F U+0C44,gunintam,,,†Ç°$ì,86 C7 B0 24 EC
+యఁ,U+0C2F U+0C01,gunintam,,,†Ç°–,86 C7 B0 96
+రృ,U+0C30 U+0C43,gunintam,,,~¡$,7E A1 24
+రౄ,U+0C30 U+0C44,gunintam,,,~¡$ì,7E A1 24 EC
+రఁ,U+0C30 U+0C01,gunintam,,,~¡–,7E A1 96
+లృ,U+0C32 U+0C43,gunintam,,,$,81 24
+లౄ,U+0C32 U+0C44,gunintam,,,$ì,81 24 EC
+లఁ,U+0C32 U+0C01,gunintam,,,–,81 96
+వృ,U+0C35 U+0C43,gunintam,,,=$,3D 24
+వౄ,U+0C35 U+0C44,gunintam,,,=$ì,3D 24 EC
+వఁ,U+0C35 U+0C01,gunintam,,,=–,3D 96
+శృ,U+0C36 U+0C43,gunintam,,,‰×$,89 D7 24
+శౄ,U+0C36 U+0C44,gunintam,,,‰×$ì,89 D7 24 EC
+శఁ,U+0C36 U+0C01,gunintam,,,‰×–,89 D7 96
+షృ,U+0C37 U+0C43,gunintam,,,+¬$,2B AC 24
+షౄ,U+0C37 U+0C44,gunintam,,,+¬$ì,2B AC 24 EC
+షఁ,U+0C37 U+0C01,gunintam,,,+¬–,2B AC 96
+సృ,U+0C38 U+0C43,gunintam,,,‹¬$,8B AC 24
+సౄ,U+0C38 U+0C44,gunintam,,,‹¬$ì,8B AC 24 EC
+సఁ,U+0C38 U+0C01,gunintam,,,‹¬–,8B AC 96
+హృ,U+0C39 U+0C43,gunintam,,,‚¬ì$,82 AC EC 24
+హౄ,U+0C39 U+0C44,gunintam,,,‚¬ì$ì,82 AC EC 24 EC
+హఁ,U+0C39 U+0C01,gunintam,,,‚¬ì–,82 AC EC 96
+ళృ,U+0C33 U+0C43,gunintam,,,ˆ×$,88 D7 24
+ళౄ,U+0C33 U+0C44,gunintam,,,ˆ×$ì,88 D7 24 EC
+ళఁ,U+0C33 U+0C01,gunintam,,,ˆ×–,88 D7 96
+క్షృ,U+0C15 U+0C4D U+0C37 U+0C43,gunintam,,,H›Æ$,48 9B C6 24
+క్షౄ,U+0C15 U+0C4D U+0C37 U+0C44,gunintam,,,H›Æ$ì,48 9B C6 24 EC
+క్షఁ,U+0C15 U+0C4D U+0C37 U+0C01,gunintam,,,H›Æ–,48 9B C6 96
+ఱృ,U+0C31 U+0C43,gunintam,,,Ž$,8E 24
+ఱౄ,U+0C31 U+0C44,gunintam,,,Ž$ì,8E 24 EC
+ఱఁ,U+0C31 U+0C01,gunintam,,,Ž–,8E 96
+్క,U+0C4D U+0C15,vattu,Ø,D8,ø,F8
+్ఖ,U+0C4D U+0C16,vattu,‰,89,š,9A
+్గ,U+0C4D U+0C17,vattu,Z,5A,¾,BE
+్ఘ,U+0C4D U+0C18,vattu,é,E9,É,C9
+్చ,U+0C4D U+0C1A,vattu,Ì,CC,ó,F3
+్ఛ,U+0C4D U+0C1B,vattu,ÌÛ,CC DB,ó,F3 9D
+్జ,U+0C4D U+0C1C,vattu,¨,A8,û,FB
+్ఞ,U+0C4D U+0C1E,vattu,ã,E3,ý,FD
+్ట,U+0C4D U+0C1F,vattu,¼,BC,“,93
+్ఠ,U+0C4D U+0C20,vattu,÷,F7,»,BB
+్డ,U+0C4D U+0C21,vattu,¦,A6,Û,DB
+్ణ,U+0C4D U+0C23,vattu,’,92,â,E2
+్త,U+0C4D U+0C24,vattu,ï,EF,ë,EB
+్థ,U+0C4D U+0C25,vattu,œ,9C,Ö,D6
+్ద,U+0C4D U+0C26,vattu,Ý,DD,í,ED
+్ధ,U+0C4D U+0C27,vattu,Æ,C6,œ,9C
+్న,U+0C4D U+0C28,vattu,•,95,ß,DF
+్ప,U+0C4D U+0C2A,vattu,Î,CE,æ,E6
+్ఫ,U+0C4D U+0C2B,vattu,ÎÛ,CE DB,æ,E6 9D
+్బ,U+0C4D U+0C2C,vattu,Ò,D2,Ä,C4
+్భ,U+0C4D U+0C2D,vattu,ÒÛ,D2 DB,Ä,C4 9D
+్మ,U+0C4D U+0C2E,vattu,ˆ,88,à,E0
+్య,U+0C4D U+0C2F,vattu,«,AB,¼,BC
+్ర,U+0C4D U+0C30,vattu,ç,E7,ã,E3
+్ల,U+0C4D U+0C32,vattu,¢,A2,Á,C1
+్వ,U+0C4D U+0C35,vattu,Ç,C7,Þ,DE
+్శ,U+0C4D U+0C36,vattu,ô,F4,Å,C5
+్ష,U+0C4D U+0C37,vattu,ü,FC,Â,C2
+్స,U+0C4D U+0C38,vattu,à,E0,ž,9E
+్హ,U+0C4D U+0C39,vattu,½,BD,,9D
+్ళ,U+0C4D U+0C33,vattu,ß,DF,¤,A4
+్ఱ,U+0C4D U+0C31,vattu,À,C0,],5D
+్ష్మ,U+0C4D U+0C37 U+0C4D U+0C2E,vattu,;,3B,;,3B
+్పు,U+0C4D U+0C2A U+0C41,vattu,C,43,C,43
+్క్ష్మ,U+0C4D U+0C15 U+0C4D U+0C37 U+0C4D U+0C2E,vattu,ë,EB,,
+్ప్పు,U+0C4D U+0C2A U+0C4D U+0C2A U+0C41,vattu,ð,F0,,
+్ౘ్,U+0C4D U+0C58 U+0C4D,vattu,,,ó,F3
+్ౙ,U+0C4D U+0C59,vattu,,,û,FB
+్ఝ,U+0C4D U+0C1D,vattu,,,~¡­,7E A1 AD
+క్,U+0C15 U+0C4D,halant,¿ù,BF F9,H±,48 B1
+ఖ్,U+0C16 U+0C4D,halant,UÙ,55 D9,M˜,4D 98
+గ్,U+0C17 U+0C4D,halant,>´,3E B4,Q·,51 B7
+ఘ్,U+0C18 U+0C4D,halant,|˜tT,7C 98 74 54,„¦¹°,84 A6 B9 B0
+చ్,U+0C1A U+0C4D,halant,#Y,23 59,KŸ,4B 9F
+ఛ్,U+0C1B U+0C4D,halant,#óY,23 F3 59,KŸ,4B 8F 9F
+జ్,U+0C1C U+0C4D,halant,CÙ,43 D9,*˜,2A 98
+ఝ్,U+0C1D U+0C4D,halant,sYa,73 59 61,~Ÿ­,7E 9F AD
+ట్,U+0C1F U+0C4D,halant,{Ù,7B D9,\˜,5C 98
+ఠ్,U+0C20 U+0C4D,halant,sÄY,73 C4 59,~”Ÿ,7E 94 9F
+డ్,U+0C21 U+0C4D,halant,&Ž,26 8E,_£,5F A3
+ఢ్,U+0C22 U+0C4D,halant,&óŽ,26 F3 8E,_£,5F 8F A3
+ణ్,U+0C23 U+0C4D,halant,DY,44 59,}Ÿ,7D 9F
+త్,U+0C24 U+0C4D,halant,ÔY,D4 59,`Ÿ,60 9F
+థ్,U+0C25 U+0C4D,halant,<¸Ž,3C B8 8E,^Š£,5E 8A A3
+ద్,U+0C26 U+0C4D,halant,<Ž,3C 8E,^£,5E A3
+ధ్,U+0C27 U+0C4D,halant,<óŽ,3C F3 8E,^£,5E 8F A3
+న్,U+0C28 U+0C4D,halant,HŽ,48 8E,<£,3C A3
+ప్,U+0C2A U+0C4D,halant,|t,7C 74,„¹,84 B9
+ఫ్,U+0C2B U+0C4D,halant,|˜t,7C 98 74,„¦¹,84 A6 B9
+బ్,U+0C2C U+0C4D,halant,uÙ,75 D9,ƒ˜,83 98
+భ్,U+0C2D U+0C4D,halant,uóÙ,75 F3 D9,ƒ˜,83 8F 98
+మ్,U+0C2E U+0C4D,halant,yŽT,79 8E 54,"""£°",22 A3 B0
+య్,U+0C2F U+0C4D,halant,jYT,6A 59 54,†Ÿ°,86 9F B0
+ర్,U+0C30 U+0C4D,halant,sY,73 59,~Ÿ,7E 9F
+ఱ్,U+0C31 U+0C4D,halant,iY,69 59,ŽŸ,8E 9F
+ల్,U+0C32 U+0C4D,halant,ýÙ,FD D9,…˜,85 98
+ళ్,U+0C33 U+0C4D,halant,ÞÙ,DE D9,ˆ˜,88 98
+వ్,U+0C35 U+0C4D,halant,yŽ,79 8E,"""£",22 A3
+శ్,U+0C36 U+0C4D,halant,XÙ,58 D9,‰˜,89 98
+ష్,U+0C37 U+0C4D,halant,wt,77 74,+¹,2B B9
+స్,U+0C38 U+0C4D,halant,dt,64 74,‹¹,8B B9
+హ్,U+0C39 U+0C4D,halant,Vt²,56 74 B2,‚¹ì,82 B9 EC
+క్ష,U+0C15 U+0C4D U+0C37,ksha,¿£Œ,BF A3 8C,H›Æ,48 9B C6
+క్షా,U+0C15 U+0C4D U+0C37 U+0C3E,ksha,¿Œ±,BF 8C B1,HÆê,48 C6 EA
+క్షి,U+0C15 U+0C4D U+0C37 U+0C3F,ksha,¿ìŒ,BF EC 8C,H÷Æ,48 F7 C6
+క్షీ,U+0C15 U+0C4D U+0C37 U+0C40,ksha,¿¡Œ,BF A1 8C,H©Æ,48 A9 C6
+క్షు,U+0C15 U+0C4D U+0C37 U+0C41,ksha,Å£Œ”,C5 A3 8C 94,ä›Æ½,E4 9B C6 BD
+క్షూ,U+0C15 U+0C4D U+0C37 U+0C42,ksha,Å£ŒL,C5 A3 8C 4C,ä›Æ€,E4 9B C6 80
+క్షృ,U+0C15 U+0C4D U+0C37 U+0C43,ksha,¿£Œ,BF A3 8C 7F,H›Æ$,48 9B C6 24
+క్షౄ,U+0C15 U+0C4D U+0C37 U+0C44,ksha,¿£Œ²,BF A3 8C 7F B2,H›Æ$ì,48 9B C6 24 EC
+క్షె,U+0C15 U+0C4D U+0C37 U+0C46,ksha,Â¿Œ,C2 BF 8C,ïHÆ,EF 48 C6
+క్షే,U+0C15 U+0C4D U+0C37 U+0C47,ksha,¹¿Œ,B9 BF 8C,öHÆ,F6 48 C6
+క్షై,U+0C15 U+0C4D U+0C37 U+0C48,ksha,Â¿Œí,C2 BF 8C ED,ïHÆå,EF 48 C6 E5
+క్షొ,U+0C15 U+0C4D U+0C37 U+0C4A,ksha,¿Œ=,BF 8C 3D,HÆù,48 C6 F9
+క్షో,U+0C15 U+0C4D U+0C37 U+0C4B,ksha,¿ŒÃ,BF 8C C3,HÆË,48 C6 CB
+క్షౌ,U+0C15 U+0C4D U+0C37 U+0C4C,ksha,¿Œš,BF 8C 9A,HÆÒ,48 C6 D2
+క్ష్,U+0C15 U+0C4D U+0C37 U+0C4D,ksha,¿Œù,BF 8C F9,HÆ±,48 C6 B1
+శ్రీ,U+0C36 U+0C4D U+0C30 U+0C40,lig,l,6C,N,4E
+ష్ట్ర,U+0C37 U+0C4D U+0C1F U+0C4D U+0C30,lig,h,68,R,52
+స్త్ర,U+0C38 U+0C4D U+0C24 U+0C4D U+0C30,lig,g,67,G,47

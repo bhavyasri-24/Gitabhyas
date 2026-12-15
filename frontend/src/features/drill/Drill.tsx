@@ -1,39 +1,49 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { BookPanel } from '../../components/BookPanel'
-import { parseAllVerses } from '../../lib/parseVerse'
+import { loadVerseCorpus } from '../../lib/loadVerses'
+import {
+  buildDeck,
+  createQueue,
+  drawNextWithRefill,
+  findVerse,
+  requeueAtEnd,
+  type PracticeCard,
+  type PracticeQueue,
+} from '../../lib/practiceDeck'
 import {
   FREE_MAX_CHAPTER,
   SHOW_WINDOW,
-  buildAsk,
+  buildAskForPada,
   filterByChapters,
-  pickRandom,
   showWindow,
-  sortByOrder,
 } from '../../lib/verseOrder'
-import type { AskRound, PadaChoice, ParsedVerse, VerseRaw } from '../../lib/types'
+import type { AskRound, GitaScript, PadaChoice, ParsedVerse } from '../../lib/types'
 import './Drill.css'
 
 const FREE_CHAPTERS = [1, 2, 3, 4, 5] as const
 
+function chaptersKey(chapters: number[]): string {
+  return [...chapters].sort((a, b) => a - b).join(',')
+}
+
 export function Drill() {
   const [all, setAll] = useState<ParsedVerse[]>([])
+  const [gitaScript, setGitaScript] = useState<GitaScript>('devanagari')
   const [loadError, setLoadError] = useState<string | null>(null)
   const [padaChoice, setPadaChoice] = useState<PadaChoice>('pada1')
   const [chapters, setChapters] = useState<number[]>([...FREE_CHAPTERS])
+  const [practiceQueue, setPracticeQueue] = useState<PracticeQueue | null>(null)
+  const [currentCard, setCurrentCard] = useState<PracticeCard | null>(null)
   const [round, setRound] = useState<AskRound | null>(null)
   const [shown, setShown] = useState<ParsedVerse[] | null>(null)
 
   useEffect(() => {
     let cancelled = false
-    fetch('/data/verse.json')
-      .then((res) => {
-        if (!res.ok) throw new Error(`verse.json HTTP ${res.status}`)
-        return res.json() as Promise<VerseRaw[]>
-      })
-      .then((raw) => {
+    loadVerseCorpus()
+      .then(({ verses, script }) => {
         if (cancelled) return
-        const parsed = sortByOrder(parseAllVerses(raw))
-        setAll(parsed)
+        setAll(verses)
+        setGitaScript(script)
         setLoadError(null)
       })
       .catch((err: Error) => {
@@ -49,20 +59,93 @@ export function Drill() {
     [all, chapters],
   )
 
-  const nextAsk = useCallback(() => {
-    const verse = pickRandom(pool)
-    if (!verse) return
-    setRound(buildAsk(verse, padaChoice))
+  const allCards = useMemo(() => buildDeck(pool, padaChoice), [pool, padaChoice])
+
+  const deckSettingsKey = useMemo(
+    () => `${chaptersKey(chapters)}|${padaChoice}|${pool.length}`,
+    [chapters, padaChoice, pool.length],
+  )
+
+  useEffect(() => {
+    if (allCards.length === 0) {
+      setPracticeQueue(null)
+      setCurrentCard(null)
+      setRound(null)
+      setShown(null)
+      return
+    }
+    setPracticeQueue(createQueue(allCards))
+    setCurrentCard(null)
+    setRound(null)
     setShown(null)
-  }, [pool, padaChoice])
+  }, [deckSettingsKey, allCards])
+
+  const applyCard = useCallback((card: PracticeCard) => {
+    const verse = findVerse(all, card.verseOrder)
+    if (!verse) return
+    setCurrentCard(card)
+    setRound(buildAskForPada(verse, card.pada, 2))
+    setShown(null)
+  }, [all])
+
+  const pullNextCard = useCallback(() => {
+    if (!practiceQueue || allCards.length === 0) return
+    const { queue: nextQueue, card } = drawNextWithRefill(practiceQueue, allCards)
+    setPracticeQueue(nextQueue)
+    if (card) applyCard(card)
+    else {
+      setCurrentCard(null)
+      setRound(null)
+      setShown(null)
+    }
+  }, [practiceQueue, allCards, applyCard])
+
+  const onAsk = useCallback(() => {
+    pullNextCard()
+  }, [pullNextCard])
 
   const onShow = useCallback(() => {
     if (!round) return
     setShown(showWindow(all, round.verse.verseOrder, FREE_MAX_CHAPTER, SHOW_WINDOW))
   }, [all, round])
 
+  const onNextWord = useCallback(() => {
+    if (!round) return
+    if (round.wordCount >= round.maxWords) return
+    const nextCount = round.wordCount + 1
+    setRound(buildAskForPada(round.verse, round.pada, nextCount))
+    setShown(null)
+  }, [round])
+
+  /** Missed / forgot / practice again — same card goes to end, then next random hint. */
+  const onPracticeAgainLater = useCallback(() => {
+    if (!currentCard || !practiceQueue) return
+    const withRequeue = requeueAtEnd(practiceQueue, currentCard)
+    const { queue: nextQueue, card } = drawNextWithRefill(withRequeue, allCards)
+    setPracticeQueue(nextQueue)
+    if (card) applyCard(card)
+    else {
+      setCurrentCard(null)
+      setRound(null)
+      setShown(null)
+    }
+  }, [currentCard, practiceQueue, allCards, applyCard])
+
+  const isAllChapters =
+    chapters.length === FREE_CHAPTERS.length &&
+    FREE_CHAPTERS.every((ch) => chapters.includes(ch))
+
+  const selectAllChapters = () => {
+    setChapters([...FREE_CHAPTERS])
+  }
+
   const toggleChapter = (ch: number) => {
     setChapters((prev) => {
+      const allOn =
+        prev.length === FREE_CHAPTERS.length && FREE_CHAPTERS.every((c) => prev.includes(c))
+      if (allOn) {
+        return [ch]
+      }
       if (prev.includes(ch)) {
         const next = prev.filter((c) => c !== ch)
         return next.length ? next : prev
@@ -71,32 +154,35 @@ export function Drill() {
     })
   }
 
+  const inRound = Boolean(currentCard && round)
+  const canNextWord = Boolean(round && round.wordCount < round.maxWords)
+
   if (loadError) {
     return (
-      <p className="drill-error">
-        Could not load verses: {loadError}
-      </p>
+      <div className="drill-shell" data-script={gitaScript}>
+        <p className="drill-error">Could not load verses. Check your connection and try again.</p>
+      </div>
     )
   }
 
   if (all.length === 0) {
-    return <p className="drill-muted">Loading verses…</p>
+    return (
+      <div className="drill-shell" data-script={gitaScript}>
+        <p className="drill-muted">Loading…</p>
+      </div>
+    )
   }
 
   return (
-    <div className="drill">
-      <header className="drill-header">
-        <p className="brand">Gitabhyas</p>
-        <h1>Practice</h1>
-        <p className="drill-sub">
-          Free · chapters 1–{FREE_MAX_CHAPTER} · Ask 2 words · Show up to {SHOW_WINDOW}
-        </p>
+    <div className="drill-shell" data-script={gitaScript}>
+      <header className="app-bar">
+        <span className="app-bar-title">Gitabhyas</span>
       </header>
 
-      <section className="drill-controls" aria-label="Practice settings">
-        <fieldset className="control-block">
-          <legend>Pada</legend>
-          <div className="seg">
+      <div className="drill-scroll">
+        <section className="drill-controls" aria-label="Practice settings">
+          <p className="control-label">Pada</p>
+          <div className="seg" role="group" aria-label="Pada">
             {(
               [
                 ['pada1', 'Pada 1'],
@@ -114,16 +200,24 @@ export function Drill() {
               </button>
             ))}
           </div>
-        </fieldset>
 
-        <fieldset className="control-block">
-          <legend>Chapters</legend>
+          <p className="control-label">Chapters</p>
           <div className="chapters">
+            <button
+              type="button"
+              className={isAllChapters ? 'chip chip-all active' : 'chip chip-all'}
+              onClick={selectAllChapters}
+              aria-pressed={isAllChapters}
+            >
+              All
+            </button>
             {FREE_CHAPTERS.map((ch) => (
               <button
                 key={ch}
                 type="button"
-                className={chapters.includes(ch) ? 'chip active' : 'chip'}
+                className={
+                  !isAllChapters && chapters.includes(ch) ? 'chip active' : 'chip'
+                }
                 onClick={() => toggleChapter(ch)}
                 aria-pressed={chapters.includes(ch)}
               >
@@ -131,40 +225,57 @@ export function Drill() {
               </button>
             ))}
           </div>
-        </fieldset>
-      </section>
+        </section>
 
-      <section className="ask-panel" aria-live="polite">
-        {round ? (
-          <>
-            <p className="ask-label">
-              Ask · {round.pada === 'pada1' ? 'Pada 1' : 'Pada 2'}
-            </p>
-            <p className="ask-text">{round.askText}</p>
-          </>
-        ) : (
-          <p className="ask-placeholder">Tap Ask for a 2-word hint. Recite, then Show.</p>
-        )}
-      </section>
+        <section className="hint-card" aria-live="polite">
+          {round ? (
+            <>
+              <p className="hint-kicker">Recite from memory</p>
+              <p className="hint-text">{round.askText}</p>
+            </>
+          ) : (
+            <p className="hint-empty">Tap <strong>Ask</strong> for a short hint. Recite, then <strong>Show</strong>.</p>
+          )}
+        </section>
 
-      <div className="actions">
-        <button type="button" className="btn primary" onClick={nextAsk} disabled={pool.length === 0}>
-          Ask
-        </button>
-        <button type="button" className="btn" onClick={onShow} disabled={!round}>
-          Show
-        </button>
+        {shown ? (
+          <section className="answer-block">
+            <BookPanel verses={shown} />
+          </section>
+        ) : null}
       </div>
 
-      {shown ? (
-        <section className="show-section">
-          <p className="show-meta">
-            Showing {shown.length} śloka{shown.length === 1 ? '' : 's'}
-            {shown.length < SHOW_WINDOW ? ` (capped at chapter ${FREE_MAX_CHAPTER})` : ''}
-          </p>
-          <BookPanel verses={shown} />
-        </section>
-      ) : null}
+      <footer className="drill-footer">
+        {inRound ? (
+          <div className="footer-stack">
+            <button type="button" className="btn ghost" onClick={onPracticeAgainLater}>
+              Missed — ask again later
+            </button>
+            <button
+              type="button"
+              className="btn ghost"
+              onClick={onNextWord}
+              disabled={!canNextWord}
+            >
+              Next word
+            </button>
+          </div>
+        ) : null}
+
+        <div className="footer-main">
+          <button type="button" className="btn secondary" onClick={onShow} disabled={!round}>
+            Show
+          </button>
+          <button
+            type="button"
+            className="btn primary"
+            onClick={onAsk}
+            disabled={allCards.length === 0}
+          >
+            {inRound ? 'Next' : 'Ask'}
+          </button>
+        </div>
+      </footer>
     </div>
   )
 }
