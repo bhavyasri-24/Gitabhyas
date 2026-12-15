@@ -1,6 +1,6 @@
 # Gita Recite — Two-person phase plan (task lists)
 
-**Read with:** `docs/PROJECT_HANDOFF.md`, `docs/TECH_STACK.md`, `docs/FOLDER_STRUCTURE.md`, `docs/DEPLOY_CI.md` (CI=Actions, CD=Render), `docs/er-diagram.md`  
+**Read with:** [`ORCHESTRATION.md`](./ORCHESTRATION.md) (team hub), `docs/PROJECT_HANDOFF.md`, `docs/TECH_STACK.md`, `docs/FOLDER_STRUCTURE.md`, `docs/DEPLOY_CI.md`, `docs/er-diagram.md`  
 **Audience:** Person A, Person B, Cursor agents  
 **Style:** Vertical slices — both do UI + backend; each phase lists **both** people’s tasks. API 🔒 paths are **files** under `backend/` (layered), not feature packages.  
 
@@ -363,12 +363,11 @@ Swap A/B labels if you want — keep **one owner per Vx**.
 ## Cursor agent prompt
 
 ```text
-Read docs/PROJECT_HANDOFF.md, docs/FOLDER_STRUCTURE.md, docs/TWO_PERSON_PHASE_PLAN.md, docs/DEPLOY_CI.md, docs/er-diagram.md.
-I am Person [A|B] working on phase checkpoint [Vx / Sx].
-Repo: gitabhyas. Python FastAPI backend. CI: GitHub Actions (PR). CD: Render (main).
-Paths: frontend/ + backend/ (api/routes → services → repositories → db).
-Both of us do UI+backend on vertical slices — see the other person's tasks in the same phase.
-Do not edit the other person's 🔒 paths. Follow PRD Ask/Show/plans/trial rules.
+Read docs/ORCHESTRATION.md, docs/ORCHESTRATION_WORK_SPLIT.md, docs/ORCHESTRATION_STATUS.md, docs/PROJECT_HANDOFF.md, docs/FOLDER_STRUCTURE.md, docs/DEPLOY_CI.md.
+I am Person [A|B] on branch feature/[name].
+Repo: gitabhyas. Paths: frontend/ + backend/ (api/routes → services → repositories → db).
+Follow 🔒 file ownership in ORCHESTRATION_WORK_SPLIT.md. Update ORCHESTRATION_STATUS.md + API_CONTRACT.md in your PR.
+Do not edit the other person's 🔒 paths. Follow product rules in ORCHESTRATION.md §7.
 ```
 
 ---

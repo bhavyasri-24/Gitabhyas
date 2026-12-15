@@ -24,7 +24,10 @@ Full setup (step-by-step + why): [`docs/DEVELOPER_SETUP.md`](docs/DEVELOPER_SETU
 | [`docs/FOLDER_STRUCTURE.md`](docs/FOLDER_STRUCTURE.md) | Path source of truth (`frontend/`, `backend/` layers) |
 | [`docs/DEVELOPER_SETUP.md`](docs/DEVELOPER_SETUP.md) | Node/Python pins, uv, first-time setup |
 | [`docs/DEPLOY_CI.md`](docs/DEPLOY_CI.md) | **CI** = Actions (test on PR); **CD** = Render (`main`) |
-| [`docs/TWO_PERSON_PHASE_PLAN.md`](docs/TWO_PERSON_PHASE_PLAN.md) | Person A / B vertical slices |
+| [`docs/ORCHESTRATION.md`](docs/ORCHESTRATION.md) | **Team hub** — waves, status, Cursor prompts |
+| [`docs/ORCHESTRATION_WORK_SPLIT.md`](docs/ORCHESTRATION_WORK_SPLIT.md) | Parallel backend split + 🔒 paths |
+| [`docs/ORCHESTRATION_STATUS.md`](docs/ORCHESTRATION_STATUS.md) | Living checklist (tick per PR) |
+| [`docs/TWO_PERSON_PHASE_PLAN.md`](docs/TWO_PERSON_PHASE_PLAN.md) | Original V0–V12 task lists |
 | [`docs/er-diagram.md`](docs/er-diagram.md) | Database ER |
 | [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md) | Live API JSON (update per slice) |
 | [`docs/GitaRecite-PRD.pdf`](docs/GitaRecite-PRD.pdf) | Simple PRD for stakeholders |
