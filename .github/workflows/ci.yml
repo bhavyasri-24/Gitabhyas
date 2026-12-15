@@ -19,7 +19,8 @@ jobs:
           enable-cache: true
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12.8"
+          # ubuntu-latest (26.04) has no 3.12.8 build; any 3.12.x matches requires-python
+          python-version: "3.12"
       - name: Install dependencies (uv)
         run: uv sync --frozen
       - name: Ruff check

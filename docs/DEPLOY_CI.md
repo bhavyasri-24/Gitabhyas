@@ -154,7 +154,7 @@ on:
 **Pinned runtimes in CI** (match [`DEVELOPER_SETUP.md`](./DEVELOPER_SETUP.md)):
 
 ```yaml
-python-version: "3.12.8"
+python-version: "3.12"
 node-version-file: frontend/.nvmrc   # e.g. 24 — major line for CI
 ```
 

@@ -220,9 +220,9 @@ uv add <package>          # runtime
 
 ## 6. Python version note (still pinned)
 
-**What:** Backend expects **Python 3.12.8** (`backend/.python-version`, `uv`).
+**What:** Backend is **Python 3.12** (`requires-python` in `pyproject.toml`). Local pin: `backend/.python-version` (e.g. 3.12.8 via `uv`).
 
-**Why:** `requires-python` and `uv.lock` are tested on 3.12.8 in CI. Frontend Node is flexible; Python backend stays pinned until you intentionally upgrade.
+**Why:** Minor 3.12.x differences are OK. CI uses `python-version: "3.12"` on GitHub runners (new Ubuntu images may not offer every patch, e.g. 3.12.8 on 26.04).
 
 **If needed:** `cd backend` → `uv python install 3.12.8` → `uv sync`.
 
