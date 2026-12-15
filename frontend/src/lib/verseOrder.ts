@@ -34,6 +34,16 @@ export function buildAsk(
   return buildAskForPada(verse, pada)
 }
 
+export function buildAskByNumber(verse: ParsedVerse, pada: 'pada1' | 'pada2'): AskRound {
+  return {
+    verse,
+    pada,
+    askText: `${verse.chapter}.${verse.verse}`,
+    wordCount: 2,
+    maxWords: 2,
+  }
+}
+
 export function buildAskForPada(
   verse: ParsedVerse,
   pada: 'pada1' | 'pada2',
