@@ -1,20 +1,33 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif+Telugu:wght@400;600&family=Outfit:wght@400;600;700&display=swap');
 
 :root {
-  --ink: #1c2430;
-  --muted: #5c6675;
-  --line: #d5dbe3;
-  --surface: #ffffff;
-  --page: #eef2f6;
-  --page-glow: #dfe8f2;
-  --accent: #1f6b5a;
-  --accent-ink: #0f3d34;
-  --accent-soft: #e4f3ee;
-  --ask-bg: #f7fafc;
-  --book-bg: #f8f1e3;
-  --book-ink: #2a2418;
-  --book-edge: #e2d5bc;
-  --card-shadow: 0 8px 24px rgba(28, 36, 48, 0.06);
+  /* Brand palette */
+  --gold: #f4be38;
+  --gold-soft: #edda5e;
+  --olive: #71951e;
+  --olive-deep: #587529;
+
+  --ink: #2a3018;
+  --muted: #5f6844;
+  --line: #e6dfc8;
+  --surface: #fffffe;
+  --page: #fbf8ef;
+  --page-glow: #f3ecc4;
+
+  --accent: var(--olive);
+  --accent-ink: var(--olive-deep);
+  --accent-soft: #e8f1dc;
+
+  --filter-selected-bg: #e4efd6;
+  --filter-selected-border: var(--olive);
+
+  --ask-bg: #fdf7e4;
+  --book-bg: #fbf6e8;
+  --book-ink: #353d1f;
+  --book-edge: #e6dcb0;
+  --book-muted: #6a7440;
+
+  --card-shadow: 0 8px 24px rgba(88, 117, 41, 0.09);
 
   --font-display: 'Outfit', sans-serif;
   --font-telugu: 'Noto Serif Telugu', 'Noto Sans Telugu', serif;
@@ -26,8 +39,9 @@
   line-height: 1.45;
   color: var(--ink);
   background:
-    radial-gradient(1200px 500px at 10% -10%, var(--page-glow), transparent 55%),
-    radial-gradient(900px 420px at 100% 0%, #e8f0ea, transparent 50%),
+    radial-gradient(1100px 480px at 8% -8%, var(--page-glow), transparent 58%),
+    radial-gradient(880px 400px at 100% 0%, rgba(244, 190, 56, 0.14), transparent 52%),
+    radial-gradient(700px 320px at 50% 100%, rgba(113, 149, 30, 0.06), transparent 55%),
     var(--page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -53,6 +67,6 @@ body {
 }
 
 button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--olive);
   outline-offset: 2px;
 }

@@ -11,21 +11,30 @@ export function cardKey(card: PracticeCard): string {
   return `${card.verseOrder}:${card.pada}`
 }
 
-/** Build deck cards from verses + pada mode (Both = two cards per śloka). */
-export function buildDeck(
+/** Build deck cards from verses + selected padas (multi-select). */
+export function buildDeck(verses: ParsedVerse[], padas: PadaSlot[]): PracticeCard[] {
+  const useP1 = padas.includes('pada1')
+  const useP2 = padas.includes('pada2')
+  const cards: PracticeCard[] = []
+  for (const v of verses) {
+    if (useP1) cards.push({ verseOrder: v.verseOrder, pada: 'pada1' })
+    if (useP2) cards.push({ verseOrder: v.verseOrder, pada: 'pada2' })
+  }
+  return cards
+}
+
+/** Legacy single-choice helper. */
+export function buildDeckFromPadaChoice(
   verses: ParsedVerse[],
   padaChoice: PadaChoice,
 ): PracticeCard[] {
-  const cards: PracticeCard[] = []
-  for (const v of verses) {
-    if (padaChoice === 'pada1' || padaChoice === 'both') {
-      cards.push({ verseOrder: v.verseOrder, pada: 'pada1' })
-    }
-    if (padaChoice === 'pada2' || padaChoice === 'both') {
-      cards.push({ verseOrder: v.verseOrder, pada: 'pada2' })
-    }
-  }
-  return cards
+  const padas: PadaSlot[] =
+    padaChoice === 'both'
+      ? ['pada1', 'pada2']
+      : padaChoice === 'pada2'
+        ? ['pada2']
+        : ['pada1']
+  return buildDeck(verses, padas)
 }
 
 export function shuffleDeck<T>(items: T[]): T[] {
