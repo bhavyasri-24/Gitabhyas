@@ -370,6 +370,7 @@ Do not edit their 🔒 paths. Follow PRD Ask/Show/plans/trial rules.
 | `TECH_STACK.md` | Locked engineering stack, deploy, OTel, vertical slices |
 | `FOLDER_STRUCTURE.md` | Path source of truth (`frontend/`, `backend/` layers) |
 | `DEPLOY_CI.md` | CI = GitHub Actions (PR tests); CD = Render (`main`) |
+| `DEVELOPER_SETUP.md` | Node 20+, Python 3.12.8, local setup |
 | `TWO_PERSON_PHASE_PLAN.md` | Per-phase Person A + B task lists |
 | `er-diagram.md` | ER Mermaid |
 | `API_CONTRACT.md` | Live API JSON shapes |

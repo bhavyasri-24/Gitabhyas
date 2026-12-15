@@ -25,7 +25,8 @@ Phone → React on Render (gitabhyas-web) + verse.json (static)
 
 | Piece | Choice |
 |-------|--------|
-| Framework | **React 19** + **Vite** + **TypeScript** (current GitaHelper app → `frontend/`) |
+| Framework | **React 19** + **Vite** + **TypeScript** (GitaHelper → `frontend/`) |
+| Node | **20+**; CI reads `frontend/.nvmrc` (no local engine enforcement) |
 | Host | **Render** — Static Site or Docker (nginx); **CD on push to `main`** |
 | Data | `verse.json` in `frontend/public/data/` — baked into web image; not in Postgres |
 | API client | `fetch` + **TanStack Query** → `VITE_API_URL` (build-arg at image build for prod) |
@@ -38,7 +39,8 @@ Phone → React on Render (gitabhyas-web) + verse.json (static)
 
 | Piece | Choice |
 |-------|--------|
-| Language | **Python 3.12+** |
+| Language | **Python 3.12.8** (pin: `backend/.python-version`) |
+| Packages / env | **[uv](https://docs.astral.sh/uv/)** — `uv.lock`, `uv sync`, `uv run` (see [`DEVELOPER_SETUP.md`](./DEVELOPER_SETUP.md)) |
 | Framework | **FastAPI** |
 | Layout | **Layered monolith** in `backend/`: `api/routes` → `services` → `repositories` + `adapters` → `db/models`. Pydantic `schemas/` ≠ ORM. See [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) |
 | ORM | **SQLAlchemy 2** |
@@ -143,6 +145,7 @@ Phone → React on Render (gitabhyas-web) + verse.json (static)
 | [`TECH_STACK.md`](./TECH_STACK.md) | This file — stack, deploy, observability |
 | [`FOLDER_STRUCTURE.md`](./FOLDER_STRUCTURE.md) | Path source of truth: `frontend/`, `backend/` layers |
 | [`DEPLOY_CI.md`](./DEPLOY_CI.md) | CI (Actions) + CD (Render), diagrams, secrets |
+| [`DEVELOPER_SETUP.md`](./DEVELOPER_SETUP.md) | Pinned Node/Python, uv, lockfiles |
 | [`er-diagram.md`](./er-diagram.md) | ER Mermaid |
 | [`API_CONTRACT.md`](./API_CONTRACT.md) | Live API JSON shapes (update per slice) |
 | [`GitaRecite-PRD.pdf`](./GitaRecite-PRD.pdf) | Simple product PRD for stakeholders |

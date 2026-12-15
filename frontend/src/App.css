@@ -1,0 +1,28 @@
+.shell {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  text-align: left;
+}
+
+.tagline {
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+
+.status {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.status code {
+  font-size: 0.85em;
+}
+
+.hint {
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.5;
+}

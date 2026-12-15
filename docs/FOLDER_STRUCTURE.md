@@ -224,7 +224,7 @@ Details, diagrams, env vars: [`DEPLOY_CI.md`](./DEPLOY_CI.md).
 tools/confusion_import/
 ├── README.md                         # CSV columns; import to production DB with care
 ├── import_confusion.py               # upsert via confusion_repo / db.models
-├── requirements.txt                  # thin deps if not using backend venv
+├── uv.lock                           # locked deps (uv); commit with pyproject.toml
 └── samples/
     └── confusion.template.csv        # chapter, verse, verse_order, forced_prev_pada, …
 ```
@@ -241,6 +241,7 @@ docs/
 ├── TECH_STACK.md
 ├── FOLDER_STRUCTURE.md               # this file
 ├── DEPLOY_CI.md
+├── DEVELOPER_SETUP.md
 ├── TWO_PERSON_PHASE_PLAN.md
 ├── er-diagram.md
 ├── API_CONTRACT.md                   # live JSON shapes (Phase 0)

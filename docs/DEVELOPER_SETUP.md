@@ -1,0 +1,271 @@
+# Gitabhyas — Developer setup (step by step)
+
+Use this doc as the **single runbook**. Each step says **what to do** and **why**.
+
+**Repo layout:** `frontend/` = React + Vite (npm) · `backend/` = FastAPI (uv) · `docs/` = product and architecture.
+
+---
+
+## 0. Understand what runs where (no commands yet)
+
+| What | Port | URL | Why two ports |
+|------|------|-----|----------------|
+| **Web app** (Vite dev server) | **5173** | http://localhost:5173 | Serves HTML/JS during development |
+| **API** (Uvicorn) | **8000** | http://localhost:8000/health | Serves JSON; same port in prod pattern |
+
+The browser loads the UI from **5173** and calls the API on **8000**.  
+`frontend/.env` → `VITE_API_URL=http://localhost:8000` tells the UI where the API lives (not which port Vite uses).
+
+---
+
+## 1. One-time setup on your laptop
+
+Do these once (or again after cloning on a new machine).
+
+### Step 1.1 — Install **uv** (Python tool for the backend)
+
+**What:** Install the `uv` program.
+
+**Why:** Backend deps and virtualenv are managed by **uv**, not `pip`. CI uses the same flow.
+
+**Windows (PowerShell):**
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+**Check:** `uv --version` prints a version.
+
+---
+
+### Step 1.2 — Use **Node + npm** you already have (frontend)
+
+**What:** Confirm Node works. This repo does **not** force an exact Node version locally.
+
+**Why:** You develop with your system Node (e.g. v24). CI uses `frontend/.nvmrc` as a hint only.
+
+**Check:**
+
+```powershell
+node -v
+npm -v
+```
+
+---
+
+### Step 1.3 — Backend dependencies (`uv sync`)
+
+**What:**
+
+```powershell
+cd backend
+uv sync
+```
+
+**Why:**
+
+- Reads `uv.lock` → installs **exact** package versions (same as CI).
+- Creates `backend/.venv` automatically.
+- Installs the `app` package so `uv run pytest` / `uv run uvicorn` work.
+
+**Optional:** `cp .env.example .env` — only needed when you add database/auth; `/health` works without a filled `.env`.
+
+---
+
+### Step 1.4 — Frontend dependencies (`npm install`)
+
+**What:**
+
+```powershell
+cd frontend
+copy .env.example .env
+npm install
+```
+
+**Why:**
+
+- `npm install` creates `frontend/node_modules/` with Vite, React, `@vitejs/plugin-react`, etc.
+- Without this folder, `npm run dev` fails (e.g. “Cannot find package '@vitejs/plugin-react'”).
+- `.env` is gitignored; it holds `VITE_API_URL` for your machine.
+
+**Check:** Folder `frontend/node_modules` exists and is large.
+
+---
+
+### Step 1.5 — Verify both sides (optional but recommended)
+
+**What:**
+
+```powershell
+cd backend
+uv run pytest
+
+cd ..\frontend
+npm run build
+```
+
+**Why:** Same checks CI runs on a PR (backend tests + frontend production build).
+
+---
+
+## 2. Every day: run the app (two terminals)
+
+You need **two terminals** open. Order: start API first, then web.
+
+### Step 2.1 — Terminal A: start the API
+
+**What:**
+
+```powershell
+cd backend
+uv run uvicorn app.main:app --reload --port 8000
+```
+
+**Why:**
+
+- **uv run** uses `backend/.venv` without activating it.
+- **--reload** restarts when you edit Python files.
+- **8000** matches `VITE_API_URL` in `frontend/.env`.
+
+**Check:** Open http://localhost:8000/health → `{"ok":true}`.
+
+Leave this terminal running.
+
+---
+
+### Step 2.2 — Terminal B: start the web app
+
+**What:**
+
+```powershell
+cd frontend
+npm run dev
+```
+
+**Why:**
+
+- Runs the **Vite** dev server on **5173** with hot reload for React.
+
+**Check:** Open http://localhost:5173 → Gitabhyas page; if API is up, it should show API status **ok**.
+
+Leave this terminal running.
+
+---
+
+### Step 2.3 — Stop for the day
+
+**What:** Focus each terminal and press **Ctrl+C**.
+
+**Why:** Frees ports 8000 and 5173.
+
+---
+
+## 3. What files mean (so you do not commit the wrong thing)
+
+| File / folder | Commit to git? | Why |
+|---------------|----------------|-----|
+| `frontend/package.json` | Yes | Lists npm packages and scripts |
+| `frontend/package-lock.json` | Yes | Locks npm versions for CI (`npm ci`) |
+| `frontend/.env` | **No** | Secrets / local URLs |
+| `frontend/.env.example` | Yes | Template without secrets |
+| `frontend/node_modules/` | **No** | Recreated with `npm install` |
+| `backend/pyproject.toml` | Yes | Python project + dependency ranges |
+| `backend/uv.lock` | Yes | Locked versions for CI (`uv sync --frozen`) |
+| `backend/.env` | **No** | `DATABASE_URL`, `JWT_SECRET`, etc. |
+| `backend/.venv/` | **No** | Recreated with `uv sync` |
+
+---
+
+## 4. When you change dependencies
+
+### Frontend (npm)
+
+**What:** `npm install <package>` or edit `package.json`, then commit `package-lock.json`.
+
+**Why:** Teammates and CI get the same tree via `npm ci`.
+
+### Backend (uv)
+
+**What:**
+
+```powershell
+cd backend
+uv add <package>          # runtime
+# or: uv add --dev <package>
+# or: edit pyproject.toml → uv lock → uv sync
+```
+
+**Why:** `uv.lock` must match `pyproject.toml`; CI fails if you forget the lockfile (`uv sync --frozen`).
+
+---
+
+## 5. What GitHub CI does on each PR
+
+**Trigger:** Pull request targeting `main`.
+
+**Backend job — why each step:**
+
+1. `uv sync --frozen` — install exactly what’s in `uv.lock`.
+2. `uv run ruff check` — lint Python.
+3. `uv run pytest` — run tests (e.g. `/health`).
+
+**Frontend job — why each step:**
+
+1. Install Node (from `frontend/.nvmrc`).
+2. `npm ci && npm run build` — only if `package-lock.json` exists.
+
+**Why CI matters:** Catches broken code before merge; mirrors what you should run locally in §1.5.
+
+---
+
+## 6. Python version note (still pinned)
+
+**What:** Backend expects **Python 3.12.8** (`backend/.python-version`, `uv`).
+
+**Why:** `requires-python` and `uv.lock` are tested on 3.12.8 in CI. Frontend Node is flexible; Python backend stays pinned until you intentionally upgrade.
+
+**If needed:** `cd backend` → `uv python install 3.12.8` → `uv sync`.
+
+---
+
+## 7. uv command cheat sheet (backend only)
+
+| Goal | Command | Why |
+|------|---------|-----|
+| Install / refresh env | `uv sync` | Dev deps + project install |
+| CI-style install | `uv sync --frozen` | Fail if lockfile stale |
+| Run a tool | `uv run pytest` | Uses project `.venv` |
+| Run API | `uv run uvicorn app.main:app --reload --port 8000` | Same |
+| Add library | `uv add httpx` | Updates `pyproject.toml` + `uv.lock` |
+
+Full docs: https://docs.astral.sh/uv/
+
+---
+
+## 8. What to build next (product order)
+
+| Order | Step | Why |
+|-------|------|-----|
+| 1 | Copy `data/verse.json` → `frontend/public/data/verse.json` | Drill UI loads verses as static JSON (v1 design) |
+| 2 | Build drill UI from PRD (`docs/GitaRecite-PRD.pdf`) | Client-only practice before auth |
+| 3 | Supabase + Alembic (`uv add sqlalchemy`, migrations) | Users, plans, persistence |
+| 4 | Update `docs/API_CONTRACT.md` when you add routes | Frontend and backend stay aligned |
+| 5 | Push PR → green CI → merge | Validates lockfiles and tests |
+
+More detail: `docs/TWO_PERSON_PHASE_PLAN.md`, `docs/PROJECT_HANDOFF.md`.
+
+---
+
+## 9. Troubleshooting (symptom → fix)
+
+| Symptom | Fix | Why |
+|---------|-----|-----|
+| `Cannot find package '@vitejs/plugin-react'` | `cd frontend` → `npm install` | Missing `node_modules` |
+| Vite path mentions `C:\Users\Admin\node_modules` | `npm install` inside `frontend/` | Vite must use **project** deps |
+| UI says API unreachable | Start Terminal A (uvicorn on 8000) | UI cannot reach a stopped API |
+| Browser blocks `/health` from UI | Restart API after CORS in `backend/app/main.py` | CORS allows `http://localhost:5173` |
+| `uv sync --frozen` fails on CI | Run `uv lock` locally, commit `uv.lock` | Lock out of date vs `pyproject.toml` |
+
+---
+
+*From here on, follow sections **1** (once) and **2** (daily). For architecture, see `TECH_STACK.md` and `FOLDER_STRUCTURE.md`.*

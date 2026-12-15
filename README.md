@@ -4,7 +4,16 @@
 
 Phone-first Bhagavad Gita recitation practice: **Ask** (2-word hint) → recite → **Show** (Telugu book layout, up to 7 ślokas).
 
-This repo is a monorepo: **`frontend/`** (React) + **`backend/`** (FastAPI). Today you may only have `docs/` and `data/` until Phase 0 scaffolds the apps.
+This repo is a monorepo: **`frontend/`** (React) + **`backend/`** (FastAPI).
+
+## Prerequisites (pinned versions)
+
+| Runtime | Version | Where |
+|---------|---------|--------|
+| **Node.js** | **20+** (CI uses `.nvmrc`) | `frontend/.nvmrc` |
+| **Python** | **3.12.8** | `backend/.python-version` |
+
+Full setup (step-by-step + why): [`docs/DEVELOPER_SETUP.md`](docs/DEVELOPER_SETUP.md).
 
 ## Docs
 
@@ -13,6 +22,7 @@ This repo is a monorepo: **`frontend/`** (React) + **`backend/`** (FastAPI). Tod
 | [`docs/PROJECT_HANDOFF.md`](docs/PROJECT_HANDOFF.md) | Product, schema, API sketch |
 | [`docs/TECH_STACK.md`](docs/TECH_STACK.md) | Locked stack (React, FastAPI, Postgres, Redis, Cashfree, OTel) |
 | [`docs/FOLDER_STRUCTURE.md`](docs/FOLDER_STRUCTURE.md) | Path source of truth (`frontend/`, `backend/` layers) |
+| [`docs/DEVELOPER_SETUP.md`](docs/DEVELOPER_SETUP.md) | Node/Python pins, uv, first-time setup |
 | [`docs/DEPLOY_CI.md`](docs/DEPLOY_CI.md) | **CI** = Actions (test on PR); **CD** = Render (`main`) |
 | [`docs/TWO_PERSON_PHASE_PLAN.md`](docs/TWO_PERSON_PHASE_PLAN.md) | Person A / B vertical slices |
 | [`docs/er-diagram.md`](docs/er-diagram.md) | Database ER |
@@ -31,13 +41,13 @@ docs/
 data/         # verse.json + source PDFs (not shipped; never public confusion.json)
 ```
 
-## Run locally (after Phase 0)
+## Run locally
 
 **Frontend**
 
 ```bash
 cd frontend
-cp .env.example .env          # VITE_API_URL=http://localhost:8000
+cp .env.example .env
 npm install
 npm run dev
 ```
@@ -46,10 +56,9 @@ npm run dev
 
 ```bash
 cd backend
-cp .env.example .env          # DATABASE_URL, REDIS_URL, JWT_SECRET, SMS_DRY_RUN=true
-# create venv, install deps (see backend/README.md)
-alembic upgrade head
-uvicorn app.main:app --reload --port 8000
+uv sync                         # needs uv — see docs/DEVELOPER_SETUP.md
+cp .env.example .env
+uv run uvicorn app.main:app --reload --port 8000
 ```
 
 API health: `GET http://localhost:8000/health` → `{ "ok": true }`.

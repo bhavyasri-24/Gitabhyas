@@ -149,6 +149,13 @@ on:
     branches: [main]
 ```
 
+**Pinned runtimes in CI** (match [`DEVELOPER_SETUP.md`](./DEVELOPER_SETUP.md)):
+
+```yaml
+python-version: "3.12.8"
+node-version-file: frontend/.nvmrc   # e.g. 24 — major line for CI
+```
+
 **Secrets for basic CI:** none required (use dummy `VITE_API_URL` for frontend build).
 
 **Branch protection (recommended):** require `ci` checks to pass before merging to `main`.
