@@ -2,7 +2,7 @@ import { firstWords } from './parseVerse'
 import type { AskRound, PadaChoice, ParsedVerse } from './types'
 
 export const FREE_MAX_CHAPTER = 5
-export const SHOW_WINDOW = 7
+export const SHOW_WINDOW = 5
 
 export function filterByChapters(
   verses: ParsedVerse[],
@@ -31,11 +31,23 @@ export function buildAsk(
   choice: PadaChoice,
 ): AskRound {
   const pada = resolvePada(choice)
+  return buildAskForPada(verse, pada)
+}
+
+export function buildAskForPada(
+  verse: ParsedVerse,
+  pada: 'pada1' | 'pada2',
+  wordCount = 2,
+): AskRound {
   const text = pada === 'pada1' ? verse.pada1 : verse.pada2
+  const words = text.trim().split(/\s+/).filter(Boolean)
+  const count = Math.min(Math.max(2, wordCount), words.length)
   return {
     verse,
     pada,
-    askText: firstWords(text, 2),
+    askText: firstWords(text, count),
+    wordCount: count,
+    maxWords: words.length,
   }
 }
 

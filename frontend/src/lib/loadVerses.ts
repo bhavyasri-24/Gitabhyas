@@ -1,0 +1,59 @@
+import { parseAllVerses } from './parseVerse'
+import { sortByOrder } from './verseOrder'
+import type { GitaScript, ParsedVerse, TeluguVerseRow, VerseRaw } from './types'
+
+const TELUGU_URL = '/data/verse_telugu.json'
+
+function mergeTeluguOverlay(
+  verses: ParsedVerse[],
+  telugu: TeluguVerseRow[],
+): { verses: ParsedVerse[]; script: GitaScript } {
+  const map = new Map(telugu.map((row) => [row.verse_order, row]))
+  if (map.size === 0) {
+    return { verses, script: 'devanagari' }
+  }
+
+  const merged = verses.map((v) => {
+    const row = map.get(v.verseOrder)
+    if (!row) return v
+    return {
+      ...v,
+      uvacha: row.uvacha ?? v.uvacha,
+      pada1: row.pada1,
+      pada2: row.pada2,
+    }
+  })
+
+  const freeOrders = merged.filter((v) => v.chapter <= 5).map((v) => v.verseOrder)
+  const teluguCoversFree =
+    freeOrders.length > 0 && freeOrders.every((order) => map.has(order))
+  const script: GitaScript = teluguCoversFree ? 'telugu' : 'devanagari'
+  return { verses: merged, script }
+}
+
+export async function loadVerseCorpus(): Promise<{
+  verses: ParsedVerse[]
+  script: GitaScript
+}> {
+  const rawRes = await fetch('/data/verse.json')
+  if (!rawRes.ok) throw new Error(`verse.json HTTP ${rawRes.status}`)
+  const raw = (await rawRes.json()) as VerseRaw[]
+  const parsed = sortByOrder(parseAllVerses(raw))
+
+  let telugu: TeluguVerseRow[] | null = null
+  try {
+    const teRes = await fetch(TELUGU_URL)
+    if (teRes.ok) {
+      telugu = (await teRes.json()) as TeluguVerseRow[]
+    }
+  } catch {
+    telugu = null
+  }
+
+  if (telugu?.length) {
+    return mergeTeluguOverlay(parsed, telugu)
+  }
+
+  // Display: Devanagari source in verse.json → toTelugu() at parse time
+  return { verses: parsed, script: 'telugu' }
+}
