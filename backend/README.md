@@ -43,4 +43,16 @@ Common commands:
 
 `GET http://localhost:8000/health` → `{ "ok": true }`.
 
+## Database (Alembic)
+
+Set `DATABASE_URL` in `.env` (Supabase **pooler** URL). **Must** use driver **`postgresql+psycopg2://`** (not `postgresql+psycopg://` — psycopg v3 needs extra binaries on Windows).
+
+```bash
+cd backend
+uv sync
+uv run alembic upgrade head
+```
+
+Reference data (locale `te`, features, plans FREE/CHAPTERS/PRO/CONFUSION) is applied by the initial migration.
+
 Never commit `.env`.
