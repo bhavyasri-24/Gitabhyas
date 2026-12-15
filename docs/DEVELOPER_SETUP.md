@@ -201,7 +201,7 @@ uv add <package>          # runtime
 
 ## 5. What GitHub CI does on each PR
 
-**Trigger:** Pull request targeting `main`.
+**Trigger:** Pull request targeting `main`, or **push** to `main`.
 
 **Backend job — why each step:**
 

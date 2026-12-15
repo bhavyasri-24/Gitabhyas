@@ -11,7 +11,7 @@
 
 | Piece | Tool | Role | When |
 |-------|------|------|------|
-| **CI** | **GitHub Actions** (`ci.yml`) | **Test & verify** — lint, `npm run build`, `pytest`; optional `docker build` **without push** | Every **pull request** |
+| **CI** | **GitHub Actions** (`ci.yml`) | **Test & verify** — lint, `npm run build`, `pytest`; optional `docker build` **without push** | Every **pull request** and **push to `main`** |
 | **CD** | **Render** | **Build & deploy** — clones repo on push to `main`, builds web + API, runs containers | Push to **`main`** |
 
 **CI does not deploy.** **Render does not run your PR checks** — merge only after Actions is green (branch protection recommended).
@@ -132,7 +132,7 @@ Optional later (not needed for Render CD):
 └── deploy.yml      # advanced: push main → GHCR + trigger host (see below)
 ```
 
-### `ci.yml` — pull requests only
+### `ci.yml` — pull requests and pushes to `main`
 
 **Purpose:** Answer *“Is this change safe to merge?”* — **testing and build verification**, not deployment.
 
@@ -146,6 +146,8 @@ Optional later (not needed for Render CD):
 ```yaml
 on:
   pull_request:
+    branches: [main]
+  push:
     branches: [main]
 ```
 
