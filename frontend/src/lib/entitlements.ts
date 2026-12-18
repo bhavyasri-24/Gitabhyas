@@ -1,9 +1,17 @@
-/** Stub until `GET /api/me` (V5). */
+import type { MeResponse } from '../api/me'
+
 export type GitaFeature =
   | 'ALL_CHAPTERS'
   | 'UVACHA'
   | 'NUMBERING'
   | 'CONFUSION'
+
+const KNOWN_FEATURES: ReadonlySet<GitaFeature> = new Set([
+  'ALL_CHAPTERS',
+  'UVACHA',
+  'NUMBERING',
+  'CONFUSION',
+])
 
 export type Entitlements = {
   maxChapter: number
@@ -11,10 +19,28 @@ export type Entitlements = {
   trial: { active: boolean; endsAt: string | null }
 }
 
+/** Local / no-API mode (`VITE_API_URL` unset or `VITE_SKIP_AUTH`). */
 export const FREE_ENTITLEMENTS: Entitlements = {
   maxChapter: 5,
   features: new Set(),
   trial: { active: false, endsAt: null },
+}
+
+export function entitlementsFromMe(me: MeResponse): Entitlements {
+  const features = new Set<GitaFeature>()
+  for (const id of me.features) {
+    if (KNOWN_FEATURES.has(id as GitaFeature)) {
+      features.add(id as GitaFeature)
+    }
+  }
+  return {
+    maxChapter: me.max_chapter,
+    features,
+    trial: {
+      active: me.trial.active,
+      endsAt: me.trial.ends_at,
+    },
+  }
 }
 
 export function hasFeature(ent: Entitlements, feature: GitaFeature): boolean {
