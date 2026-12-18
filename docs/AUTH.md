@@ -18,7 +18,7 @@ This doc explains **what we built**, **where data lives**, and **what to do if t
 
 - OTP never stored in Postgres.
 - Confirm password is validated only on the server, never stored.
-- **One device:** each login creates one `user_sessions` row and **revokes** all other active sessions for that user.
+- **One device:** each login creates one `user_sessions` row and **revokes** all other active sessions for that user. Older browsers still had tokens in memory until the app calls **`GET /auth/session`** (on load, focus, every ~45s) — then they are sent back to login.
 - Password reset revokes **all** sessions.
 
 ---

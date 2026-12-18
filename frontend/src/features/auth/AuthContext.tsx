@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { logout as apiLogout, refreshSession } from '../../api/auth'
+import { checkSession, logout as apiLogout, refreshSession } from '../../api/auth'
 import { isAuthEnabled } from '../../api/config'
 import { clearTokens, loadStoredTokens, saveTokens } from './authSession'
 
@@ -21,41 +21,37 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
+async function restoreOrValidate(): Promise<string | null> {
+  const { access, refresh } = loadStoredTokens()
+
+  if (access) {
+    try {
+      await checkSession(access)
+      return access
+    } catch {
+      /* access stale — try refresh */
+    }
+  }
+
+  if (refresh) {
+    try {
+      const t = await refreshSession(refresh)
+      saveTokens(t.access_token, t.refresh_token)
+      return t.access_token
+    } catch {
+      clearTokens()
+    }
+  } else if (access) {
+    clearTokens()
+  }
+
+  return null
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const authRequired = isAuthEnabled()
   const [accessToken, setAccessToken] = useState<string | null>(null)
   const [isReady, setIsReady] = useState(!authRequired)
-
-  useEffect(() => {
-    if (!authRequired) return
-
-    const { access, refresh } = loadStoredTokens()
-    if (access) {
-      setAccessToken(access)
-      setIsReady(true)
-      return
-    }
-
-    if (refresh) {
-      refreshSession(refresh)
-        .then((t) => {
-          saveTokens(t.access_token, t.refresh_token)
-          setAccessToken(t.access_token)
-        })
-        .catch(() => {
-          clearTokens()
-        })
-        .finally(() => setIsReady(true))
-      return
-    }
-
-    setIsReady(true)
-  }, [authRequired])
-
-  const setSession = useCallback((access: string, refresh: string) => {
-    saveTokens(access, refresh)
-    setAccessToken(access)
-  }, [])
 
   const signOut = useCallback(async () => {
     const { refresh } = loadStoredTokens()
@@ -66,6 +62,62 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     clearTokens()
     setAccessToken(null)
+  }, [])
+
+  useEffect(() => {
+    if (!authRequired) return
+
+    let cancelled = false
+    restoreOrValidate().then((token) => {
+      if (!cancelled) {
+        setAccessToken(token)
+        setIsReady(true)
+      }
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [authRequired])
+
+  /** Re-check with server when another device logs in (one active session). */
+  useEffect(() => {
+    if (!authRequired || !accessToken) return
+
+    const verify = async () => {
+      try {
+        await checkSession(accessToken)
+      } catch {
+        const { refresh } = loadStoredTokens()
+        if (refresh) {
+          try {
+            const t = await refreshSession(refresh)
+            saveTokens(t.access_token, t.refresh_token)
+            setAccessToken(t.access_token)
+            return
+          } catch {
+            /* kicked */
+          }
+        }
+        clearTokens()
+        setAccessToken(null)
+      }
+    }
+
+    const onFocus = () => void verify()
+    window.addEventListener('focus', onFocus)
+    document.addEventListener('visibilitychange', onFocus)
+    const interval = window.setInterval(verify, 45_000)
+
+    return () => {
+      window.removeEventListener('focus', onFocus)
+      document.removeEventListener('visibilitychange', onFocus)
+      window.clearInterval(interval)
+    }
+  }, [authRequired, accessToken])
+
+  const setSession = useCallback((access: string, refresh: string) => {
+    saveTokens(access, refresh)
+    setAccessToken(access)
   }, [])
 
   const value = useMemo(

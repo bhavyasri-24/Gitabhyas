@@ -75,3 +75,11 @@ export async function logout(refreshToken?: string) {
     body: JSON.stringify({ refresh_token: refreshToken ?? null }),
   })
 }
+
+/** Returns 200 only if this access token’s session is still active (one-device kick). */
+export async function checkSession(accessToken: string) {
+  return apiFetch<{ ok: boolean }>('/auth/session', {
+    method: 'GET',
+    accessToken,
+  })
+}

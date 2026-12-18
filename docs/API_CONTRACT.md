@@ -174,6 +174,16 @@ Sets `users.password_hash`, merges `metadata` (`name`, `dob`, `state`). One acti
 
 ---
 
+### `GET /auth/session`
+
+**Auth:** `Authorization: Bearer <access_token>`
+
+**Response 200:** `{ "ok": true }` — session row exists and is not revoked.
+
+**Response 401:** session revoked (logged in on another device) or token invalid.
+
+---
+
 ### `POST /auth/logout`
 
 **Body (optional):** `{ "refresh_token": "..." }` or cookie.

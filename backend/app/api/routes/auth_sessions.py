@@ -1,8 +1,10 @@
+import uuid
+
 from fastapi import APIRouter, Depends, Request, Response
 from sqlalchemy.orm import Session
 
 from app.api.auth_errors import http_error_from_auth
-from app.api.deps import get_db
+from app.api.deps import get_current_user_id, get_db
 from app.config import get_settings
 from app.core.exceptions import AuthError
 from app.schemas.auth import (
@@ -136,6 +138,14 @@ def refresh_tokens(
     except AuthError as exc:
         raise http_error_from_auth(exc) from exc
     return _token_response(response, access, refresh)
+
+
+@router.get("/session", response_model=OkResponse)
+def session_active(
+    _user_id: uuid.UUID = Depends(get_current_user_id),
+) -> OkResponse:
+    """Validate access token + DB session (revoked if logged in elsewhere)."""
+    return OkResponse()
 
 
 @router.post("/logout", response_model=OkResponse)
