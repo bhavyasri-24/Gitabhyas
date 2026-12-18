@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { BookPanel } from '../../components/BookPanel'
-import { FREE_ENTITLEMENTS, hasFeature } from '../../lib/entitlements'
+import { hasFeature } from '../../lib/entitlements'
+import { useMe } from '../../hooks/useMe'
 import { loadVerseCorpus } from '../../lib/loadVerses'
 import {
   applyPracticeFilters,
@@ -20,7 +21,6 @@ import {
   type PracticeQueue,
 } from '../../lib/practiceDeck'
 import {
-  FREE_MAX_CHAPTER,
   SHOW_WINDOW,
   buildAskByNumber,
   buildAskForPada,
@@ -45,9 +45,13 @@ function filtersKey(f: PracticeFilters): string {
 }
 
 export function Drill() {
-  const { signOut } = useAuth()
-  const showLogout = isAuthEnabled()
-  const entitlements = FREE_ENTITLEMENTS
+  const { accessToken, signOut } = useAuth()
+  const authApi = isAuthEnabled()
+  const showLogout = authApi
+  const { entitlements, loading: meLoading, error: meError, refetch: refetchMe } = useMe(
+    accessToken,
+    authApi,
+  )
 
   const [all, setAll] = useState<ParsedVerse[]>([])
   const [gitaScript, setGitaScript] = useState<GitaScript>('devanagari')
@@ -146,8 +150,10 @@ export function Drill() {
 
   const onShow = useCallback(() => {
     if (!round) return
-    setShown(showWindow(all, round.verse.verseOrder, FREE_MAX_CHAPTER, SHOW_WINDOW))
-  }, [all, round])
+    setShown(
+      showWindow(all, round.verse.verseOrder, entitlements.maxChapter, SHOW_WINDOW),
+    )
+  }, [all, round, entitlements.maxChapter])
 
   const onNextWord = useCallback(() => {
     if (!round || filters.askByNumber) return
@@ -208,10 +214,21 @@ export function Drill() {
     )
   }
 
-  if (all.length === 0) {
+  if (all.length === 0 || (authApi && meLoading)) {
     return (
       <div className="drill-shell" data-script={gitaScript}>
         <p className="drill-muted">Loading…</p>
+      </div>
+    )
+  }
+
+  if (authApi && meError) {
+    return (
+      <div className="drill-shell" data-script={gitaScript}>
+        <p className="drill-error">{meError}</p>
+        <button type="button" className="btn primary" onClick={() => void refetchMe()}>
+          Retry
+        </button>
       </div>
     )
   }
