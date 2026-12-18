@@ -194,11 +194,36 @@ Sets `users.password_hash`, merges `metadata` (`name`, `dob`, `state`). One acti
 
 ## Account
 
-<!-- Filled in Phase 3 (V5/V6) -->
-
 ### `GET /api/me`
 
-_TBD — see sketch in PROJECT_HANDOFF §4_
+**Auth:** `Authorization: Bearer <access_token>`
+
+**Response 200** (example: verified FREE user, no trial):
+
+```json
+{
+  "user_id": "550e8400-e29b-41d4-a716-446655440000",
+  "phone": "+919876543210",
+  "display_locale": "te",
+  "plan": { "id": "FREE", "name": "Free" },
+  "max_chapter": 5,
+  "features": [],
+  "trial": { "active": false, "ends_at": null },
+  "confusion_teaser_percent": 0,
+  "profile": {
+    "name": "Ada",
+    "dob": "1990-01-15",
+    "city": "Telangana",
+    "language": "te"
+  }
+}
+```
+
+- **features:** plan feature ids (`ALL_CHAPTERS`, `UVACHA`, `NUMBERING`, `CONFUSION`) plus trial bundle when `trial.active` is true.
+- **profile.city:** from `users.metadata.city`, or `metadata.state` from onboarding if city is unset.
+- **profile.language:** `metadata.language` if set, else `display_locale`.
+
+**Response 401:** missing/invalid token, revoked session, or user not found.
 
 ### `PATCH /api/me/profile`
 
