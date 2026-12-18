@@ -27,6 +27,8 @@ import {
   showWindow,
 } from '../../lib/verseOrder'
 import type { AskRound, GitaScript, ParsedVerse, PracticeFilters } from '../../lib/types'
+import { useAuth } from '../auth/AuthContext'
+import { isAuthEnabled } from '../../api/config'
 import { FilterBar } from './FilterBar'
 import { FilterSheet } from './FilterSheet'
 import { UpgradeSheet } from './UpgradeSheet'
@@ -43,6 +45,8 @@ function filtersKey(f: PracticeFilters): string {
 }
 
 export function Drill() {
+  const { signOut } = useAuth()
+  const showLogout = isAuthEnabled()
   const entitlements = FREE_ENTITLEMENTS
 
   const [all, setAll] = useState<ParsedVerse[]>([])
@@ -214,8 +218,13 @@ export function Drill() {
 
   return (
     <div className="drill-shell" data-script={gitaScript}>
-      <header className="app-bar">
+      <header className="app-bar app-bar--split">
         <span className="app-bar-title">Gitabhyas</span>
+        {showLogout ? (
+          <button type="button" className="app-bar-logout" onClick={() => void signOut()}>
+            Log out
+          </button>
+        ) : null}
       </header>
 
       <FilterBar

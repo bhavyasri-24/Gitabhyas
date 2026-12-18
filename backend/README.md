@@ -56,3 +56,10 @@ uv run alembic upgrade head
 Reference data (locale `te`, features, plans FREE/CHAPTERS/PRO/CONFUSION) is applied by the initial migration.
 
 Never commit `.env`.
+
+## Auth
+
+OTP + onboarding + sessions are implemented under `/auth/*`. Requires **Redis** (`REDIS_URL`) and migrated Postgres.
+
+- Flow and Redis keys: [`docs/AUTH.md`](../docs/AUTH.md)
+- Request/response JSON: [`docs/API_CONTRACT.md`](../docs/API_CONTRACT.md)

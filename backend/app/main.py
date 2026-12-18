@@ -1,9 +1,24 @@
+import logging
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.router import api_router
 from app.config import get_settings
 from app.telemetry.otel import init_telemetry
+
+def _configure_app_logging() -> None:
+    handler = logging.StreamHandler()
+    handler.setFormatter(logging.Formatter("%(levelname)s %(name)s: %(message)s"))
+    for name in ("gitabhyas", "gitabhyas.sms"):
+        log = logging.getLogger(name)
+        log.setLevel(logging.INFO)
+        if not log.handlers:
+            log.addHandler(handler)
+        log.propagate = False
+
+
+_configure_app_logging()
 
 init_telemetry()
 

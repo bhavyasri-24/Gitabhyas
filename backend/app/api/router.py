@@ -1,6 +1,8 @@
 from fastapi import APIRouter
 
-from app.api.routes import health
+from app.api.routes import auth_otp, auth_sessions, health
 
 api_router = APIRouter()
 api_router.include_router(health.router)
+api_router.include_router(auth_otp.router)
+api_router.include_router(auth_sessions.router)

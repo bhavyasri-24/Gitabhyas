@@ -30,12 +30,29 @@
   border-bottom: 1px solid var(--line);
 }
 
+.app-bar--split {
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
 .app-bar-title {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: -0.02em;
   color: var(--ink);
+}
+
+.app-bar-logout {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--olive-deep);
+  background: transparent;
+  border: 1px solid var(--filter-selected-border);
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
 }
 
 .drill-scroll {

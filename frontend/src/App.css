@@ -2,3 +2,9 @@
   flex: 1;
   width: 100%;
 }
+
+.auth-loading {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+}

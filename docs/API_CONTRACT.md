@@ -9,8 +9,11 @@
 
 - JSON bodies unless noted.
 - Authenticated routes: `Authorization: Bearer <access_token>` unless using cookie refresh (document cookie name when implemented).
-- Optional header: `X-Device-Id` (stable client UUID).
-- Errors: `{ "detail": "..." }` or validation error array (FastAPI default) — refine per slice.
+- Optional header: `X-Device-Id` (stable client UUID; also send `device_id` in login/onboarding JSON).
+- Refresh cookie: `gitabhyas_refresh` (httpOnly, path `/auth`) when using cookies with `credentials: true`.
+- Errors: `{ "detail": "..." }` or validation error array (FastAPI default).
+
+See also: [`AUTH.md`](./AUTH.md) for flows and Redis keys.
 
 ---
 
@@ -30,31 +33,152 @@
 
 ## Auth
 
-<!-- Filled in Phase 2 (V3/V4) -->
+### `POST /auth/status`
+
+**Auth:** none — discover signup vs login.
+
+**Body:**
+
+```json
+{ "phone": "+919876543210" }
+```
+
+**Response 200:**
+
+```json
+{ "status": "needs_signup" }
+```
+
+`status` is one of: `needs_signup` | `needs_onboarding` | `needs_login`.
+
+---
 
 ### `POST /auth/send-otp`
 
-_TBD_
+**Body:**
+
+```json
+{ "phone": "+919876543210", "purpose": "signup" }
+```
+
+`purpose`: `signup` | `reset`.
+
+**Response 200:**
+
+```json
+{ "ok": true, "expires_in": 300 }
+```
+
+**Errors:** `429` rate limit · `409` account exists (signup when password already set) · `404` (reset, no verified user).
+
+Dev: OTP logged when `SMS_DRY_RUN=true`.
+
+---
 
 ### `POST /auth/verify-otp`
 
-_TBD_
+**Body:**
 
-### `POST /auth/set-password`
+```json
+{ "phone": "+919876543210", "purpose": "signup", "code": "483920" }
+```
 
-_TBD_
+**Response 200:**
+
+```json
+{
+  "ok": true,
+  "setup_token": "8f3c2e1e-9b4d-4e8a-b0c1-222233334444",
+  "user_id": "7f3a2c1e-9b4d-4e8a-b0c1-222233334444"
+}
+```
+
+Creates user + FREE subscription if new. Issues `setup_token` (Redis, ~10 min).
+
+---
+
+### `POST /auth/complete-onboarding`
+
+**Auth:** none — requires `setup_token` from verify (`purpose` was signup).
+
+**Body:**
+
+```json
+{
+  "setup_token": "8f3c2e1e-9b4d-4e8a-b0c1-222233334444",
+  "password": "securePass1",
+  "confirm_password": "securePass1",
+  "name": "Ravi",
+  "dob": "1988-05-01",
+  "state": "AP",
+  "device_id": "client-uuid-stable-32chars-min"
+}
+```
+
+**Response 200:**
+
+```json
+{
+  "ok": true,
+  "access_token": "<jwt>",
+  "refresh_token": "<secret>",
+  "token_type": "bearer"
+}
+```
+
+Sets `users.password_hash`, merges `metadata` (`name`, `dob`, `state`). One active session (revokes others).
+
+---
+
+### `POST /auth/reset-password`
+
+**Body:**
+
+```json
+{
+  "setup_token": "<from verify-otp with purpose reset>",
+  "password": "newSecure1",
+  "confirm_password": "newSecure1"
+}
+```
+
+**Response 200:** `{ "ok": true }` — revokes all sessions.
+
+---
 
 ### `POST /auth/login`
 
-_TBD_
+**Body:**
+
+```json
+{
+  "phone": "+919876543210",
+  "password": "securePass1",
+  "device_id": "client-uuid-stable-32chars-min"
+}
+```
+
+**Response 200:** same shape as complete-onboarding tokens.
+
+---
 
 ### `POST /auth/refresh`
 
-_TBD_
+**Body (optional if cookie set):**
+
+```json
+{ "refresh_token": "<secret>" }
+```
+
+**Response 200:** new `access_token`, same `refresh_token`.
+
+---
 
 ### `POST /auth/logout`
 
-_TBD_
+**Body (optional):** `{ "refresh_token": "..." }` or cookie.
+
+**Response 200:** `{ "ok": true }` — revokes session; clears refresh cookie.
 
 ---
 
