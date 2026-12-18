@@ -12,6 +12,8 @@ from app.schemas.auth import (
     SendOtpResponse,
     VerifyOtpRequest,
     VerifyOtpResponse,
+    VerifyWidgetOtpRequest,
+    VerifyWidgetOtpResponse,
 )
 from app.services import auth_service
 
@@ -55,6 +57,26 @@ def send_otp(
     except ValueError as exc:
         raise http_error_from_auth(AuthError(str(exc), code="invalid_phone")) from exc
     return SendOtpResponse(expires_in=expires)
+
+
+@router.post("/verify-widget-otp", response_model=VerifyWidgetOtpResponse)
+def verify_widget_otp(
+    body: VerifyWidgetOtpRequest,
+    db: Session = Depends(get_db),
+) -> VerifyWidgetOtpResponse:
+    """Verify MSG91 widget access token, then issue setup_token (same as verify-otp)."""
+    try:
+        user_id, setup_token = auth_service.verify_widget_otp(
+            db,
+            raw_phone=body.phone,
+            purpose=body.purpose,
+            access_token=body.access_token,
+        )
+    except AuthError as exc:
+        raise http_error_from_auth(exc) from exc
+    except ValueError as exc:
+        raise http_error_from_auth(AuthError(str(exc), code="invalid_phone")) from exc
+    return VerifyWidgetOtpResponse(setup_token=setup_token, user_id=str(user_id))
 
 
 @router.post("/verify-otp", response_model=VerifyOtpResponse)

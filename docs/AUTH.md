@@ -127,6 +127,31 @@ uv run uvicorn app.main:app --reload --port 8000
 - Start **Redis** locally or use Upstash `REDIS_URL`.  
 - With `SMS_DRY_RUN=true`, watch the console for `SMS_DRY_RUN otp` log lines containing the code.
 
+### MSG91 OTP widget (recommended for production OTP)
+
+1. **MSG91 dashboard:** Widget ID, create a **token** under OTP › Tokens (`tokenAuth`), approve template/captcha as needed.
+2. **Frontend** (`frontend/.env`): `VITE_MSG91_WIDGET_ID`, `VITE_MSG91_TOKEN_AUTH` (not secret; safe in the browser).
+3. **Backend** (`backend/.env`): `MSG91_AUTHKEY` (account authkey — server only).
+4. Flow: React loads `otp-provider.js` → `sendOtp` / `verifyOtp` (custom UI) → client gets access JWT → `POST /auth/verify-widget-otp` → server calls `verifyAccessToken` → `setup_token` as with legacy verify.
+
+When widget env vars are set, the app skips `send-otp` / Redis OTP for the UI path. Legacy Redis OTP remains available if widget env is unset.
+
+**Captcha:** MSG91 enables captcha on most widgets (anti-abuse). It is not a separate SMS fee—you pay normal OTP/SMS delivery. For local testing, turn **captcha off** in MSG91 → OTP → your widget settings (MSG91 docs: recommended for desktop/dev). The app shows “Waiting for security check” until captcha passes, then calls `sendOtp`. Watch the browser console for `[Gitabhyas MSG91]` logs when `VITE_MSG91_DEBUG` is not `false`.
+
+### Production SMS API (`SMS_DRY_RUN=false`, legacy)
+
+Gitabhyas still **generates and verifies** the OTP in Redis; the vendor only **delivers** the digits.
+
+| Env | Purpose |
+|-----|---------|
+| `SMS_PROVIDER` | `msg91` (default) or `twilio` |
+| `MSG91_AUTH_KEY` | MSG91 dashboard auth key |
+| `MSG91_TEMPLATE_ID` | Approved DLT / OTP template ID |
+| `MSG91_MODE` | `otp` — SendOTP API with our `otp=` param; `flow` — `/api/v5/flow` + `MSG91_FLOW_OTP_VAR` |
+| `TWILIO_*` | Use when `SMS_PROVIDER=twilio` |
+
+Failures return **503** with a generic message; details are logged server-side (never include the OTP in logs when dry-run is off).
+
 ---
 
 ## 7. Frontend (wired)

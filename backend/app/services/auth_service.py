@@ -5,7 +5,7 @@ import uuid
 
 from sqlalchemy.orm import Session
 
-from app.adapters import redis as redis_adapter
+from app.adapters import msg91_widget, redis as redis_adapter
 from app.adapters.redis import OtpPurpose
 from app.adapters.sms import generate_otp_code, send_otp_sms
 from app.core.exceptions import (
@@ -66,19 +66,12 @@ def send_otp(
     return get_settings().otp_ttl_seconds
 
 
-def verify_otp(
+def _finalize_phone_verification(
     db: Session,
     *,
-    raw_phone: str,
+    phone: str,
     purpose: OtpPurpose,
-    code: str,
 ) -> tuple[uuid.UUID, str]:
-    phone = normalize_phone(raw_phone)
-    phone_key = phone_digits_key(phone)
-
-    if not redis_adapter.verify_and_consume_otp(purpose=purpose, phone_key=phone_key, code=code):
-        raise OtpInvalidError()
-
     user = user_repo.get_by_phone(db, phone)
     if user is None:
         user = user_repo.create_user(db, phone)
@@ -92,6 +85,34 @@ def verify_otp(
 
     setup_token = redis_adapter.create_setup_token(user_id=user.id, purpose=purpose)
     return user.id, setup_token
+
+
+def verify_widget_otp(
+    db: Session,
+    *,
+    raw_phone: str,
+    purpose: OtpPurpose,
+    access_token: str,
+) -> tuple[uuid.UUID, str]:
+    msg91_widget.verify_widget_access_token(access_token)
+    phone = normalize_phone(raw_phone)
+    return _finalize_phone_verification(db, phone=phone, purpose=purpose)
+
+
+def verify_otp(
+    db: Session,
+    *,
+    raw_phone: str,
+    purpose: OtpPurpose,
+    code: str,
+) -> tuple[uuid.UUID, str]:
+    phone = normalize_phone(raw_phone)
+    phone_key = phone_digits_key(phone)
+
+    if not redis_adapter.verify_and_consume_otp(purpose=purpose, phone_key=phone_key, code=code):
+        raise OtpInvalidError()
+
+    return _finalize_phone_verification(db, phone=phone, purpose=purpose)
 
 
 def complete_onboarding(

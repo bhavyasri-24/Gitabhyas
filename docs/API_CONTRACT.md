@@ -71,7 +71,19 @@ See also: [`AUTH.md`](./AUTH.md) for flows and Redis keys.
 
 **Errors:** `429` rate limit · `409` account exists (signup when password already set) · `404` (reset, no verified user).
 
-Dev: OTP logged when `SMS_DRY_RUN=true`.
+Dev: OTP logged when `SMS_DRY_RUN=true`. Prod: `SMS_PROVIDER` + vendor keys; send failure → **503**.
+
+---
+
+### `POST /auth/verify-widget-otp`
+
+After MSG91 Login with OTP widget: client sends the widget **access token** (not the 6-digit OTP).
+
+**Body:** `{ "phone": "+91…", "purpose": "signup" | "reset", "access_token": "<from widget verifyOtp>" }`
+
+**Response 200:** Same as `verify-otp` (`setup_token`, `user_id`). Server calls MSG91 `verifyAccessToken` with `MSG91_AUTHKEY` first.
+
+**Response 401:** Widget token invalid/expired.
 
 ---
 

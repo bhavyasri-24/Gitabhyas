@@ -27,6 +27,18 @@ class VerifyOtpResponse(BaseModel):
     user_id: str
 
 
+class VerifyWidgetOtpRequest(BaseModel):
+    phone: str
+    purpose: OtpPurposeSchema
+    access_token: str = Field(min_length=10)
+
+
+class VerifyWidgetOtpResponse(BaseModel):
+    ok: bool = True
+    setup_token: str
+    user_id: str
+
+
 class AuthStatusRequest(BaseModel):
     phone: str
 

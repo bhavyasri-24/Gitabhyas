@@ -29,6 +29,14 @@ export async function verifyOtp(phone: string, purpose: OtpPurpose, code: string
   })
 }
 
+/** After MSG91 widget verifyOtp + server verifyAccessToken on our API. */
+export async function verifyWidgetOtp(phone: string, purpose: OtpPurpose, accessToken: string) {
+  return apiFetch<{ setup_token: string; user_id: string }>('/auth/verify-widget-otp', {
+    method: 'POST',
+    body: JSON.stringify({ phone, purpose, access_token: accessToken }),
+  })
+}
+
 export async function completeOnboarding(body: {
   setup_token: string
   password: string
