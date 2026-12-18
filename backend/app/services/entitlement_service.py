@@ -76,9 +76,17 @@ def resolve_for_user(
     maxChapter = subscribed plan.max_chapter (trial does not raise chapter cap).
     """
     trial_active, trial_ends_at = trial_status(user, now=now)
+    at = now if now is not None else datetime.now(UTC)
 
     subscription = subscription_repo.get_active_for_user(db, user.id)
     plan_id = subscription.plan_id if subscription else FREE_PLAN_ID
+    if (
+        subscription
+        and subscription.plan_id != FREE_PLAN_ID
+        and subscription.current_period_end is not None
+        and subscription.current_period_end <= at
+    ):
+        plan_id = FREE_PLAN_ID
 
     plan = plan_repo.get_plan_by_id(db, plan_id)
     if plan is None:

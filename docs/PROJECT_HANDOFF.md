@@ -13,6 +13,8 @@
 3. Assign **Person A** and **Person B** to vertical checkpoints (no overlapping 🔒 files within a week).
 4. Shared learning (**S0–S4**) — pair **locally**; production deploy on Render after **`main`** merge — see [`DEPLOY_CI.md`](./DEPLOY_CI.md).
 
+**Live implementation status (code vs handoff):** [`ORCHESTRATION_STATUS.md`](./ORCHESTRATION_STATUS.md). **API JSON in use:** [`API_CONTRACT.md`](./API_CONTRACT.md) (auth, `GET /api/me`, billing). Billing setup: [`BILLING.md`](./BILLING.md).
+
 ---
 
 ## 1. Product (entire description)

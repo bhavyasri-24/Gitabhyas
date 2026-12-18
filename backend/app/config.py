@@ -19,6 +19,17 @@ class Settings(BaseSettings):
     otel_exporter_otlp_endpoint: str = ""
     otel_service_name: str = "gitabhyas-api"
     cors_origins: str = "http://localhost:5173"
+    cashfree_enabled: bool = False
+    cashfree_client_id: str = ""
+    cashfree_client_secret: str = ""
+    cashfree_env: str = "sandbox"
+    cashfree_api_version: str = "2023-08-01"
+    cashfree_return_url: str = "http://localhost:5173/billing/return"
+    cashfree_notify_url: str = ""
+    cashfree_order_ttl_minutes: int = 30
+    billing_checkout_rate_per_user_hour: int = 10
+    billing_checkout_rate_per_ip_hour: int = 30
+    billing_period_days: int = 30
 
 
 @lru_cache

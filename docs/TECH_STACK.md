@@ -206,7 +206,7 @@ JWT_SECRET=...
 SMS_DRY_RUN=true
 OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
 OTEL_SERVICE_NAME=gitabhyas-api
-CASHFREE_*=...   # when billing slice starts
+CASHFREE_*=...   # see docs/BILLING.md (checkout + webhook implemented)
 ```
 
 ---

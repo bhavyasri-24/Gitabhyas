@@ -279,15 +279,56 @@ _TBD_
 
 ## Billing
 
-<!-- Filled in Phase 4 (V7/V8) -->
+Requires `CASHFREE_ENABLED=true` and Cashfree credentials on the API. Plan upgrades are applied only after **webhook** or **GET Order** reconcile — not from the browser return URL alone.
 
 ### `POST /api/billing/checkout`
 
-_TBD_
+**Auth:** Bearer token
+
+**Body:**
+
+```json
+{ "plan_id": "PRO" }
+```
+
+`plan_id` ∈ `CHAPTERS` | `PRO` | `CONFUSION`
+
+**Response 200:**
+
+```json
+{
+  "order_id": "gb_a1b2c3d4_0123456789ab",
+  "checkout_url": "https://payments-test.cashfree.com/order/#ps_...",
+  "expires_at": "2026-03-24T13:00:00+00:00",
+  "plan_id": "PRO"
+}
+```
+
+**Errors:** `409` same plan already active; `429` rate limit; `503` billing disabled.
+
+### `GET /api/billing/orders/{order_id}`
+
+**Auth:** Bearer token (owner only). Pull-reconciles with Cashfree when payment still `pending`.
+
+**Response 200:**
+
+```json
+{
+  "order_id": "gb_...",
+  "status": "pending",
+  "plan_id": "PRO",
+  "amount_inr": 50,
+  "paid_at": null
+}
+```
+
+`status`: `pending` | `succeeded` | `failed` | `expired` | `needs_review`
 
 ### `POST /api/billing/webhook/cashfree`
 
-_TBD (server-to-server; not called from browser)_
+**Auth:** none — HMAC via `x-webhook-signature` + `x-webhook-timestamp` on raw body.
+
+**Response 200:** `{ "ok": true }` — Cashfree retries on non-2xx.
 
 ---
 

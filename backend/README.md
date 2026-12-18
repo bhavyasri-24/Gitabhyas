@@ -59,7 +59,33 @@ Never commit `.env`.
 
 ## Auth
 
-OTP + onboarding + sessions are implemented under `/auth/*`. Requires **Redis** (`REDIS_URL`) and migrated Postgres.
+OTP + onboarding + sessions under `/auth/*`. Requires **Redis** (`REDIS_URL`) and migrated Postgres.
 
 - Flow and Redis keys: [`docs/AUTH.md`](../docs/AUTH.md)
-- Request/response JSON: [`docs/API_CONTRACT.md`](../docs/API_CONTRACT.md)
+- JSON: [`docs/API_CONTRACT.md`](../docs/API_CONTRACT.md)
+
+## Account (`/api/me`)
+
+- `GET /api/me` — plan, `max_chapter`, features, trial, profile (JWT).
+- Entitlements: [`app/services/entitlement_service.py`](app/services/entitlement_service.py) (plan ∪ trial; paid period expiry).
+
+## Billing (Cashfree)
+
+Implemented when `CASHFREE_ENABLED=true` in `.env`:
+
+| Route | Purpose |
+|-------|---------|
+| `POST /api/billing/checkout` | Create order → `checkout_url` |
+| `GET /api/billing/orders/{order_id}` | Status + pull-reconcile with Cashfree |
+| `POST /api/billing/webhook/cashfree` | Signed webhooks (no JWT) |
+
+Run migration `20251219_0002` (payment indexes) via `alembic upgrade head`.
+
+**Credentials, ngrok, teammate steps:** root [`README.md`](../README.md) · [`docs/BILLING.md`](../docs/BILLING.md) · env: [`.env.example`](.env.example)
+
+## Tests
+
+```bash
+uv run pytest
+uv run ruff check app tests
+```

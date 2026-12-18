@@ -140,3 +140,25 @@ def record_login_failure(*, phone_key: str, ip: str) -> None:
 def clear_login_failures(phone_key: str) -> None:
     r = get_redis_client()
     r.delete(_rate_login_phone_key(phone_key))
+
+
+def _rate_checkout_user_key(user_id: uuid.UUID) -> str:
+    return f"{_KEY_PREFIX}:rl:checkout:user:{user_id}"
+
+
+def _rate_checkout_ip_key(ip: str) -> str:
+    return f"{_KEY_PREFIX}:rl:checkout:ip:{ip}"
+
+
+def check_checkout_allowed(
+    *,
+    user_id: uuid.UUID,
+    ip: str,
+    max_per_user_hour: int,
+    max_per_ip_hour: int,
+) -> tuple[bool, str | None]:
+    if _incr_with_ttl(_rate_checkout_user_key(user_id), 3600) > max_per_user_hour:
+        return False, "Too many checkout attempts. Try again later."
+    if ip and _incr_with_ttl(_rate_checkout_ip_key(ip), 3600) > max_per_ip_hour:
+        return False, "Too many checkout attempts from this network."
+    return True, None

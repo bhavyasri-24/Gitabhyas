@@ -21,9 +21,9 @@ export function UpgradeSheet({ reason, onClose }: Props) {
         </h2>
         <p className="upgrade-body">{copy.body}</p>
         <div className="sheet-actions">
-          <button type="button" className="btn primary" onClick={onClose}>
+          <a href="/plans" className="btn primary">
             {copy.cta}
-          </button>
+          </a>
           <button type="button" className="btn ghost sheet-ghost" onClick={onClose}>
             Continue with free practice
           </button>

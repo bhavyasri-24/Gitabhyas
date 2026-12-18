@@ -75,12 +75,13 @@ Paths: [FOLDER_STRUCTURE.md](./FOLDER_STRUCTURE.md).
 |------|--------|
 | Monorepo `frontend/` + `backend/` | Done |
 | CI (`ci.yml`) | Done |
-| DB schema + Alembic + seeds | Done (V1) — `alembic upgrade head` on Supabase |
-| Auth / Redis / SMS | Not started |
-| `/api/me` + trial | Not started |
-| Cashfree | Not started |
+| DB schema + Alembic + seeds | Done (V1) |
+| Auth + Redis OTP + JWT sessions | Done (real SMS still stub / `SMS_DRY_RUN`) |
+| `GET /api/me` + entitlement engine + drill gates | Done |
+| Trial start + `PATCH /api/me/profile` | Not started |
+| Cashfree checkout + webhook + plans UI | **Code done** — sandbox E2E + your API keys pending |
 | Confusion API | Not started |
-| Frontend drill (client-only) | Largely done (teammate) |
+| OTel traces on `/api/me` | Stub only |
 
 ---
 
