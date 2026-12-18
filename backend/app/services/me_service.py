@@ -1,0 +1,58 @@
+from __future__ import annotations
+
+import uuid
+from datetime import datetime
+from typing import Any
+
+from sqlalchemy.orm import Session
+
+from app.db.models.user import User
+from app.repositories import user_repo
+from app.schemas.me import MePlanSchema, MeProfileSchema, MeResponse, MeTrialSchema
+from app.services import entitlement_service
+
+
+def profile_from_user(user: User) -> MeProfileSchema:
+    """Map users.metadata JSONB to API profile; onboarding stores name, dob, state."""
+    meta: dict[str, Any] = dict(user.metadata_ or {})
+    city = meta.get("city")
+    if city is None and meta.get("state"):
+        city = str(meta["state"])
+    language = meta.get("language")
+    if not language:
+        language = user.display_locale
+    name = meta.get("name")
+    dob = meta.get("dob")
+    return MeProfileSchema(
+        name=str(name).strip() if isinstance(name, str) and name.strip() else None,
+        dob=str(dob).strip() if isinstance(dob, str) and dob.strip() else None,
+        city=str(city).strip() if isinstance(city, str) and city.strip() else None,
+        language=str(language),
+    )
+
+
+def build_me_response(
+    db: Session,
+    user: User,
+    *,
+    now: datetime | None = None,
+) -> MeResponse:
+    ent = entitlement_service.resolve_for_user(db, user, now=now)
+    return MeResponse(
+        user_id=str(user.id),
+        phone=user.phone,
+        display_locale=user.display_locale,
+        plan=MePlanSchema(id=ent.plan_id, name=ent.plan_name),
+        max_chapter=ent.max_chapter,
+        features=list(ent.features),
+        trial=MeTrialSchema(active=ent.trial_active, ends_at=ent.trial_ends_at),
+        confusion_teaser_percent=ent.confusion_teaser_pct,
+        profile=profile_from_user(user),
+    )
+
+
+def get_me_for_user_id(db: Session, user_id: uuid.UUID) -> MeResponse | None:
+    user = user_repo.get_by_id(db, user_id)
+    if user is None:
+        return None
+    return build_me_response(db, user)

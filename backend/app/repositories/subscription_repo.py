@@ -10,6 +10,21 @@ from app.db.base import not_deleted_clause
 from app.db.models.subscription import Subscription
 
 FREE_PLAN_ID = "FREE"
+SUBSCRIPTION_STATUS_ACTIVE = "active"
+
+
+def get_active_for_user(db: Session, user_id: uuid.UUID) -> Subscription | None:
+    """Current paid/free membership row for entitlements (latest active if multiple)."""
+    stmt = (
+        select(Subscription)
+        .where(
+            Subscription.user_id == user_id,
+            Subscription.status == SUBSCRIPTION_STATUS_ACTIVE,
+            not_deleted_clause(Subscription),
+        )
+        .order_by(Subscription.updated_at.desc())
+    )
+    return db.scalars(stmt).first()
 
 
 def has_active_free_subscription(db: Session, user_id: uuid.UUID) -> bool:
