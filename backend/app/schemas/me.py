@@ -25,6 +25,15 @@ class MeProfileSchema(BaseModel):
     language: str = Field(description="Practice UI language; defaults to display_locale")
 
 
+class MeProfilePatchRequest(BaseModel):
+    """Partial update; only sent fields are merged into users.metadata."""
+
+    name: str | None = Field(default=None, max_length=120)
+    dob: str | None = Field(default=None, max_length=32, description="ISO date string, e.g. 1990-01-15")
+    city: str | None = Field(default=None, max_length=80)
+    language: str | None = Field(default=None, max_length=16, description="Locale code, e.g. te")
+
+
 class MeResponse(BaseModel):
     """GET /api/me — account, plan, entitlements, profile (snake_case JSON like /auth)."""
 
