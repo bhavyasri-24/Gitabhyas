@@ -8,6 +8,7 @@ export type MePlan = {
 export type MeTrial = {
   active: boolean
   ends_at: string | null
+  eligible: boolean
 }
 
 export type MeProfile = {
@@ -29,9 +30,24 @@ export type MeResponse = {
   profile: MeProfile
 }
 
+export type MeProfilePatch = {
+  name?: string | null
+  dob?: string | null
+  city?: string | null
+  language?: string | null
+}
+
 export async function fetchMe(accessToken: string) {
   return apiFetch<MeResponse>('/api/me', {
     method: 'GET',
     accessToken,
+  })
+}
+
+export async function patchMeProfile(accessToken: string, body: MeProfilePatch) {
+  return apiFetch<MeResponse>('/api/me/profile', {
+    method: 'PATCH',
+    accessToken,
+    body: JSON.stringify(body),
   })
 }

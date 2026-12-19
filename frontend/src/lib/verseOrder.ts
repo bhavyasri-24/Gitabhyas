@@ -41,6 +41,56 @@ export function buildAskByNumber(verse: ParsedVerse, pada: 'pada1' | 'pada2'): A
     askText: `${verse.chapter}.${verse.verse}`,
     wordCount: 2,
     maxWords: 2,
+    askStyle: 'number',
+  }
+}
+
+/** True when this śloka has its own uvacha heading (speaker block start). */
+export function isUvachaHeadingVerse(verse: ParsedVerse): boolean {
+  return Boolean(verse.uvacha?.trim())
+}
+
+/** Uvacha heading text only when this śloka starts a block (has `verse.uvacha`). */
+export function uvachaHeadingOnVerse(verse: ParsedVerse): string {
+  return verse.uvacha?.trim() ?? ''
+}
+
+/**
+ * Word-hint rounds: numbering ref | uvacha line + 1w | default 2w (within speaker filters).
+ */
+export function buildPracticeRound(
+  verse: ParsedVerse,
+  pada: 'pada1' | 'pada2',
+  mode: 'default' | 'uvacha' | 'number',
+): AskRound {
+  if (mode === 'number') {
+    return buildAskByNumber(verse, pada)
+  }
+  if (mode === 'uvacha' && isUvachaHeadingVerse(verse)) {
+    return buildAskForUvachaPada(verse, pada, 1)
+  }
+  return buildAskForPada(verse, pada, 2)
+}
+
+/** Speaker + 1 word first; Next word adds more pada words (starts at 1, not 2). */
+export function buildAskForUvachaPada(
+  verse: ParsedVerse,
+  pada: 'pada1' | 'pada2',
+  wordCount = 1,
+): AskRound {
+  const text = pada === 'pada1' ? verse.pada1 : verse.pada2
+  const words = text.trim().split(/\s+/).filter(Boolean)
+  const count = Math.min(Math.max(1, wordCount), words.length)
+  const padaPart = firstWords(text, count)
+  const heading = uvachaHeadingOnVerse(verse)
+  return {
+    verse,
+    pada,
+    askText: padaPart,
+    wordCount: count,
+    maxWords: words.length,
+    askStyle: 'uvacha',
+    uvachaLine: heading || null,
   }
 }
 
@@ -58,6 +108,7 @@ export function buildAskForPada(
     askText: firstWords(text, count),
     wordCount: count,
     maxWords: words.length,
+    askStyle: 'default',
   }
 }
 

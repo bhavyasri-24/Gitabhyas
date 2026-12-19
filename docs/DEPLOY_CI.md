@@ -101,7 +101,7 @@ On this path, **Render builds** on deploy (from `Dockerfile` in the repo). GitHu
 
 | Service | Build-time | Runtime |
 |---------|------------|---------|
-| **Web** | `VITE_API_URL=https://gitabhyas-api.onrender.com` | Usually none |
+| **Web** | `VITE_APP_ENV=production`, `VITE_API_URL=https://gitabhyas-api.onrender.com` (https, not ngrok), `VITE_MSG91_OTP_ENABLED=true`, `VITE_MSG91_WIDGET_ID`, `VITE_MSG91_TOKEN_AUTH` — see `frontend/.env.production.example` | Usually none |
 | **API** | — | `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, `CORS_ORIGINS` (web URL), Cashfree, OTel, SMS |
 
 ### Migrations

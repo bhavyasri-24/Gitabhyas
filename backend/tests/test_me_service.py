@@ -63,4 +63,5 @@ def test_build_me_response_uses_entitlements(monkeypatch) -> None:
     assert me.features == ["UVACHA", "NUMBERING", "CONFUSION"]
     assert me.trial.active is True
     assert me.trial.ends_at == ends
+    assert me.trial.eligible is True
     assert me.confusion_teaser_percent == 0

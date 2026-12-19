@@ -203,7 +203,7 @@ Auth routes need a working DB **and** `REDIS_URL` (local Redis or Upstash).
 **Commands** (repo root, not `backend/`):
 
 ```powershell
-cd "C:\Users\Admin\Desktop\bhavya projects\Gitabhyas"
+cd <path-to-repo-root>
 docker compose up -d
 docker compose ps
 ```
@@ -225,6 +225,34 @@ docker compose down
 ```
 
 **Alternative:** Upstash free tier — paste `rediss://…` into `REDIS_URL` (no Docker).
+
+---
+
+## 2.6 Cashfree billing (optional — paid plans)
+
+**What:** Enable hosted checkout after you have **sandbox** keys from [Cashfree Merchant Dashboard](https://merchant.cashfree.com/) → Developers → API Keys.
+
+**Env** (`backend/.env`, see `backend/.env.example`):
+
+```env
+CASHFREE_ENABLED=true
+CASHFREE_CLIENT_ID=<sandbox client id>
+CASHFREE_CLIENT_SECRET=<sandbox secret>
+CASHFREE_ENV=sandbox
+CASHFREE_RETURN_URL=http://localhost:5173/billing/return
+CASHFREE_NOTIFY_URL=https://<your-public-host>/api/billing/webhook/cashfree
+```
+
+**Why:**
+
+- `CASHFREE_RETURN_URL` — browser comes back to `/billing/return?order_id=…` (frontend polls order status; does **not** grant plan by itself).
+- `CASHFREE_NOTIFY_URL` — Cashfree must reach your API over **HTTPS**. Locally use **ngrok** (`ngrok http 8000`) and register the same URL in the dashboard under Webhooks.
+
+**Prerequisites:** `alembic upgrade head` (includes payment indexes), logged-in user, `VITE_API_URL` set in `frontend/.env`.
+
+**Test flow:** Log in → http://localhost:5173/plans → Subscribe → sandbox pay → `GET /api/me` shows paid plan after webhook or refresh on return page.
+
+Full runbook: [`docs/BILLING.md`](./BILLING.md). **Teammate checklist:** root [`README.md`](../README.md) § Teammate quick start + § Test billing with ngrok.
 
 ---
 

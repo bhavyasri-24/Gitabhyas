@@ -9,6 +9,7 @@ import {
   FILTER_DESCRIPTIONS,
   type UpgradeReason,
 } from '../../lib/practiceFilters'
+import { HARD_SLOKAS_UPCOMING } from '../../lib/featureFlags'
 import { UVACHA_SPEAKER_OPTIONS } from '../../lib/uvachaSpeaker'
 import type { PracticeFilters, UvachaSpeaker } from '../../lib/types'
 import { FilterChip } from './FilterChip'
@@ -40,7 +41,7 @@ export function FilterSheet({
 
   const canUvacha = hasFeature(entitlements, 'UVACHA')
   const canNumber = hasFeature(entitlements, 'NUMBERING')
-  const canConfusion = hasFeature(entitlements, 'CONFUSION')
+  const canConfusion = !HARD_SLOKAS_UPCOMING && hasFeature(entitlements, 'CONFUSION')
   const maxCh = entitlements.maxChapter
 
   const chaptersAllActive = allChaptersSelected(draft.chapters, maxCh)
@@ -115,6 +116,7 @@ export function FilterSheet({
         }
       }
       if (key === 'confusionOnly') {
+        if (HARD_SLOKAS_UPCOMING) return
         if (value && !canConfusion) {
           onRequestUpgrade('confusion')
           return
@@ -244,11 +246,13 @@ export function FilterSheet({
             <OnOffPills
               label="Hard ślokas"
               description={FILTER_DESCRIPTIONS.confusionOnly}
-              badge={!canConfusion ? 'Trial+' : undefined}
+              badge={HARD_SLOKAS_UPCOMING ? 'Soon' : !canConfusion ? 'Trial+' : undefined}
               value={draft.confusionOnly}
-              locked={!canConfusion}
+              locked={HARD_SLOKAS_UPCOMING || !canConfusion}
               onChange={(on) => setToggle('confusionOnly', on)}
-              onLocked={() => onRequestUpgrade('confusion')}
+              onLocked={() => {
+                if (!HARD_SLOKAS_UPCOMING) onRequestUpgrade('confusion')
+              }}
             />
           </section>
         </div>

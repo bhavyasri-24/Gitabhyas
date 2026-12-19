@@ -80,8 +80,10 @@ OTP_HMAC_PEPPER=...
 
 | Variable | Role in production widget mode |
 |----------|--------------------------------|
-| `MSG91_AUTHKEY` | **Required** — `POST https://control.msg91.com/api/v5/widget/verifyAccessToken` |
+| `MSG91_AUTHKEY` | **Required** — `POST https://control.msg91.com/api/v5/widget/verifyAccessToken`. The API **refuses to start** if this is empty while `MSG91_OTP_ENABLED=true`. |
 | `SMS_DRY_RUN` | Irrelevant for widget send path (MSG91 sends SMS, not your `send_otp_sms`) |
+
+`GET /health` reports `"otp": "msg91"` when the widget path is on, `"otp": "local"` otherwise. Keep the frontend flag aligned: `VITE_MSG91_OTP_ENABLED=true` plus `VITE_MSG91_WIDGET_ID` and `VITE_MSG91_TOKEN_AUTH`. Local `.env` can stay on `false` / `SMS_DRY_RUN=true`; set the production values on the host (Render), not by committing secrets.
 | `MSG91_TEMPLATE_ID` | **Not used** for widget path (only for legacy API below) |
 
 ### 2.3 Optional: legacy “API sends SMS” (not the widget)

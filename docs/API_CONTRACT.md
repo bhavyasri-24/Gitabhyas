@@ -26,8 +26,12 @@ See also: [`AUTH.md`](./AUTH.md) for flows and Redis keys.
 **Response 200:**
 
 ```json
-{ "ok": true }
+{ "ok": true, "env": "local", "otp": "local" }
 ```
+
+`env` is `local` or `production` (`APP_ENV`). Production boot also requires `DATABASE_URL`, `REDIS_URL`, long non-placeholder `JWT_SECRET` and `OTP_HMAC_PEPPER`, https-only `CORS_ORIGINS`, `AUTH_COOKIE_SECURE=true`, `CASHFREE_ENABLED=false`, `TRIAL_DURATION_MINUTES=0`, and `MSG91_OTP_ENABLED=true`.
+
+`otp` is `local` (Redis `/auth/send-otp`) or `msg91` (widget + `POST /auth/verify-widget-otp`). The API process exits on startup if `MSG91_OTP_ENABLED=true` and `MSG91_AUTHKEY` is empty.
 
 ---
 
@@ -283,25 +287,100 @@ Sets `users.password_hash`, merges `metadata` (`name`, `dob`, `state`). One acti
 
 ### `PATCH /api/me/profile`
 
-_TBD_
+**Auth:** `Authorization: Bearer <access_token>`
+
+Partial update of the signed-in user’s profile. Only fields present in the JSON body are merged into `users.metadata`; omitted keys are left unchanged. Empty strings are stored as cleared/null-like values after trim.
+
+**Body** (all fields optional):
+
+```json
+{
+  "name": "Ada",
+  "dob": "1990-01-15",
+  "city": "Telangana",
+  "language": "te"
+}
+```
+
+| Field | Notes |
+|-------|--------|
+| `name` | max 120 chars |
+| `dob` | ISO date string, max 32 chars |
+| `city` | max 80 chars; also sets `metadata.state` to the same value (onboarding parity) |
+| `language` | locale code (e.g. `te`); updates `metadata.language` and `users.display_locale` |
+
+**Response 200:** same JSON shape as `GET /api/me` (entitlements unchanged except `profile` / `display_locale` reflect the update).
+
+**Response 401:** missing/invalid token, revoked session, or user not found.
+
+**Response 422:** validation error (field too long, invalid JSON body).
 
 ### `POST /api/trial/start`
 
-_TBD_
+**Auth:** Bearer token
+
+**Body:** `{}`
+
+**Response 200:** same shape as `GET /api/me` after trial is started (`trial.active: true`, `features` includes `UVACHA`, `NUMBERING`).
+
+**Errors:** `409` `trial_already_used` (account already consumed its one trial); `409` `trial_already_active`.
+
+**Clock:** `trial_ends_at = now + TRIAL_DAYS` (default 3). For local testing set `TRIAL_DURATION_MINUTES` on the API (e.g. `10`) — overrides days until unset or `0`.
 
 ---
 
 ## Billing
 
-<!-- Filled in Phase 4 (V7/V8) -->
+Requires `CASHFREE_ENABLED=true` and Cashfree credentials on the API. Plan upgrades are applied only after **webhook** or **GET Order** reconcile — not from the browser return URL alone.
 
 ### `POST /api/billing/checkout`
 
-_TBD_
+**Auth:** Bearer token
+
+**Body:**
+
+```json
+{ "plan_id": "PRO" }
+```
+
+`plan_id` ∈ `CHAPTERS` | `PRO` | `CONFUSION`
+
+**Response 200:**
+
+```json
+{
+  "order_id": "gb_a1b2c3d4_0123456789ab",
+  "checkout_url": "https://payments-test.cashfree.com/order/#ps_...",
+  "expires_at": "2026-03-24T13:00:00+00:00",
+  "plan_id": "PRO"
+}
+```
+
+**Errors:** `409` same plan already active; `429` rate limit; `503` billing disabled.
+
+### `GET /api/billing/orders/{order_id}`
+
+**Auth:** Bearer token (owner only). Pull-reconciles with Cashfree when payment still `pending`.
+
+**Response 200:**
+
+```json
+{
+  "order_id": "gb_...",
+  "status": "pending",
+  "plan_id": "PRO",
+  "amount_inr": 50,
+  "paid_at": null
+}
+```
+
+`status`: `pending` | `succeeded` | `failed` | `expired` | `needs_review`
 
 ### `POST /api/billing/webhook/cashfree`
 
-_TBD (server-to-server; not called from browser)_
+**Auth:** none — HMAC via `x-webhook-signature` + `x-webhook-timestamp` on raw body.
+
+**Response 200:** `{ "ok": true }` — Cashfree retries on non-2xx.
 
 ---
 

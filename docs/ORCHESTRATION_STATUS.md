@@ -3,7 +3,7 @@
 **Update this file in the same PR** when you complete a wave item.  
 **Hub:** [ORCHESTRATION.md](./ORCHESTRATION.md)
 
-**Last reviewed:** 2025-12-16
+**Last reviewed:** 2025-12-19
 
 ---
 
@@ -20,7 +20,8 @@
 - [x] GitHub Actions CI (`ci.yml`)
 - [x] `docs/` handoff, stack, folder structure
 - [x] `docs/ORCHESTRATION*.md` (this orchestration set)
-- [ ] `docker-compose` local Redis + Jaeger (optional)
+- [x] `docs/BILLING.md`, `docs/AUTH.md`, `API_CONTRACT` auth + me + billing sections
+- [ ] `docker-compose` local Redis + Jaeger (optional — Valkey compose exists at repo root)
 - [ ] Production Render services fully configured
 
 ---
@@ -31,6 +32,7 @@
 - [x] `backend/.env` with `DATABASE_URL` (`postgresql+psycopg2://…`)
 - [x] `uv run alembic upgrade head` succeeds
 - [x] Tables visible in Supabase; seeds: `locales`, `features`, `plans`, `plan_features`
+- [x] Payment billing indexes migration (`20251219_0002`)
 - [ ] Teammate can run migrations on same DB (shared credentials)
 
 ---
@@ -39,29 +41,30 @@
 
 ### Person A — `feature/auth-otp-redis` (S1 + V3)
 
-- [ ] Upstash / local `REDIS_URL` in `.env`
-- [ ] `app/adapters/redis.py`
-- [ ] `app/adapters/sms.py` (stub + `SMS_DRY_RUN`)
-- [ ] `app/repositories/user_repo.py`, `subscription_repo.py`
-- [ ] `app/services/auth_service.py`
-- [ ] `app/api/routes/auth_otp.py`
-- [ ] `POST /auth/send-otp`, `POST /auth/verify-otp`
-- [ ] New user → `subscriptions.plan_id = FREE`
-- [ ] `API_CONTRACT.md` auth section (OTP)
+- [x] Upstash / local `REDIS_URL` in `.env`
+- [x] `app/adapters/redis.py`
+- [x] `app/adapters/sms.py` (stub + `SMS_DRY_RUN`)
+- [x] `app/repositories/user_repo.py`, `subscription_repo.py`
+- [x] `app/services/auth_service.py`
+- [x] `app/api/routes/auth_otp.py`
+- [x] `POST /auth/send-otp`, `POST /auth/verify-otp` (+ status, onboarding paths)
+- [x] New user → `subscriptions.plan_id = FREE`
+- [x] `API_CONTRACT.md` auth section (OTP)
 
 ### Person B — `feature/auth-sessions` (V4 backend)
 
-- [ ] `app/core/security.py` (password hash, JWT)
-- [ ] `app/repositories/session_repo.py`
-- [ ] `app/services/session_service.py`
-- [ ] `app/api/routes/auth_sessions.py`
-- [ ] `POST /auth/set-password`, `/login`, `/refresh`, `/logout`
-- [ ] One device: revoke other sessions on login
-- [ ] `API_CONTRACT.md` auth section (tokens)
+- [x] `app/core/security.py` (password hash, JWT)
+- [x] `app/repositories/session_repo.py`
+- [x] `app/services/session_service.py`
+- [x] `app/api/routes/auth_sessions.py`
+- [x] Onboarding password, `/login`, `/refresh`, `/logout`, `/session`
+- [x] One device: revoke other sessions on login
+- [x] `API_CONTRACT.md` auth section (tokens)
+- [x] Frontend auth flow when `VITE_API_URL` set
 
 ### Together after merge
 
-- [ ] OTP → set password → login tested (two browsers = kick)
+- [ ] OTP → set password → login tested (two browsers = kick) — manual QA checklist
 
 ---
 
@@ -69,11 +72,12 @@
 
 ### Person A — `feature/api-me-entitlements`
 
-- [ ] `app/services/entitlement_service.py`
-- [ ] `app/services/me_service.py` (read)
-- [ ] `app/api/routes/me.py` — `GET /api/me`
-- [ ] `app/api/deps.py` — `get_current_user`
-- [ ] `API_CONTRACT.md` — sample FREE `/me` JSON
+- [x] `app/services/entitlement_service.py`
+- [x] `app/services/me_service.py` (read)
+- [x] `app/api/routes/me.py` — `GET /api/me`
+- [x] `app/api/deps.py` — `get_current_user_id`
+- [x] `app/schemas/me.py`
+- [x] `API_CONTRACT.md` — sample FREE / PRO / trial `/me` JSON
 
 ### Person B — `feature/auth-sms` (can parallel A)
 
@@ -89,29 +93,28 @@
 
 ### Frontend (who owns UI)
 
-- [ ] Auth screens wired to OTP + session APIs
-- [ ] Gates from `GET /api/me` (chapters, modes, trial)
+- [x] Auth screens wired to OTP + session APIs
+- [x] Gates from `GET /api/me` (chapters, modes, trial union)
+- [ ] Trial CTA / countdown UI
+- [ ] Profile edit UI
 
 ---
 
 ## Wave 3 — Billing (S4 + V7 + V8)
 
-### Person A — `feature/billing-cashfree-webhook`
+Single branch `feature/billing` (solo-friendly): webhook + checkout + UI.
 
-- [ ] Cashfree sandbox keys (shared)
-- [ ] `app/adapters/cashfree.py` (verify signature)
-- [ ] `app/api/routes/billing_webhook.py`
-- [ ] Idempotent `payments` + `subscriptions` update
-
-### Person B — `feature/billing-cashfree-checkout`
-
-- [ ] `app/api/routes/billing_checkout.py`
-- [ ] `POST /api/billing/checkout` → payment URL
-
-### Together
-
-- [ ] Sandbox pay → webhook → `GET /api/me` shows paid plan
-- [ ] Frontend plans UI + redirect
+- [x] `app/adapters/cashfree.py` (create order, GET order, verify webhook HMAC)
+- [x] `app/services/billing_service.py`
+- [x] `app/repositories/payment_repo.py`
+- [x] `app/api/routes/billing_webhook.py`
+- [x] `app/api/routes/billing_checkout.py` (+ `GET /api/billing/orders/{order_id}`)
+- [x] Idempotent `payments` + subscription upgrade on SUCCESS only
+- [x] Frontend `/plans`, `/billing/return` + `useMe` refetch
+- [x] `API_CONTRACT.md` billing section
+- [ ] **Cashfree sandbox keys** in `.env` (`CASHFREE_ENABLED=true`)
+- [ ] **Public webhook URL** (ngrok or Render) registered in Cashfree dashboard
+- [ ] Sandbox pay → webhook or reconcile → `GET /api/me` shows paid plan (E2E)
 
 ---
 
@@ -127,7 +130,7 @@
 ### Person B — `feature/telemetry-and-hardening`
 
 - [ ] OTel export (S3); trace `/api/me`
-- [ ] Rate limits: OTP, login, confusion
+- [ ] Rate limits: confusion (OTP/login/checkout partial)
 - [ ] CORS production frontend origin
 
 ### Frontend
@@ -146,10 +149,10 @@
 
 ## Product definition of done (handoff §8)
 
-- [ ] Free: ch 1–5, 2-word pada Ask, Show rules + ch5 cap
-- [ ] Auth: OTP once, password daily, one device
-- [ ] Trial 3 days then Free
-- [ ] Cashfree sandbox → plans in DB
+- [x] Free: ch 1–5, 2-word pada Ask, Show rules + ch5 cap (drill)
+- [x] Auth: OTP once, password daily, one device (backend + UI)
+- [ ] Trial 3 days then Free (API + UI)
+- [ ] Cashfree sandbox → plans in DB (**E2E with your keys**)
 - [ ] Confusion private; teaser % on mid tiers
 - [ ] OTel on API
 

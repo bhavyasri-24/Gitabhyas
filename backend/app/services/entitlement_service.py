@@ -10,9 +10,9 @@ from app.db.models.user import User
 from app.repositories import plan_repo, subscription_repo
 from app.repositories.subscription_repo import FREE_PLAN_ID
 
-# Trial unlocks exam modes on chapters 1–5 only (not ALL_CHAPTERS). See PROJECT_HANDOFF §1.9.
-TRIAL_FEATURE_IDS: frozenset[str] = frozenset({"UVACHA", "NUMBERING", "CONFUSION"})
-TRIAL_ORDER: tuple[str, ...] = ("UVACHA", "NUMBERING", "CONFUSION")
+# Trial unlocks exam modes on chapters 1–5 only (not ALL_CHAPTERS). CONFUSION = paid/upcoming.
+TRIAL_FEATURE_IDS: frozenset[str] = frozenset({"UVACHA", "NUMBERING"})
+TRIAL_ORDER: tuple[str, ...] = ("UVACHA", "NUMBERING")
 
 FREE_FALLBACK_NAME = "Free"
 FREE_FALLBACK_MAX_CHAPTER = 5
@@ -76,9 +76,17 @@ def resolve_for_user(
     maxChapter = subscribed plan.max_chapter (trial does not raise chapter cap).
     """
     trial_active, trial_ends_at = trial_status(user, now=now)
+    at = now if now is not None else datetime.now(UTC)
 
     subscription = subscription_repo.get_active_for_user(db, user.id)
     plan_id = subscription.plan_id if subscription else FREE_PLAN_ID
+    if (
+        subscription
+        and subscription.plan_id != FREE_PLAN_ID
+        and subscription.current_period_end is not None
+        and subscription.current_period_end <= at
+    ):
+        plan_id = FREE_PLAN_ID
 
     plan = plan_repo.get_plan_by_id(db, plan_id)
     if plan is None:
