@@ -1,4 +1,9 @@
-export function isMsg91WidgetEnabled(): boolean {
+/** Single switch: `true` in production only. When `false`, same OTP UI uses local `/auth/send-otp`. */
+export function isMsg91OtpEnabled(): boolean {
+  return import.meta.env.VITE_MSG91_OTP_ENABLED?.trim().toLowerCase() === 'true'
+}
+
+export function isMsg91WidgetConfigured(): boolean {
   const widgetId = import.meta.env.VITE_MSG91_WIDGET_ID?.trim()
   const tokenAuth = import.meta.env.VITE_MSG91_TOKEN_AUTH?.trim()
   return Boolean(widgetId && tokenAuth)
@@ -20,10 +25,26 @@ export function isMsg91Debug(): boolean {
   return import.meta.env.DEV
 }
 
-export function msg91Log(...args: unknown[]) {
-  if (isMsg91Debug()) {
-    console.info('[Gitabhyas MSG91]', ...args)
+const SENSITIVE_KEYS = new Set(['message', 'access_token', 'token', 'access-token', 'tokenAuth'])
+
+function redactForLog(value: unknown): unknown {
+  if (value === null || value === undefined) return value
+  if (typeof value !== 'object') return value
+  if (Array.isArray(value)) return value.map(redactForLog)
+  const out: Record<string, unknown> = {}
+  for (const [key, raw] of Object.entries(value as Record<string, unknown>)) {
+    if (SENSITIVE_KEYS.has(key) && typeof raw === 'string' && raw.length > 0) {
+      out[key] = '[redacted]'
+    } else {
+      out[key] = redactForLog(raw)
+    }
   }
+  return out
+}
+
+export function msg91Log(...args: unknown[]) {
+  if (!isMsg91Debug()) return
+  console.info('[Gitabhyas MSG91]', ...args.map(redactForLog))
 }
 
 export function extractWidgetAccessToken(data: unknown): string | null {

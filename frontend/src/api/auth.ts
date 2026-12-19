@@ -16,7 +16,7 @@ export async function fetchAuthStatus(phone: string) {
 }
 
 export async function sendOtp(phone: string, purpose: OtpPurpose) {
-  return apiFetch<{ ok: boolean; expires_in: number }>('/auth/send-otp', {
+  return apiFetch<{ ok: boolean; expires_in: number; resend_after: number }>('/auth/send-otp', {
     method: 'POST',
     body: JSON.stringify({ phone, purpose }),
   })

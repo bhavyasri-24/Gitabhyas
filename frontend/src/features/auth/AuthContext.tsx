@@ -15,6 +15,8 @@ type AuthContextValue = {
   accessToken: string | null
   isReady: boolean
   authRequired: boolean
+  /** Bumps on logout / session kick so AuthFlow remounts with clean state. */
+  authFlowEpoch: number
   setSession: (access: string, refresh: string) => void
   signOut: () => Promise<void>
 }
@@ -52,6 +54,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const authRequired = isAuthEnabled()
   const [accessToken, setAccessToken] = useState<string | null>(null)
   const [isReady, setIsReady] = useState(!authRequired)
+  const [authFlowEpoch, setAuthFlowEpoch] = useState(0)
+
+  const bumpAuthFlow = useCallback(() => {
+    setAuthFlowEpoch((n) => n + 1)
+  }, [])
 
   const signOut = useCallback(async () => {
     const { refresh } = loadStoredTokens()
@@ -62,7 +69,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     clearTokens()
     setAccessToken(null)
-  }, [])
+    bumpAuthFlow()
+  }, [bumpAuthFlow])
 
   useEffect(() => {
     if (!authRequired) return
@@ -100,6 +108,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
         clearTokens()
         setAccessToken(null)
+        setAuthFlowEpoch((n) => n + 1)
       }
     }
 
@@ -121,8 +130,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const value = useMemo(
-    () => ({ accessToken, isReady, authRequired, setSession, signOut }),
-    [accessToken, isReady, authRequired, setSession, signOut],
+    () => ({ accessToken, isReady, authRequired, authFlowEpoch, setSession, signOut }),
+    [accessToken, isReady, authRequired, authFlowEpoch, setSession, signOut],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

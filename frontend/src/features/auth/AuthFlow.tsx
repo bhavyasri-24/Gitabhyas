@@ -5,21 +5,14 @@ import {
   fetchAuthStatus,
   login,
   resetPassword,
-  sendOtp,
-  verifyOtp,
-  type AuthStatus,
   type OtpPurpose,
 } from '../../api/auth'
 import { getDeviceId } from '../../lib/deviceId'
 import { useAuth } from './AuthContext'
 import { INDIAN_STATES_AND_UTS } from './indianStates'
-import { isMsg91WidgetEnabled } from './msg91/config'
-import { Msg91OtpStep } from './Msg91OtpStep'
-import { OtpBoxes, OTP_DIGIT_COUNT } from './OtpBoxes'
+import { OtpStep } from './OtpStep'
 import { PasswordField } from './PasswordField'
 import './Auth.css'
-
-const useMsg91Widget = isMsg91WidgetEnabled()
 
 type Step = 'phone' | 'otp' | 'login' | 'onboarding' | 'reset-password'
 type PhoneIntent = 'register' | 'login'
@@ -83,8 +76,6 @@ export function AuthFlow() {
   const [phoneIntent, setPhoneIntent] = useState<PhoneIntent>('register')
   const [phone, setPhone] = useState('')
   const [purpose, setPurpose] = useState<OtpPurpose>('signup')
-  const [statusHint, setStatusHint] = useState<AuthStatus | null>(null)
-  const [otp, setOtp] = useState('')
   const [setupToken, setSetupToken] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -93,9 +84,25 @@ export function AuthFlow() {
   const [stateRegion, setStateRegion] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [otpExpiresIn, setOtpExpiresIn] = useState<number | null>(null)
-
   const clearError = () => setError(null)
+
+  const clearPasswordFields = () => {
+    setPassword('')
+    setConfirmPassword('')
+  }
+
+  const clearProfileFields = () => {
+    setName('')
+    setDob('')
+    setStateRegion('')
+  }
+
+  /** Passwords, profile, setup ticket — wipe when identity or flow changes. */
+  const clearSensitiveFields = () => {
+    clearPasswordFields()
+    clearProfileFields()
+    setSetupToken('')
+  }
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true)
@@ -113,48 +120,35 @@ export function AuthFlow() {
     e.preventDefault()
     void run(async () => {
       const { status } = await fetchAuthStatus(phone.trim())
-      setStatusHint(status)
       if (phoneIntent === 'login') {
-        if (status !== 'needs_login') {
-          setError('No account for this number. Register instead.')
+        if (status === 'needs_login') {
+          clearPasswordFields()
+          setStep('login')
           return
         }
-        setStep('login')
+        if (status === 'needs_onboarding') {
+          clearSensitiveFields()
+          setPurpose('signup')
+          setStep('otp')
+          return
+        }
+        setError('No account for this number. Register instead.')
         return
       }
       if (status === 'needs_login') {
         setError('This number is already registered. Use Log in.')
         return
       }
+      clearSensitiveFields()
       setPurpose('signup')
-      if (useMsg91Widget) {
-        setOtpExpiresIn(300)
-        setStep('otp')
-      } else {
-        const sent = await sendOtp(phone.trim(), 'signup')
-        setOtpExpiresIn(sent.expires_in)
-        setStep('otp')
-      }
-    })
-  }
-
-  const onSendOtp = (p: OtpPurpose) => {
-    setPurpose(p)
-    if (useMsg91Widget) {
-      setOtpExpiresIn(300)
-      setStep('otp')
-      return
-    }
-    void run(async () => {
-      const sent = await sendOtp(phone.trim(), p)
-      setOtpExpiresIn(sent.expires_in)
       setStep('otp')
     })
   }
 
-  const onWidgetOtpVerified = (token: string) => {
+  const onOtpVerified = (token: string) => {
+    clearPasswordFields()
+    clearProfileFields()
     setSetupToken(token)
-    setOtp('')
     if (purpose === 'reset') {
       setStep('reset-password')
     } else {
@@ -163,25 +157,22 @@ export function AuthFlow() {
     clearError()
   }
 
-  const onVerifyOtp = (e: FormEvent) => {
-    e.preventDefault()
-    void run(async () => {
-      const res = await verifyOtp(phone.trim(), purpose, otp.trim())
-      setSetupToken(res.setup_token)
-      if (purpose === 'reset') {
-        setStep('reset-password')
-      } else {
-        setStep('onboarding')
-      }
-    })
-  }
-
   const onLogin = (e: FormEvent) => {
     e.preventDefault()
-    void run(async () => {
-      const tokens = await login(phone.trim(), password, getDeviceId())
-      setSession(tokens.access_token, tokens.refresh_token)
-    })
+    setBusy(true)
+    clearError()
+    void (async () => {
+      try {
+        const tokens = await login(phone.trim(), password, getDeviceId())
+        clearPasswordFields()
+        setSession(tokens.access_token, tokens.refresh_token)
+      } catch (e) {
+        clearPasswordFields()
+        setError(e instanceof ApiError ? e.message : 'Something went wrong.')
+      } finally {
+        setBusy(false)
+      }
+    })()
   }
 
   const onCompleteOnboarding = (e: FormEvent) => {
@@ -216,17 +207,17 @@ export function AuthFlow() {
         password,
         confirm_password: confirmPassword,
       })
-      setPassword('')
-      setConfirmPassword('')
+      clearSensitiveFields()
+      setPurpose('signup')
+      setPhoneIntent('login')
       setStep('login')
       setError(null)
-      alert('Password updated. Log in with your new password.')
     })
   }
 
   const backToPhone = () => {
-    setOtp('')
     clearError()
+    clearSensitiveFields()
     if (step === 'login' || purpose === 'reset') {
       setPhoneIntent('login')
     }
@@ -240,10 +231,13 @@ export function AuthFlow() {
       return
     }
     if (step === 'onboarding') {
+      clearSensitiveFields()
       setStep('otp')
       return
     }
     if (step === 'reset-password') {
+      clearPasswordFields()
+      setSetupToken('')
       setStep('otp')
     }
   }
@@ -271,13 +265,16 @@ export function AuthFlow() {
 
   const switchToRegister = () => {
     setPhoneIntent('register')
+    setPurpose('signup')
     clearError()
+    clearSensitiveFields()
     setStep('phone')
   }
 
   const switchToLogin = () => {
     setPhoneIntent('login')
     clearError()
+    clearSensitiveFields()
     setStep('phone')
   }
 
@@ -302,18 +299,6 @@ export function AuthFlow() {
           {step === 'login' ? (
             <p className="auth-subtitle">
               Password for <strong className="auth-phone">{phone}</strong>
-            </p>
-          ) : null}
-          {step === 'otp' ? (
-            <p className="auth-subtitle">
-              {purpose === 'reset' ? (
-                <>Code sent to reset password for <strong className="auth-phone">{phone}</strong></>
-              ) : (
-                <>
-                  Enter the 6-digit code sent to <strong className="auth-phone">{phone}</strong>
-                  {otpExpiresIn ? ` (about ${Math.round(otpExpiresIn / 60)} min)` : ''}
-                </>
-              )}
             </p>
           ) : null}
           {step === 'onboarding' ? (
@@ -353,12 +338,13 @@ export function AuthFlow() {
                 <input
                   className="auth-input"
                   type="tel"
-                  autoComplete="tel"
+                  autoComplete={phoneIntent === 'login' ? 'username' : 'tel'}
                   placeholder="9876543210 or +91…"
                   value={phone}
                   onChange={(ev) => {
                     setPhone(ev.target.value)
                     clearError()
+                    clearSensitiveFields()
                   }}
                   required
                 />
@@ -386,46 +372,23 @@ export function AuthFlow() {
             </form>
           ) : null}
 
-          {step === 'otp' && useMsg91Widget ? (
-            <Msg91OtpStep
+          {step === 'otp' ? (
+            <OtpStep
               key={`${phone}-${purpose}`}
               phone={phone}
               purpose={purpose}
-              onVerified={onWidgetOtpVerified}
+              onVerified={onOtpVerified}
             />
           ) : null}
 
-          {step === 'otp' && !useMsg91Widget ? (
-            <form className="auth-form" onSubmit={onVerifyOtp}>
-              <div className="auth-otp-section">
-                <p className="auth-field-title">Verification code</p>
-                <OtpBoxes value={otp} onChange={setOtp} disabled={busy} />
-              </div>
-              <button
-                type="submit"
-                className="auth-btn auth-btn--primary"
-                disabled={busy || otp.trim().length < OTP_DIGIT_COUNT}
-              >
-                Verify
-              </button>
-              <button
-                type="button"
-                className="auth-btn auth-btn--ghost"
-                disabled={busy}
-                onClick={() => onSendOtp(purpose)}
-              >
-                Resend code
-              </button>
-            </form>
-          ) : null}
-
           {step === 'login' ? (
-            <form className="auth-form" onSubmit={onLogin}>
+            <form key={`login-${phone}`} className="auth-form" onSubmit={onLogin}>
               <PasswordField
                 label="Password"
                 value={password}
                 onChange={setPassword}
                 autoComplete="current-password"
+                inputName="gitabhyas-login-password"
               />
               <button type="submit" className="auth-btn auth-btn--primary" disabled={busy}>
                 Log in
@@ -438,14 +401,8 @@ export function AuthFlow() {
                     setPurpose('reset')
                     void run(async () => {
                       setPurpose('reset')
-                      if (useMsg91Widget) {
-                        setOtpExpiresIn(300)
-                        setStep('otp')
-                      } else {
-                        await sendOtp(phone.trim(), 'reset')
-                        setOtpExpiresIn(300)
-                        setStep('otp')
-                      }
+                      clearPasswordFields()
+                      setStep('otp')
                     })
                   }}
                 >
@@ -462,7 +419,7 @@ export function AuthFlow() {
           ) : null}
 
           {step === 'onboarding' ? (
-            <form className="auth-form" onSubmit={onCompleteOnboarding}>
+            <form key={`onboarding-${phone}`} className="auth-form" onSubmit={onCompleteOnboarding}>
               <label className="auth-label">
                 Name
                 <input
@@ -506,12 +463,14 @@ export function AuthFlow() {
                 value={password}
                 onChange={setPassword}
                 autoComplete="new-password"
+                inputName="gitabhyas-register-password"
               />
               <PasswordField
                 label="Confirm password"
                 value={confirmPassword}
                 onChange={setConfirmPassword}
                 autoComplete="new-password"
+                inputName="gitabhyas-register-password-confirm"
                 matchWith={password}
                 showMatchTick
               />
@@ -526,18 +485,20 @@ export function AuthFlow() {
           ) : null}
 
           {step === 'reset-password' ? (
-            <form className="auth-form" onSubmit={onResetPassword}>
+            <form key={`reset-${phone}`} className="auth-form" onSubmit={onResetPassword}>
               <PasswordField
                 label="New password"
                 value={password}
                 onChange={setPassword}
                 autoComplete="new-password"
+                inputName="gitabhyas-reset-password"
               />
               <PasswordField
                 label="Confirm password"
                 value={confirmPassword}
                 onChange={setConfirmPassword}
                 autoComplete="new-password"
+                inputName="gitabhyas-reset-password-confirm"
                 matchWith={password}
                 showMatchTick
               />
