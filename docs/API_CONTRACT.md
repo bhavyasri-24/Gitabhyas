@@ -26,8 +26,10 @@ See also: [`AUTH.md`](./AUTH.md) for flows and Redis keys.
 **Response 200:**
 
 ```json
-{ "ok": true }
+{ "ok": true, "otp": "local" }
 ```
+
+`otp` is `local` (Redis `/auth/send-otp`) or `msg91` (widget + `POST /auth/verify-widget-otp`). The API process exits on startup if `MSG91_OTP_ENABLED=true` and `MSG91_AUTHKEY` is empty.
 
 ---
 
