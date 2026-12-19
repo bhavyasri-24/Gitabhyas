@@ -27,7 +27,8 @@ def _send_via_provider(settings: Settings, *, phone: str, code: str, purpose: st
 def send_otp_sms(*, phone: str, code: str, purpose: str) -> None:
     settings = get_settings()
     if settings.sms_dry_run:
-        logger.info("SMS_DRY_RUN otp purpose=%s phone=%s code=%s", purpose, phone, code)
+        # Never log the code at INFO (aggregators); dev-only banner on stderr.
+        logger.info("SMS_DRY_RUN otp purpose=%s phone=%s", purpose, phone)
         sys.stderr.write(
             f"\n>>> DEV OTP ({purpose}) for {phone}: {code} "
             f"(expires in {settings.otp_ttl_seconds}s) <<<\n"

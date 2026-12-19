@@ -2,12 +2,14 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import type { OtpPurpose } from '../../api/auth'
 import { verifyWidgetOtp } from '../../api/auth'
 import { ApiError } from '../../api/http'
-import { toMsg91Identifier } from '../../lib/msg91Phone'
-import { OtpBoxes } from './OtpBoxes'
+import { maskPhoneForDisplay, toMsg91Identifier } from '../../lib/msg91Phone'
+import { OTP_DIGIT_COUNT } from './OtpBoxes'
+import { OtpStepPanel } from './OtpStepPanel'
 import {
   extractWidgetAccessToken,
   getMsg91TokenAuth,
   getMsg91WidgetId,
+  isMsg91WidgetConfigured,
   msg91ErrorMessage,
   msg91Log,
 } from './msg91/config'
@@ -20,6 +22,8 @@ import {
 import './Auth.css'
 
 const CAPTCHA_ID = 'msg91-captcha'
+/** MSG91 retry channel: SMS only */
+const MSG91_CHANNEL_SMS = '11'
 
 type Props = {
   phone: string
@@ -27,38 +31,28 @@ type Props = {
   onVerified: (setupToken: string) => void
 }
 
-function readOtpLength(): number {
-  try {
-    const data = window.getWidgetData?.()
-    if (data && typeof data === 'object') {
-      const o = data as Record<string, unknown>
-      const len = o.otp_length ?? o.otpLength ?? o.length
-      if (typeof len === 'number' && len >= 4 && len <= 9) return len
-      if (typeof len === 'string' && /^\d+$/.test(len)) return Number(len)
-    }
-  } catch {
-    /* ignore */
-  }
-  return 6
-}
-
 function readResendSeconds(): number {
   try {
     const data = window.getWidgetData?.()
     if (data && typeof data === 'object') {
       const o = data as Record<string, unknown>
-      const t = o.resend_timer ?? o.resendTimer ?? o.retry_time
+      const t =
+        o.resend_timer ??
+        o.resendTimer ??
+        o.retry_time ??
+        o.resend_after ??
+        o.resendAfter
       if (typeof t === 'number' && t > 0) return t
+      if (typeof t === 'string' && /^\d+$/.test(t)) return Number(t)
     }
   } catch {
     /* ignore */
   }
-  return 60
+  return 10
 }
 
 export function Msg91OtpStep({ phone, purpose, onVerified }: Props) {
   const [otp, setOtp] = useState('')
-  const [otpLength, setOtpLength] = useState(6)
   const [widgetLoading, setWidgetLoading] = useState(true)
   const [sending, setSending] = useState(false)
   const [verifying, setVerifying] = useState(false)
@@ -71,7 +65,24 @@ export function Msg91OtpStep({ phone, purpose, onVerified }: Props) {
   const sentRef = useRef(false)
   const identifierRef = useRef('')
 
+  const maskedPhone = maskPhoneForDisplay(phone)
+
   const clearError = () => setError(null)
+
+  const afterSendSuccess = useCallback((data: unknown) => {
+    msg91Log('OTP sent success', data)
+    setSending(false)
+    setCodeSent(true)
+    setInfo(`Enter the ${OTP_DIGIT_COUNT}-digit SMS code we sent.`)
+    setResendSeconds(readResendSeconds())
+  }, [])
+
+  const onSendFail = useCallback((fail: unknown) => {
+    msg91Log('OTP send failure', fail)
+    setSending(false)
+    sentRef.current = false
+    setError(msg91ErrorMessage(fail))
+  }, [])
 
   const sendCode = useCallback(() => {
     if (!isMsg91WidgetReady()) {
@@ -82,7 +93,7 @@ export function Msg91OtpStep({ phone, purpose, onVerified }: Props) {
     if (!isMsg91CaptchaSolved()) {
       sentRef.current = false
       setCaptchaPending(true)
-      setInfo('Complete the security check above. We will send the code automatically.')
+      setInfo(null)
       return
     }
     setCaptchaPending(false)
@@ -91,24 +102,40 @@ export function Msg91OtpStep({ phone, purpose, onVerified }: Props) {
     clearError()
     const id = identifierRef.current
     msg91Log('sendOtp →', id)
-    window.sendOtp!(
-      id,
-      (data) => {
-        msg91Log('sendOtp success', data)
-        setSending(false)
-        setCodeSent(true)
-        setInfo(`Code sent to ${phone}. Check your SMS.`)
-        setResendSeconds(readResendSeconds())
-        setOtpLength(readOtpLength())
-      },
-      (fail) => {
-        msg91Log('sendOtp failure', fail)
-        setSending(false)
-        sentRef.current = false
-        setError(msg91ErrorMessage(fail))
-      },
-    )
-  }, [phone])
+    window.sendOtp!(id, afterSendSuccess, onSendFail)
+  }, [afterSendSuccess, onSendFail])
+
+  const resendVia = useCallback(
+    (channel: string | null, label: string) => {
+      if (resendSeconds > 0 || sending) return
+      if (!isMsg91WidgetReady()) return
+      if (!isMsg91CaptchaSolved()) {
+        setError('Complete the security check first.')
+        return
+      }
+      setSending(true)
+      setExpired(false)
+      clearError()
+      setOtp('')
+      msg91Log('resend via', label, 'channel', channel)
+
+      if (!codeSent || !window.retryOtp) {
+        sentRef.current = true
+        sendCode()
+        return
+      }
+
+      window.retryOtp(
+        channel,
+        (data) => {
+          msg91Log('retryOtp success', data)
+          afterSendSuccess(data)
+        },
+        onSendFail,
+      )
+    },
+    [afterSendSuccess, codeSent, onSendFail, resendSeconds, sendCode, sending],
+  )
 
   useEffect(() => {
     let cancelled = false
@@ -117,6 +144,12 @@ export function Msg91OtpStep({ phone, purpose, onVerified }: Props) {
     setCodeSent(false)
     setInfo(null)
     setCaptchaPending(false)
+
+    if (!isMsg91WidgetConfigured()) {
+      setWidgetLoading(false)
+      setError('MSG91 is enabled but VITE_MSG91_WIDGET_ID or VITE_MSG91_TOKEN_AUTH is missing.')
+      return
+    }
 
     void (async () => {
       try {
@@ -127,19 +160,13 @@ export function Msg91OtpStep({ phone, purpose, onVerified }: Props) {
             captchaRenderId: CAPTCHA_ID,
           },
           onWidgetFailure: (err) => {
-            if (!cancelled) {
-              setError(msg91ErrorMessage(err))
-            }
+            if (!cancelled) setError(msg91ErrorMessage(err))
           },
         })
         if (cancelled) return
-        setOtpLength(readOtpLength())
         setWidgetLoading(false)
         if (isMsg91CaptchaRequired() && !isMsg91CaptchaSolved()) {
           setCaptchaPending(true)
-          setInfo(
-            'Complete the security check above (MSG91 captcha). Turn captcha off in the MSG91 widget settings for easier testing.',
-          )
         }
       } catch (e) {
         msg91Log('init failed', e)
@@ -160,20 +187,11 @@ export function Msg91OtpStep({ phone, purpose, onVerified }: Props) {
     const tick = () => {
       const needCaptcha = isMsg91CaptchaRequired() && !isMsg91CaptchaSolved()
       setCaptchaPending(needCaptcha)
-      if (needCaptcha) {
-        setInfo(
-          'Complete the security check above (MSG91 captcha). We send the code once it is done.',
-        )
-      } else if (!codeSent && !sending && !error) {
-        setInfo((prev) =>
-          prev?.includes('security check') ? 'Captcha done. Sending code…' : prev,
-        )
-      }
     }
     tick()
     const poll = window.setInterval(tick, 500)
     return () => window.clearInterval(poll)
-  }, [widgetLoading, codeSent, sending, error])
+  }, [widgetLoading])
 
   useEffect(() => {
     if (widgetLoading || sentRef.current) return
@@ -195,10 +213,7 @@ export function Msg91OtpStep({ phone, purpose, onVerified }: Props) {
   useEffect(() => {
     if (resendSeconds <= 0) return
     const t = window.setInterval(() => {
-      setResendSeconds((s) => {
-        if (s <= 1) return 0
-        return s - 1
-      })
+      setResendSeconds((s) => (s <= 1 ? 0 : s - 1))
     }, 1000)
     return () => window.clearInterval(t)
   }, [resendSeconds])
@@ -215,7 +230,7 @@ export function Msg91OtpStep({ phone, purpose, onVerified }: Props) {
     }
     setVerifying(true)
     clearError()
-    msg91Log('verifyOtp', { length: otp.length })
+    msg91Log('verifyOtp', { length: otp.length, purpose })
     window.verifyOtp(
       otp,
       (data) => {
@@ -225,22 +240,18 @@ export function Msg91OtpStep({ phone, purpose, onVerified }: Props) {
           if (!accessToken) {
             setVerifying(false)
             setError('Verification succeeded but no access token was returned.')
-            msg91Log('missing access token in verify response', data)
             return
           }
           try {
-            msg91Log('POST verify-widget-otp')
             const res = await verifyWidgetOtp(phone.trim(), purpose, accessToken)
             onVerified(res.setup_token)
           } catch (err) {
             setVerifying(false)
-            msg91Log('verify-widget-otp failed', err)
             setError(err instanceof ApiError ? err.message : 'Server verification failed.')
           }
         })()
       },
       (fail) => {
-        msg91Log('verifyOtp failure', fail)
         setVerifying(false)
         const msg = msg91ErrorMessage(fail)
         setError(msg)
@@ -249,65 +260,31 @@ export function Msg91OtpStep({ phone, purpose, onVerified }: Props) {
     )
   }
 
-  const onResend = () => {
-    if (resendSeconds > 0 || sending) return
-    setOtp('')
-    setCodeSent(false)
-    sentRef.current = false
-    sendCode()
-  }
-
   const busy = widgetLoading || sending || verifying
+  const resendDisabled = busy || resendSeconds > 0
 
   return (
-    <form className="auth-form" onSubmit={onVerify}>
-      <div id={CAPTCHA_ID} className="msg91-captcha" aria-label="Verification captcha" />
-      {widgetLoading ? (
-        <p className="auth-hint" role="status">
-          Loading verification…
-        </p>
-      ) : null}
-      {!widgetLoading && captchaPending ? (
-        <p className="auth-hint" role="status">
-          Waiting for security check — complete the captcha above to receive SMS.
-        </p>
-      ) : null}
-      {info && !error ? (
-        <p className="auth-hint" role="status">
-          {info}
-        </p>
-      ) : null}
-      {error ? (
-        <p className="auth-error" role="alert">
-          {error}
-        </p>
-      ) : null}
-      {expired ? (
-        <p className="auth-hint">This code may have expired. Request a new one below.</p>
-      ) : null}
-      <div className="auth-otp-section">
-        <p className="auth-field-title">Verification code</p>
-        <OtpBoxes value={otp} onChange={setOtp} disabled={busy} length={otpLength} />
-      </div>
-      <button
-        type="submit"
-        className="auth-btn auth-btn--primary"
-        disabled={busy || otp.trim().length < otpLength}
-      >
-        {verifying ? 'Verifying…' : 'Verify'}
-      </button>
-      <button
-        type="button"
-        className="auth-btn auth-btn--ghost"
-        disabled={busy || resendSeconds > 0}
-        onClick={onResend}
-      >
-        {sending
-          ? 'Sending…'
-          : resendSeconds > 0
-            ? `Resend code (${resendSeconds}s)`
-            : 'Resend code'}
-      </button>
-    </form>
+    <OtpStepPanel
+      maskedPhone={maskedPhone}
+      purpose={purpose}
+      otp={otp}
+      onOtpChange={setOtp}
+      busy={busy}
+      verifying={verifying}
+      sending={sending}
+      error={error}
+      info={info}
+      expired={expired}
+      resendSeconds={resendSeconds}
+      resendDisabled={resendDisabled}
+      onResend={() => resendVia(MSG91_CHANNEL_SMS, 'SMS')}
+      onSubmit={onVerify}
+      captcha={
+        <div id={CAPTCHA_ID} className="msg91-captcha" aria-label="Verification captcha" />
+      }
+      loadingHint={widgetLoading ? 'Loading verification…' : null}
+      captchaPending={captchaPending}
+      expiredHint="Code expired. Resend below (max 2 resends in MSG91 widget settings)."
+    />
   )
 }

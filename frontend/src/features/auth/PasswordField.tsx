@@ -11,6 +11,8 @@ type Props = {
   matchWith?: string
   /** Show tick on this row when passwords match (typically confirm row). */
   showMatchTick?: boolean
+  /** Distinct `name` per screen reduces browser autofill cross-leak between users. */
+  inputName?: string
 }
 
 function EyeOpenIcon() {
@@ -50,6 +52,7 @@ export function PasswordField({
   minLength = 8,
   matchWith,
   showMatchTick = false,
+  inputName,
 }: Props) {
   const id = useId()
   const [visible, setVisible] = useState(false)
@@ -75,6 +78,7 @@ export function PasswordField({
       <div className={wrapClass}>
         <input
           id={id}
+          name={inputName}
           className="auth-input auth-input--padded"
           type={visible ? 'text' : 'password'}
           autoComplete={autoComplete}

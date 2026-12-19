@@ -4,7 +4,7 @@ import { AuthProvider, useAuth } from './features/auth/AuthContext'
 import './App.css'
 
 function AppGate() {
-  const { accessToken, isReady, authRequired } = useAuth()
+  const { accessToken, isReady, authRequired, authFlowEpoch } = useAuth()
 
   if (!authRequired) {
     return <Drill />
@@ -15,7 +15,7 @@ function AppGate() {
   }
 
   if (!accessToken) {
-    return <AuthFlow />
+    return <AuthFlow key={authFlowEpoch} />
   }
 
   return <Drill />

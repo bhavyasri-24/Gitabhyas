@@ -13,6 +13,7 @@ class SendOtpRequest(BaseModel):
 class SendOtpResponse(BaseModel):
     ok: bool = True
     expires_in: int
+    resend_after: int = 10
 
 
 class VerifyOtpRequest(BaseModel):

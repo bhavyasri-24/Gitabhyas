@@ -4,9 +4,6 @@ import pytest
 
 from app.adapters.msg91_widget import verify_widget_access_token
 from app.core.exceptions import AuthError
-from app.services import auth_service
-
-
 def test_verify_widget_access_token_success():
     mock_response = MagicMock()
     mock_response.status_code = 200
