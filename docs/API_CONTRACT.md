@@ -26,8 +26,10 @@ See also: [`AUTH.md`](./AUTH.md) for flows and Redis keys.
 **Response 200:**
 
 ```json
-{ "ok": true, "otp": "local" }
+{ "ok": true, "env": "local", "otp": "local" }
 ```
+
+`env` is `local` or `production` (`APP_ENV`). Production boot also requires `DATABASE_URL`, `REDIS_URL`, long non-placeholder `JWT_SECRET` and `OTP_HMAC_PEPPER`, https-only `CORS_ORIGINS`, `AUTH_COOKIE_SECURE=true`, `CASHFREE_ENABLED=false`, `TRIAL_DURATION_MINUTES=0`, and `MSG91_OTP_ENABLED=true`.
 
 `otp` is `local` (Redis `/auth/send-otp`) or `msg91` (widget + `POST /auth/verify-widget-otp`). The API process exits on startup if `MSG91_OTP_ENABLED=true` and `MSG91_AUTHKEY` is empty.
 

@@ -12,6 +12,8 @@ class Settings(BaseSettings):
         populate_by_name=True,
     )
 
+    # local (default) skips production boot checks. Set production on Render only.
+    app_env: str = "local"
     database_url: str = ""
     redis_url: str = "redis://localhost:6379/0"
     jwt_secret: str = "dev-only-change-me"

@@ -10,4 +10,5 @@ def test_health() -> None:
     assert response.status_code == 200
     body = response.json()
     assert body["ok"] is True
+    assert body["env"] in ("local", "production")
     assert body["otp"] in ("local", "msg91")

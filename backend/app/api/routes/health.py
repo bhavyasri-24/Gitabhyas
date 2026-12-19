@@ -11,5 +11,6 @@ def health() -> dict[str, bool | str]:
     settings = get_settings()
     return {
         "ok": True,
+        "env": settings.app_env.strip().lower() or "local",
         "otp": otp_mode(msg91_otp_enabled=settings.msg91_otp_enabled),
     }

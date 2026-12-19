@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.router import api_router
 from app.config import get_settings
+from app.core.prod_env import require_production_env
 from app.core.sms_readiness import require_production_sms
 from app.telemetry.otel import init_telemetry
 
@@ -27,6 +28,18 @@ settings = get_settings()
 require_production_sms(
     msg91_otp_enabled=settings.msg91_otp_enabled,
     msg91_authkey=settings.msg91_authkey,
+)
+require_production_env(
+    app_env=settings.app_env,
+    database_url=settings.database_url,
+    redis_url=settings.redis_url,
+    jwt_secret=settings.jwt_secret,
+    otp_hmac_pepper=settings.otp_hmac_pepper,
+    cors_origins=settings.cors_origins,
+    auth_cookie_secure=settings.auth_cookie_secure,
+    cashfree_enabled=settings.cashfree_enabled,
+    trial_duration_minutes=settings.trial_duration_minutes,
+    msg91_otp_enabled=settings.msg91_otp_enabled,
 )
 origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
 
