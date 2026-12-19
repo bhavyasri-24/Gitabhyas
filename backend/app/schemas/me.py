@@ -13,6 +13,9 @@ class MePlanSchema(BaseModel):
 class MeTrialSchema(BaseModel):
     active: bool
     ends_at: datetime | None = None
+    eligible: bool = Field(
+        description="True when this account has never started a trial (one per phone).",
+    )
 
 
 class MeProfileSchema(BaseModel):

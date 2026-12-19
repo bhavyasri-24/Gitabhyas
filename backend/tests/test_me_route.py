@@ -17,7 +17,7 @@ def _sample_me(user_id: uuid.UUID) -> MeResponse:
         plan=MePlanSchema(id="FREE", name="Free"),
         max_chapter=5,
         features=[],
-        trial=MeTrialSchema(active=False, ends_at=None),
+        trial=MeTrialSchema(active=False, ends_at=None, eligible=True),
         confusion_teaser_percent=0,
         profile=MeProfileSchema(language="te"),
     )

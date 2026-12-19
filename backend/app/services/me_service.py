@@ -45,7 +45,11 @@ def build_me_response(
         plan=MePlanSchema(id=ent.plan_id, name=ent.plan_name),
         max_chapter=ent.max_chapter,
         features=list(ent.features),
-        trial=MeTrialSchema(active=ent.trial_active, ends_at=ent.trial_ends_at),
+        trial=MeTrialSchema(
+            active=ent.trial_active,
+            ends_at=ent.trial_ends_at,
+            eligible=user.trial_started_at is None,
+        ),
         confusion_teaser_percent=ent.confusion_teaser_pct,
         profile=profile_from_user(user),
     )

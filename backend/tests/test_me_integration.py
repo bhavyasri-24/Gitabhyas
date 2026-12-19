@@ -116,7 +116,7 @@ def test_me_service_trial_unions_features_on_free(monkeypatch) -> None:
     assert me is not None
     assert me.trial.active is True
     assert me.trial.ends_at == ends
-    assert me.features == ["UVACHA", "NUMBERING", "CONFUSION"]
+    assert me.features == ["UVACHA", "NUMBERING"]
     assert me.confusion_teaser_percent == 0
 
 

@@ -1,12 +1,43 @@
+import { useState } from 'react'
 import { upgradeCopy, type UpgradeReason } from '../../lib/practiceFilters'
+import { HARD_SLOKAS_UPCOMING } from '../../lib/featureFlags'
 
 type Props = {
   reason: UpgradeReason
   onClose: () => void
+  trialEligible?: boolean
+  onStartTrial?: () => Promise<void>
 }
 
-export function UpgradeSheet({ reason, onClose }: Props) {
+export function UpgradeSheet({
+  reason,
+  onClose,
+  trialEligible = false,
+  onStartTrial,
+}: Props) {
   const copy = upgradeCopy(reason)
+  const [starting, setStarting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const showTrialCta =
+    (reason === 'uvacha' || reason === 'numbering') &&
+    trialEligible &&
+    Boolean(onStartTrial)
+
+  const isConfusionUpcoming = reason === 'confusion' && HARD_SLOKAS_UPCOMING
+
+  const onTrialClick = () => {
+    if (!onStartTrial) return
+    setError(null)
+    setStarting(true)
+    void onStartTrial()
+      .then(() => onClose())
+      .catch((err: unknown) => {
+        const msg = err instanceof Error ? err.message : 'Could not start trial'
+        setError(msg)
+      })
+      .finally(() => setStarting(false))
+  }
 
   return (
     <div className="sheet-root" role="presentation">
@@ -20,10 +51,26 @@ export function UpgradeSheet({ reason, onClose }: Props) {
           {copy.title}
         </h2>
         <p className="upgrade-body">{copy.body}</p>
+        {error ? <p className="drill-error">{error}</p> : null}
         <div className="sheet-actions">
-          <a href="/plans" className="btn primary">
-            {copy.cta}
-          </a>
+          {isConfusionUpcoming ? (
+            <button type="button" className="btn primary" onClick={onClose}>
+              Got it
+            </button>
+          ) : showTrialCta ? (
+            <button
+              type="button"
+              className="btn primary"
+              disabled={starting}
+              onClick={onTrialClick}
+            >
+              {starting ? 'Starting…' : copy.cta}
+            </button>
+          ) : (
+            <a href="/plans" className="btn primary">
+              {copy.cta}
+            </a>
+          )}
           <button type="button" className="btn ghost sheet-ghost" onClick={onClose}>
             Continue with free practice
           </button>

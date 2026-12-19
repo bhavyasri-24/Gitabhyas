@@ -55,6 +55,9 @@ class Settings(BaseSettings):
     billing_checkout_rate_per_user_hour: int = 10
     billing_checkout_rate_per_ip_hour: int = 30
     billing_period_days: int = 30
+    trial_days: int = 3
+    # When > 0, overrides trial_days (local testing — e.g. 10 = ten-minute trial).
+    trial_duration_minutes: int = 0
 
 
 @lru_cache

@@ -8,6 +8,7 @@ export type MePlan = {
 export type MeTrial = {
   active: boolean
   ends_at: string | null
+  eligible: boolean
 }
 
 export type MeProfile = {

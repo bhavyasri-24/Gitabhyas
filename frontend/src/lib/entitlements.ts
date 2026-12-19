@@ -16,14 +16,14 @@ const KNOWN_FEATURES: ReadonlySet<GitaFeature> = new Set([
 export type Entitlements = {
   maxChapter: number
   features: ReadonlySet<GitaFeature>
-  trial: { active: boolean; endsAt: string | null }
+  trial: { active: boolean; endsAt: string | null; eligible: boolean }
 }
 
 /** Local / no-API mode (`VITE_API_URL` unset or `VITE_SKIP_AUTH`). */
 export const FREE_ENTITLEMENTS: Entitlements = {
   maxChapter: 5,
   features: new Set(),
-  trial: { active: false, endsAt: null },
+  trial: { active: false, endsAt: null, eligible: false },
 }
 
 export function entitlementsFromMe(me: MeResponse): Entitlements {
@@ -39,6 +39,7 @@ export function entitlementsFromMe(me: MeResponse): Entitlements {
     trial: {
       active: me.trial.active,
       endsAt: me.trial.ends_at,
+      eligible: me.trial.eligible,
     },
   }
 }

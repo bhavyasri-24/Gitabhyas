@@ -338,7 +338,7 @@ def get_order_status(
             cf = None
 
     if pull_reconcile and payment.status == STATUS_PENDING and cf and cf.order_status.upper() == "PAID":
-        apply_paid_order(db, order_id, cf.cf_payment_id)
+        apply_paid_order(db, order_id=order_id, cf_payment_id=cf.cf_payment_id)
         payment = payment_repo.get_by_gateway_order_id(db, order_id) or payment
     elif payment.status == STATUS_PENDING:
         _maybe_mark_expired(db, payment, cf)

@@ -10,9 +10,9 @@ from app.db.models.user import User
 from app.repositories import plan_repo, subscription_repo
 from app.repositories.subscription_repo import FREE_PLAN_ID
 
-# Trial unlocks exam modes on chapters 1–5 only (not ALL_CHAPTERS). See PROJECT_HANDOFF §1.9.
-TRIAL_FEATURE_IDS: frozenset[str] = frozenset({"UVACHA", "NUMBERING", "CONFUSION"})
-TRIAL_ORDER: tuple[str, ...] = ("UVACHA", "NUMBERING", "CONFUSION")
+# Trial unlocks exam modes on chapters 1–5 only (not ALL_CHAPTERS). CONFUSION = paid/upcoming.
+TRIAL_FEATURE_IDS: frozenset[str] = frozenset({"UVACHA", "NUMBERING"})
+TRIAL_ORDER: tuple[str, ...] = ("UVACHA", "NUMBERING")
 
 FREE_FALLBACK_NAME = "Free"
 FREE_FALLBACK_MAX_CHAPTER = 5

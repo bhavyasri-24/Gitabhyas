@@ -287,7 +287,15 @@ _TBD_
 
 ### `POST /api/trial/start`
 
-_TBD_
+**Auth:** Bearer token
+
+**Body:** `{}`
+
+**Response 200:** same shape as `GET /api/me` after trial is started (`trial.active: true`, `features` includes `UVACHA`, `NUMBERING`).
+
+**Errors:** `409` `trial_already_used` (account already consumed its one trial); `409` `trial_already_active`.
+
+**Clock:** `trial_ends_at = now + TRIAL_DAYS` (default 3). For local testing set `TRIAL_DURATION_MINUTES` on the API (e.g. `10`) — overrides days until unset or `0`.
 
 ---
 

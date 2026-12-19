@@ -31,12 +31,12 @@ def test_trial_status_inactive_after_ends_at() -> None:
 
 def test_merge_plan_and_trial_features_unions_trial_bundle() -> None:
     merged = svc.merge_plan_and_trial_features(["ALL_CHAPTERS"], trial_active=True)
-    assert merged == ("ALL_CHAPTERS", "UVACHA", "NUMBERING", "CONFUSION")
+    assert merged == ("ALL_CHAPTERS", "UVACHA", "NUMBERING")
 
 
 def test_merge_plan_and_trial_only_adds_trial_modes_on_free() -> None:
     merged = svc.merge_plan_and_trial_features([], trial_active=True)
-    assert merged == ("UVACHA", "NUMBERING", "CONFUSION")
+    assert merged == ("UVACHA", "NUMBERING")
 
 
 def test_merge_no_duplicates_when_plan_already_has_pro_features() -> None:
