@@ -14,7 +14,7 @@ from app.core.exceptions import (
     SetupTokenInvalidError,
 )
 from app.core.phone import normalize_phone, phone_digits_key
-from app.core.security import hash_password, verify_password
+from app.core.security import hash_password
 from app.repositories import subscription_repo, user_repo
 
 AuthStatus = str  # needs_signup | needs_onboarding | needs_login
