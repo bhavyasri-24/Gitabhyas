@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import logging
 import uuid
 
 from sqlalchemy.orm import Session
@@ -18,9 +17,20 @@ from app.core.phone import normalize_phone, phone_digits_key
 from app.core.security import hash_password, verify_password
 from app.repositories import subscription_repo, user_repo
 
-logger = logging.getLogger("gitabhyas.auth")
-
 AuthStatus = str  # needs_signup | needs_onboarding | needs_login
+
+
+def _assert_otp_purpose_allowed(db: Session, *, phone: str, purpose: OtpPurpose) -> None:
+    """Same rules for send-otp, verify-otp, and verify-widget-otp."""
+    user = user_repo.get_by_phone(db, phone)
+    if purpose == "signup":
+        if user and user.password_set_at is not None:
+            raise AuthError("Account exists. Log in with your password.", code="account_exists")
+    elif purpose == "reset":
+        if not user or user.phone_verified_at is None:
+            raise AuthError("No verified account for this number.", code="account_not_found")
+    else:
+        raise AuthError("Invalid purpose.", code="invalid_purpose")
 
 
 def resolve_auth_status(db: Session, phone: str) -> AuthStatus:
@@ -38,19 +48,13 @@ def send_otp(
     raw_phone: str,
     purpose: OtpPurpose,
     ip: str | None,
-) -> int:
+) -> tuple[int, int]:
+    from app.config import get_settings
+
+    settings = get_settings()
     phone = normalize_phone(raw_phone)
     phone_key = phone_digits_key(phone)
-    user = user_repo.get_by_phone(db, phone)
-
-    if purpose == "signup":
-        if user and user.password_set_at is not None:
-            raise AuthError("Account exists. Log in with your password.", code="account_exists")
-    elif purpose == "reset":
-        if not user or user.phone_verified_at is None:
-            raise AuthError("No verified account for this number.", code="account_not_found")
-    else:
-        raise AuthError("Invalid purpose.", code="invalid_purpose")
+    _assert_otp_purpose_allowed(db, phone=phone, purpose=purpose)
 
     allowed, msg = redis_adapter.check_send_otp_allowed(phone_key=phone_key, ip=ip or "")
     if not allowed:
@@ -58,12 +62,15 @@ def send_otp(
 
     code = generate_otp_code()
     redis_adapter.store_otp(purpose=purpose, phone_key=phone_key, code=code)
-    redis_adapter.set_send_cooldown(phone_key)
+    resend_after = (
+        60
+        if settings.msg91_otp_enabled
+        else settings.otp_resend_cooldown_seconds
+    )
+    redis_adapter.set_send_cooldown(phone_key, resend_after)
     send_otp_sms(phone=phone, code=code, purpose=purpose)
 
-    from app.config import get_settings
-
-    return get_settings().otp_ttl_seconds
+    return settings.otp_ttl_seconds, resend_after
 
 
 def _finalize_phone_verification(
@@ -96,6 +103,7 @@ def verify_widget_otp(
 ) -> tuple[uuid.UUID, str]:
     msg91_widget.verify_widget_access_token(access_token)
     phone = normalize_phone(raw_phone)
+    _assert_otp_purpose_allowed(db, phone=phone, purpose=purpose)
     return _finalize_phone_verification(db, phone=phone, purpose=purpose)
 
 
@@ -112,6 +120,7 @@ def verify_otp(
     if not redis_adapter.verify_and_consume_otp(purpose=purpose, phone_key=phone_key, code=code):
         raise OtpInvalidError()
 
+    _assert_otp_purpose_allowed(db, phone=phone, purpose=purpose)
     return _finalize_phone_verification(db, phone=phone, purpose=purpose)
 
 

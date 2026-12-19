@@ -39,7 +39,7 @@ def _set_refresh_cookie(response: Response, refresh_token: str) -> None:
         key=settings.refresh_cookie_name,
         value=refresh_token,
         httponly=True,
-        secure=False,
+        secure=settings.auth_cookie_secure,
         samesite="lax",
         max_age=settings.jwt_refresh_ttl_seconds,
         path="/auth",
