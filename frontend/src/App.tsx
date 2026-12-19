@@ -1,5 +1,6 @@
 import { BillingReturn } from './features/billing/BillingReturn'
 import { PlansPage } from './features/billing/PlansPage'
+import { ProfilePage } from './features/profile/ProfilePage'
 import { Drill } from './features/drill/Drill'
 import { AuthFlow } from './features/auth/AuthFlow'
 import { AuthProvider, useAuth } from './features/auth/AuthContext'
@@ -14,6 +15,9 @@ function AppGate() {
   }
   if (path === '/plans') {
     return <PlansPage />
+  }
+  if (path === '/profile') {
+    return <ProfilePage />
   }
 
   if (!authRequired) {

@@ -35,6 +35,23 @@
   gap: 0.5rem;
 }
 
+.app-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.app-bar-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--olive-deep);
+  text-decoration: none;
+  border: 1px solid var(--filter-selected-border);
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+}
+
 .app-bar-title {
   font-family: var(--font-display);
   font-weight: 700;

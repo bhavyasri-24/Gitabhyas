@@ -278,9 +278,14 @@ export function Drill() {
       <header className="app-bar app-bar--split">
         <span className="app-bar-title">Gitabhyas</span>
         {showLogout ? (
-          <button type="button" className="app-bar-logout" onClick={() => void signOut()}>
-            Log out
-          </button>
+          <div className="app-bar-actions">
+            <a href="/profile" className="app-bar-link">
+              Profile
+            </a>
+            <button type="button" className="app-bar-logout" onClick={() => void signOut()}>
+              Log out
+            </button>
+          </div>
         ) : null}
       </header>
 
