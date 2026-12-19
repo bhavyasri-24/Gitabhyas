@@ -10,6 +10,8 @@ import pytest
 
 from app.adapters import redis as redis_adapter
 from app.adapters.redis import get_redis_client
+from app.api import deps
+from app.main import app
 
 
 @pytest.fixture
@@ -30,3 +32,18 @@ def mock_db() -> Any:
     db.refresh = MagicMock()
     db.flush = MagicMock()
     return db
+
+
+def _override_get_db() -> Generator[Any, None, None]:
+    from unittest.mock import MagicMock
+
+    db = MagicMock()
+    yield db
+
+
+@pytest.fixture(autouse=True)
+def _provide_mock_db_for_routes() -> Generator[None, None, None]:
+    """CI has no DATABASE_URL; HTTP tests must not open a real Postgres session."""
+    app.dependency_overrides[deps.get_db] = _override_get_db
+    yield
+    app.dependency_overrides.pop(deps.get_db, None)
