@@ -283,7 +283,33 @@ Sets `users.password_hash`, merges `metadata` (`name`, `dob`, `state`). One acti
 
 ### `PATCH /api/me/profile`
 
-_TBD_
+**Auth:** `Authorization: Bearer <access_token>`
+
+Partial update of the signed-in user’s profile. Only fields present in the JSON body are merged into `users.metadata`; omitted keys are left unchanged. Empty strings are stored as cleared/null-like values after trim.
+
+**Body** (all fields optional):
+
+```json
+{
+  "name": "Ada",
+  "dob": "1990-01-15",
+  "city": "Telangana",
+  "language": "te"
+}
+```
+
+| Field | Notes |
+|-------|--------|
+| `name` | max 120 chars |
+| `dob` | ISO date string, max 32 chars |
+| `city` | max 80 chars; also sets `metadata.state` to the same value (onboarding parity) |
+| `language` | locale code (e.g. `te`); updates `metadata.language` and `users.display_locale` |
+
+**Response 200:** same JSON shape as `GET /api/me` (entitlements unchanged except `profile` / `display_locale` reflect the update).
+
+**Response 401:** missing/invalid token, revoked session, or user not found.
+
+**Response 422:** validation error (field too long, invalid JSON body).
 
 ### `POST /api/trial/start`
 

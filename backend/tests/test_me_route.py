@@ -52,3 +52,58 @@ def test_get_me_returns_payload(monkeypatch) -> None:
     assert body["max_chapter"] == 5
     assert body["features"] == []
     assert body["trial"]["active"] is False
+
+
+def test_patch_me_profile_requires_bearer() -> None:
+    response = client.patch("/api/me/profile", json={"name": "Ada"})
+    assert response.status_code == 401
+
+
+def test_patch_me_profile_returns_payload(monkeypatch) -> None:
+    user_id = uuid.uuid4()
+    expected = _sample_me(user_id)
+    expected.profile.name = "Ada"
+    expected.profile.city = "Telangana"
+
+    app.dependency_overrides[deps.get_current_user_id] = lambda: user_id
+
+    def fake_patch(_db, uid: uuid.UUID, body):
+        assert uid == user_id
+        assert body.name == "Ada"
+        return expected
+
+    monkeypatch.setattr("app.services.me_service.patch_profile", fake_patch)
+
+    try:
+        response = client.patch(
+            "/api/me/profile",
+            headers={"Authorization": "Bearer test-token"},
+            json={"name": "Ada", "city": "Telangana"},
+        )
+    finally:
+        app.dependency_overrides.clear()
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["profile"]["name"] == "Ada"
+    assert body["profile"]["city"] == "Telangana"
+
+
+def test_patch_me_profile_user_not_found(monkeypatch) -> None:
+    user_id = uuid.uuid4()
+    app.dependency_overrides[deps.get_current_user_id] = lambda: user_id
+    monkeypatch.setattr(
+        "app.services.me_service.patch_profile",
+        lambda _db, _uid, _body: None,
+    )
+
+    try:
+        response = client.patch(
+            "/api/me/profile",
+            headers={"Authorization": "Bearer test-token"},
+            json={"name": "Ada"},
+        )
+    finally:
+        app.dependency_overrides.clear()
+
+    assert response.status_code == 401
