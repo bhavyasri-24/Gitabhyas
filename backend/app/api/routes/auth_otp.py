@@ -12,7 +12,10 @@ from app.schemas.auth import (
     SendOtpResponse,
     VerifyOtpRequest,
     VerifyOtpResponse,
+    VerifyWidgetOtpRequest,
+    VerifyWidgetOtpResponse,
 )
+from app.config import get_settings
 from app.services import auth_service
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -43,8 +46,15 @@ def send_otp(
     request: Request,
     db: Session = Depends(get_db),
 ) -> SendOtpResponse:
+    if get_settings().msg91_otp_enabled:
+        raise http_error_from_auth(
+            AuthError(
+                "Local send-otp is disabled when MSG91 OTP is enabled.",
+                code="local_otp_disabled",
+            )
+        )
     try:
-        expires = auth_service.send_otp(
+        expires, resend_after = auth_service.send_otp(
             db,
             raw_phone=body.phone,
             purpose=body.purpose,
@@ -54,11 +64,45 @@ def send_otp(
         raise http_error_from_auth(exc) from exc
     except ValueError as exc:
         raise http_error_from_auth(AuthError(str(exc), code="invalid_phone")) from exc
-    return SendOtpResponse(expires_in=expires)
+    return SendOtpResponse(expires_in=expires, resend_after=resend_after)
+
+
+@router.post("/verify-widget-otp", response_model=VerifyWidgetOtpResponse)
+def verify_widget_otp(
+    body: VerifyWidgetOtpRequest,
+    db: Session = Depends(get_db),
+) -> VerifyWidgetOtpResponse:
+    """Verify MSG91 widget access token, then issue setup_token (same as verify-otp)."""
+    if not get_settings().msg91_otp_enabled:
+        raise http_error_from_auth(
+            AuthError(
+                "MSG91 OTP is disabled on this server. Use local /auth/verify-otp.",
+                code="msg91_disabled",
+            )
+        )
+    try:
+        user_id, setup_token = auth_service.verify_widget_otp(
+            db,
+            raw_phone=body.phone,
+            purpose=body.purpose,
+            access_token=body.access_token,
+        )
+    except AuthError as exc:
+        raise http_error_from_auth(exc) from exc
+    except ValueError as exc:
+        raise http_error_from_auth(AuthError(str(exc), code="invalid_phone")) from exc
+    return VerifyWidgetOtpResponse(setup_token=setup_token, user_id=str(user_id))
 
 
 @router.post("/verify-otp", response_model=VerifyOtpResponse)
 def verify_otp(body: VerifyOtpRequest, db: Session = Depends(get_db)) -> VerifyOtpResponse:
+    if get_settings().msg91_otp_enabled:
+        raise http_error_from_auth(
+            AuthError(
+                "Local verify-otp is disabled when MSG91 OTP is enabled.",
+                code="local_otp_disabled",
+            )
+        )
     try:
         user_id, setup_token = auth_service.verify_otp(
             db,

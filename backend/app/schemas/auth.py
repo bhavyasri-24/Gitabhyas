@@ -13,6 +13,7 @@ class SendOtpRequest(BaseModel):
 class SendOtpResponse(BaseModel):
     ok: bool = True
     expires_in: int
+    resend_after: int = 10
 
 
 class VerifyOtpRequest(BaseModel):
@@ -22,6 +23,18 @@ class VerifyOtpRequest(BaseModel):
 
 
 class VerifyOtpResponse(BaseModel):
+    ok: bool = True
+    setup_token: str
+    user_id: str
+
+
+class VerifyWidgetOtpRequest(BaseModel):
+    phone: str
+    purpose: OtpPurposeSchema
+    access_token: str = Field(min_length=10)
+
+
+class VerifyWidgetOtpResponse(BaseModel):
     ok: bool = True
     setup_token: str
     user_id: str

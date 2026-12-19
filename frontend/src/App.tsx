@@ -6,7 +6,7 @@ import { AuthProvider, useAuth } from './features/auth/AuthContext'
 import './App.css'
 
 function AppGate() {
-  const { accessToken, isReady, authRequired } = useAuth()
+  const { accessToken, isReady, authRequired, authFlowEpoch } = useAuth()
   const path = window.location.pathname
 
   if (path === '/billing/return' || path.startsWith('/billing/return')) {
@@ -25,7 +25,7 @@ function AppGate() {
   }
 
   if (!accessToken) {
-    return <AuthFlow />
+    return <AuthFlow key={authFlowEpoch} />
   }
 
   return <Drill />

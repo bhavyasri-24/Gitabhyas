@@ -66,12 +66,26 @@ See also: [`AUTH.md`](./AUTH.md) for flows and Redis keys.
 **Response 200:**
 
 ```json
-{ "ok": true, "expires_in": 300 }
+{ "ok": true, "expires_in": 300, "resend_after": 10 }
 ```
 
 **Errors:** `429` rate limit · `409` account exists (signup when password already set) · `404` (reset, no verified user).
 
-Dev: OTP logged when `SMS_DRY_RUN=true`.
+Used by **local OTP UI** when `VITE_MSG91_OTP_ENABLED=false`. See [`SMS_AND_OTP.md`](./SMS_AND_OTP.md). Dev: OTP logged when `SMS_DRY_RUN=true`. Real SMS: `SMS_DRY_RUN=false` + `SMS_PROVIDER`; send failure → **503**.
+
+---
+
+### `POST /auth/verify-widget-otp`
+
+After MSG91 Login with OTP widget: client sends the widget **access token** (not the 6-digit OTP).
+
+**Body:** `{ "phone": "+91…", "purpose": "signup" | "reset", "access_token": "<from widget verifyOtp>" }`
+
+**Response 200:** Same as `verify-otp` (`setup_token`, `user_id`). Server calls MSG91 `verifyAccessToken` with `MSG91_AUTHKEY` first.
+
+**Requires:** `MSG91_OTP_ENABLED=true` on server and `VITE_MSG91_OTP_ENABLED=true` on client. Details: [`SMS_AND_OTP.md`](./SMS_AND_OTP.md).
+
+**Response 401:** Widget disabled, token invalid/expired, or MSG91 reject.
 
 ---
 

@@ -30,3 +30,8 @@ class LoginFailedError(AuthError):
 class LoginRateLimitedError(AuthError):
     def __init__(self, message: str = "Too many login attempts. Try again later.") -> None:
         super().__init__(message, code="login_rate_limited")
+
+
+class SmsDeliveryError(AuthError):
+    def __init__(self, message: str = "Could not send SMS. Try again shortly.") -> None:
+        super().__init__(message, code="sms_failed")

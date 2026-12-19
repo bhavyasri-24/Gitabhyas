@@ -57,7 +57,7 @@ def _setup_key(token: str) -> str:
 def check_send_otp_allowed(*, phone_key: str, ip: str) -> tuple[bool, str | None]:
     r = get_redis_client()
     if r.exists(_send_cooldown_key(phone_key)):
-        return False, "Wait a minute before requesting another code."
+        return False, "Wait a few seconds before requesting another code."
     if _incr_with_ttl(_rate_send_phone_key(phone_key), 3600) > 5:
         return False, "Too many codes for this number. Try again later."
     if ip and _incr_with_ttl(_rate_send_ip_key(ip), 3600) > 20:

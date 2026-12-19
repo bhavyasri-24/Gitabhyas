@@ -16,7 +16,7 @@ export async function fetchAuthStatus(phone: string) {
 }
 
 export async function sendOtp(phone: string, purpose: OtpPurpose) {
-  return apiFetch<{ ok: boolean; expires_in: number }>('/auth/send-otp', {
+  return apiFetch<{ ok: boolean; expires_in: number; resend_after: number }>('/auth/send-otp', {
     method: 'POST',
     body: JSON.stringify({ phone, purpose }),
   })
@@ -26,6 +26,14 @@ export async function verifyOtp(phone: string, purpose: OtpPurpose, code: string
   return apiFetch<{ setup_token: string; user_id: string }>('/auth/verify-otp', {
     method: 'POST',
     body: JSON.stringify({ phone, purpose, code }),
+  })
+}
+
+/** After MSG91 widget verifyOtp + server verifyAccessToken on our API. */
+export async function verifyWidgetOtp(phone: string, purpose: OtpPurpose, accessToken: string) {
+  return apiFetch<{ setup_token: string; user_id: string }>('/auth/verify-widget-otp', {
+    method: 'POST',
+    body: JSON.stringify({ phone, purpose, access_token: accessToken }),
   })
 }
 
