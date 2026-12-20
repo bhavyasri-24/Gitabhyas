@@ -132,7 +132,7 @@ Phone → React on Render (gitabhyas-web) + verse.json (static)
 | CD | **Render** — auto-build & deploy **web + API** on **`main`** — see [`DEPLOY_CI.md`](./DEPLOY_CI.md) |
 | Deploy policy | **Production only**; validate on PR CI + local before merge |
 | Confusion import | `tools/confusion_import/` — offline PDF/CSV → `confusion_rows` |
-| Branching | `slice/<name>`; small PRs; one vertical owner per week |
+| Branching | `feature/<name>`; see [`ORCHESTRATION.md`](./ORCHESTRATION.md) |
 
 ---
 
@@ -140,6 +140,7 @@ Phone → React on Render (gitabhyas-web) + verse.json (static)
 
 | File | Contents |
 |------|----------|
+| [`ORCHESTRATION.md`](./ORCHESTRATION.md) | Team hub — waves, Cursor prompts, status |
 | [`PROJECT_HANDOFF.md`](./PROJECT_HANDOFF.md) | Product, schema summary, API sketch |
 | [`TWO_PERSON_PHASE_PLAN.md`](./TWO_PERSON_PHASE_PLAN.md) | Vertical slices, S0–S4, phases 0–6 |
 | [`TECH_STACK.md`](./TECH_STACK.md) | This file — stack, deploy, observability |
@@ -205,7 +206,7 @@ JWT_SECRET=...
 SMS_DRY_RUN=true
 OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
 OTEL_SERVICE_NAME=gitabhyas-api
-CASHFREE_*=...   # when billing slice starts
+CASHFREE_*=...   # see docs/BILLING.md (checkout + webhook implemented)
 ```
 
 ---

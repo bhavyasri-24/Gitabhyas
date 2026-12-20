@@ -237,6 +237,9 @@ Uses `backend` models/repos, **not** HTTP. Source PDFs live in repo `data/`; exp
 
 ```text
 docs/
+├── ORCHESTRATION.md                  # team hub — start here for agents
+├── ORCHESTRATION_WORK_SPLIT.md
+├── ORCHESTRATION_STATUS.md
 ├── PROJECT_HANDOFF.md
 ├── TECH_STACK.md
 ├── FOLDER_STRUCTURE.md               # this file

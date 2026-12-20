@@ -1,0 +1,15 @@
+# Local infra for Gitabhyas dev. Run API (backend/) and web (frontend/) on the host.
+# Usage: docker compose up -d
+#        REDIS_URL=redis://localhost:6379/0  (default in backend/.env.example)
+
+services:
+  valkey:
+    image: valkey/valkey:8-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5

@@ -18,10 +18,18 @@ export const UVACHA_SPEAKER_OPTIONS: { id: UvachaSpeaker; label: string }[] = [
 
 export function withEffectiveSpeakers(verses: ParsedVerse[]): ParsedVerse[] {
   let current: UvachaSpeaker | null = null
+  let currentUvacha: string | null = null
   return verses.map((v) => {
     if (v.speakerAtHeading != null) {
       current = v.speakerAtHeading
+      currentUvacha = v.uvacha?.trim() || null
+    } else if (v.uvacha?.trim()) {
+      currentUvacha = v.uvacha.trim()
     }
-    return { ...v, effectiveSpeaker: current }
+    return {
+      ...v,
+      effectiveSpeaker: current,
+      sectionUvacha: currentUvacha,
+    }
   })
 }

@@ -13,6 +13,8 @@
 3. Assign **Person A** and **Person B** to vertical checkpoints (no overlapping 🔒 files within a week).
 4. Shared learning (**S0–S4**) — pair **locally**; production deploy on Render after **`main`** merge — see [`DEPLOY_CI.md`](./DEPLOY_CI.md).
 
+**Live implementation status (code vs handoff):** [`ORCHESTRATION_STATUS.md`](./ORCHESTRATION_STATUS.md). **API JSON in use:** [`API_CONTRACT.md`](./API_CONTRACT.md) (auth, `GET /api/me`, billing). Billing setup: [`BILLING.md`](./BILLING.md).
+
 ---
 
 ## 1. Product (entire description)
@@ -271,7 +273,7 @@ gitabhyas/
 └── README.md
 ```
 
-**Git:** feature branches `slice/<name>`; small PRs; avoid both editing same files in one PR. API ownership is **by file** under `backend/app/api/routes/` (e.g. `auth_otp.py` vs `auth_sessions.py`).
+**Git:** branches `feature/<name>`; small PRs; avoid both editing same files in one PR. Team orchestration: [`ORCHESTRATION.md`](./ORCHESTRATION.md).
 
 ---
 
@@ -350,7 +352,7 @@ Working product name: **Gita Recite**. Alternatives: Gita Abhyas, Patha / Gita P
 ## 12. Cursor agent prompt (paste for new chat)
 
 ```text
-Read docs/PROJECT_HANDOFF.md, docs/FOLDER_STRUCTURE.md, docs/TWO_PERSON_PHASE_PLAN.md, docs/DEPLOY_CI.md, docs/er-diagram.md.
+Read docs/ORCHESTRATION.md, docs/ORCHESTRATION_WORK_SPLIT.md, docs/PROJECT_HANDOFF.md, docs/FOLDER_STRUCTURE.md, docs/DEPLOY_CI.md, docs/er-diagram.md.
 We are building Gita Recite (repo gitabhyas): React (frontend/) + Python FastAPI (backend/) +
 Supabase Postgres (DB only) + Redis OTP + Cashfree + OpenTelemetry.
 CI: GitHub Actions on PR. CD: Render on main.
@@ -371,6 +373,9 @@ Do not edit their 🔒 paths. Follow PRD Ask/Show/plans/trial rules.
 | `FOLDER_STRUCTURE.md` | Path source of truth (`frontend/`, `backend/` layers) |
 | `DEPLOY_CI.md` | CI = GitHub Actions (PR tests); CD = Render (`main`) |
 | `DEVELOPER_SETUP.md` | Node 20+, Python 3.12.8, local setup |
+| `ORCHESTRATION.md` | Team hub — waves, status, Cursor prompts |
+| `ORCHESTRATION_WORK_SPLIT.md` | Parallel work + file locks |
+| `ORCHESTRATION_STATUS.md` | Living checklist |
 | `TWO_PERSON_PHASE_PLAN.md` | Per-phase Person A + B task lists |
 | `er-diagram.md` | ER Mermaid |
 | `API_CONTRACT.md` | Live API JSON shapes |

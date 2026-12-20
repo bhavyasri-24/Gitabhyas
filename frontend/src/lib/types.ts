@@ -43,7 +43,11 @@ export type ParsedVerse = {
   pada2: string
   speakerAtHeading?: UvachaSpeaker | null
   effectiveSpeaker?: UvachaSpeaker | null
+  /** Uvacha heading for this speaker block (from nearest earlier śloka with uvacha). */
+  sectionUvacha?: string | null
 }
+
+export type AskStyle = 'default' | 'uvacha' | 'number'
 
 export type AskRound = {
   verse: ParsedVerse
@@ -51,4 +55,7 @@ export type AskRound = {
   askText: string
   wordCount: number
   maxWords: number
+  askStyle: AskStyle
+  /** Uvacha line only (askStyle `uvacha`); pada words live in `askText`. */
+  uvachaLine?: string | null
 }

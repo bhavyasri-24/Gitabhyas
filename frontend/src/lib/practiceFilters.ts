@@ -27,10 +27,10 @@ export const FILTER_DESCRIPTIONS = {
   chaptersLocked: 'Chapters 6–18 need an upgrade. Tap a locked number to learn more.',
   pada: 'First half of the verse (Pada 1), second half (Pada 2), or both.',
   uvachas:
-    'Limit cards to verses from a speaker’s section. All means every uvacha.',
+    'All = all ślokas (uvacha headings get uvacha + 1 word; others 2 words). Pick speakers = only those speakers’ uvacha-opening ślokas.',
   askByNumber:
-    'Ask shows chapter and verse number (e.g. 2.47) instead of a word hint.',
-  confusionOnly: 'Only verses on your hard / confusion list (when available).',
+    'Ask shows chapter.verse only. All speakers = every śloka; specific speakers = numbered uvacha-heading ślokas only.',
+  confusionOnly: 'Hard śloka list — coming soon.',
 } as const
 
 export function allowedChapterNumbers(maxChapter: number): number[] {
@@ -66,7 +66,12 @@ export function applyPracticeFilters(
 
   if (filters.uvachas.length > 0 && hasFeature(ent, 'UVACHA')) {
     const set = new Set(filters.uvachas)
-    pool = pool.filter((v) => v.effectiveSpeaker && set.has(v.effectiveSpeaker))
+    pool = pool.filter(
+      (v) =>
+        v.effectiveSpeaker &&
+        set.has(v.effectiveSpeaker) &&
+        Boolean(v.uvacha?.trim()),
+    )
   }
 
   if (filters.confusionOnly && hasFeature(ent, 'CONFUSION')) {
@@ -75,7 +80,29 @@ export function applyPracticeFilters(
     }
   }
 
+  if (
+    filters.askByNumber &&
+    hasFeature(ent, 'NUMBERING') &&
+    filters.uvachas.length > 0 &&
+    hasFeature(ent, 'UVACHA')
+  ) {
+    pool = pool.filter((v) => Boolean(v.uvacha?.trim()))
+  }
+
   return pool
+}
+
+/** Number + uvacha speakers: ask by śloka ref, deck = uvacha-heading verses only. */
+export function isUvachaNumberingMode(
+  filters: PracticeFilters,
+  ent: Entitlements,
+): boolean {
+  return (
+    filters.askByNumber &&
+    hasFeature(ent, 'NUMBERING') &&
+    filters.uvachas.length > 0 &&
+    hasFeature(ent, 'UVACHA')
+  )
 }
 
 export function effectivePadaSlots(padas: PadaSlot[]): PadaSlot[] {
@@ -172,20 +199,20 @@ export function upgradeCopy(reason: UpgradeReason): {
     case 'uvacha':
       return {
         title: 'Practice by speaker',
-        body: 'Filter by Dhritarashtra, Sanjaya, Arjuna, or Bhagavan with Pro — or try it free for 3 days.',
-        cta: 'Start trial',
+        body: 'Filter by Dhritarashtra, Sanjaya, Arjuna, or Bhagavan. Start a free 3-day trial (chapters 1–5) or subscribe to Pro.',
+        cta: 'Start 3-day trial',
       }
     case 'numbering':
       return {
         title: 'Ask by śloka number',
-        body: 'Get hints as chapter.verse numbers (exam style). Included in Pro and the 3-day trial.',
-        cta: 'Start trial',
+        body: 'Get hints as chapter.verse numbers (exam style). Try free for 3 days or unlock with Pro.',
+        cta: 'Start 3-day trial',
       }
     case 'confusion':
       return {
         title: 'Hard ślokas',
-        body: 'Focus on your confusion list. Full list on the Confusion plan; trial includes hard ślokas in chapters 1–5.',
-        cta: 'Start trial',
+        body: 'Focused practice on your hardest ślokas. Coming soon on the Confusion plan.',
+        cta: 'View plans',
       }
     default:
       return {

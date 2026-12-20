@@ -160,6 +160,102 @@ Leave this terminal running.
 
 ---
 
+## 2.4 Supabase `DATABASE_URL` (fix `ENOTFOUND db.*.supabase.co`)
+
+**Symptom:** `getaddrinfo ENOTFOUND db.<project-ref>.supabase.co` (Node, IDE, or psycopg2).
+
+**Cause:** The **Direct connection** host is often **IPv6-only**. Some Windows networks or tools cannot resolve or reach it.
+
+**Fix:**
+
+1. [Supabase Dashboard](https://supabase.com/dashboard) → your project → **Project Settings** → **Database**.
+2. If the project is **Paused**, click **Restore** (free tier).
+3. Under **Connection string**, choose **URI** and **Session pooler** (or **Transaction pooler**), **not** “Direct connection”.
+4. Copy the URI. It should look like:
+   `postgresql://postgres.<project-ref>:<PASSWORD>@aws-0-<region>.pooler.supabase.com:5432/postgres`
+5. In `backend/.env`, set **SQLAlchemy** driver (Windows-friendly):
+
+```env
+DATABASE_URL=postgresql+psycopg2://postgres.<project-ref>:<PASSWORD>@aws-0-<region>.pooler.supabase.com:5432/postgres
+```
+
+(Replace `postgresql://` with `postgresql+psycopg2://`; URL-encode special characters in the password.)
+
+**Quick test:**
+
+```powershell
+cd backend
+uv run alembic current
+```
+
+Auth routes need a working DB **and** `REDIS_URL` (local Redis or Upstash).
+
+---
+
+## 2.5 Redis via Docker (OTP / `send-otp`)
+
+**Symptom:** `ConnectionRefusedError` or `Error 10061 connecting to localhost:6379` when calling `/auth/send-otp`.
+
+**What:** Start **Valkey** (Redis-compatible) from the repo root.
+
+**Prerequisites:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running on Windows.
+
+**Commands** (repo root, not `backend/`):
+
+```powershell
+cd <path-to-repo-root>
+docker compose up -d
+docker compose ps
+```
+
+You should see `valkey` **healthy** and port `6379` published.
+
+**Env** (already the default):
+
+```env
+REDIS_URL=redis://localhost:6379/0
+```
+
+Restart the API, then try **Send OTP** again. Check Uvicorn logs for `SMS_DRY_RUN otp`.
+
+**Stop Redis when done:**
+
+```powershell
+docker compose down
+```
+
+**Alternative:** Upstash free tier — paste `rediss://…` into `REDIS_URL` (no Docker).
+
+---
+
+## 2.6 Cashfree billing (optional — paid plans)
+
+**What:** Enable hosted checkout after you have **sandbox** keys from [Cashfree Merchant Dashboard](https://merchant.cashfree.com/) → Developers → API Keys.
+
+**Env** (`backend/.env`, see `backend/.env.example`):
+
+```env
+CASHFREE_ENABLED=true
+CASHFREE_CLIENT_ID=<sandbox client id>
+CASHFREE_CLIENT_SECRET=<sandbox secret>
+CASHFREE_ENV=sandbox
+CASHFREE_RETURN_URL=http://localhost:5173/billing/return
+CASHFREE_NOTIFY_URL=https://<your-public-host>/api/billing/webhook/cashfree
+```
+
+**Why:**
+
+- `CASHFREE_RETURN_URL` — browser comes back to `/billing/return?order_id=…` (frontend polls order status; does **not** grant plan by itself).
+- `CASHFREE_NOTIFY_URL` — Cashfree must reach your API over **HTTPS**. Locally use **ngrok** (`ngrok http 8000`) and register the same URL in the dashboard under Webhooks.
+
+**Prerequisites:** `alembic upgrade head` (includes payment indexes), logged-in user, `VITE_API_URL` set in `frontend/.env`.
+
+**Test flow:** Log in → http://localhost:5173/plans → Subscribe → sandbox pay → `GET /api/me` shows paid plan after webhook or refresh on return page.
+
+Full runbook: [`docs/BILLING.md`](./BILLING.md). **Teammate checklist:** root [`README.md`](../README.md) § Teammate quick start + § Test billing with ngrok.
+
+---
+
 ## 3. What files mean (so you do not commit the wrong thing)
 
 | File / folder | Commit to git? | Why |

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { BookPanel } from '../../components/BookPanel'
-import { FREE_ENTITLEMENTS, hasFeature } from '../../lib/entitlements'
+import { hasFeature } from '../../lib/entitlements'
+import { useMe } from '../../hooks/useMe'
 import { loadVerseCorpus } from '../../lib/loadVerses'
 import {
   applyPracticeFilters,
@@ -8,6 +9,7 @@ import {
   defaultPracticeFilters,
   effectivePadaSlots,
   filtersSummaryPills,
+  isUvachaNumberingMode,
   type UpgradeReason,
 } from '../../lib/practiceFilters'
 import {
@@ -20,13 +22,18 @@ import {
   type PracticeQueue,
 } from '../../lib/practiceDeck'
 import {
-  FREE_MAX_CHAPTER,
   SHOW_WINDOW,
-  buildAskByNumber,
   buildAskForPada,
+  buildAskForUvachaPada,
+  buildPracticeRound,
   showWindow,
 } from '../../lib/verseOrder'
 import type { AskRound, GitaScript, ParsedVerse, PracticeFilters } from '../../lib/types'
+import { useAuth } from '../auth/AuthContext'
+import { isAuthEnabled } from '../../api/config'
+import { startTrial } from '../../api/trial'
+import { HARD_SLOKAS_UPCOMING } from '../../lib/featureFlags'
+import { ProfileUserIcon } from '../../components/ProfileUserIcon'
 import { FilterBar } from './FilterBar'
 import { FilterSheet } from './FilterSheet'
 import { UpgradeSheet } from './UpgradeSheet'
@@ -43,7 +50,12 @@ function filtersKey(f: PracticeFilters): string {
 }
 
 export function Drill() {
-  const entitlements = FREE_ENTITLEMENTS
+  const { accessToken } = useAuth()
+  const authApi = isAuthEnabled()
+  const { me, entitlements, loading: meLoading, error: meError, refetch: refetchMe } = useMe(
+    accessToken,
+    authApi,
+  )
 
   const [all, setAll] = useState<ParsedVerse[]>([])
   const [gitaScript, setGitaScript] = useState<GitaScript>('devanagari')
@@ -57,7 +69,8 @@ export function Drill() {
   const [shown, setShown] = useState<ParsedVerse[] | null>(null)
 
   const canNumber = hasFeature(entitlements, 'NUMBERING')
-  const canConfusion = hasFeature(entitlements, 'CONFUSION')
+  const canUvacha = hasFeature(entitlements, 'UVACHA')
+  const canConfusion = !HARD_SLOKAS_UPCOMING && hasFeature(entitlements, 'CONFUSION')
 
   useEffect(() => {
     let cancelled = false
@@ -89,14 +102,20 @@ export function Drill() {
     [filters, pool.length],
   )
 
+  const uvachaNumbering = isUvachaNumberingMode(filters, entitlements)
+  const uvachaAsk = canUvacha && !filters.askByNumber
+
   const buildRound = useCallback(
     (verse: ParsedVerse, pada: 'pada1' | 'pada2') => {
-      if (filters.askByNumber && canNumber) {
-        return buildAskByNumber(verse, pada)
-      }
-      return buildAskForPada(verse, pada, 2)
+      const mode =
+        filters.askByNumber && canNumber
+          ? 'number'
+          : uvachaAsk
+            ? 'uvacha'
+            : 'default'
+      return buildPracticeRound(verse, pada, mode)
     },
-    [filters.askByNumber, canNumber],
+    [filters.askByNumber, canNumber, uvachaAsk],
   )
 
   useEffect(() => {
@@ -142,14 +161,20 @@ export function Drill() {
 
   const onShow = useCallback(() => {
     if (!round) return
-    setShown(showWindow(all, round.verse.verseOrder, FREE_MAX_CHAPTER, SHOW_WINDOW))
-  }, [all, round])
+    setShown(
+      showWindow(all, round.verse.verseOrder, entitlements.maxChapter, SHOW_WINDOW),
+    )
+  }, [all, round, entitlements.maxChapter])
 
   const onNextWord = useCallback(() => {
     if (!round || filters.askByNumber) return
     if (round.wordCount >= round.maxWords) return
     const nextCount = round.wordCount + 1
-    setRound(buildAskForPada(round.verse, round.pada, nextCount))
+    if (round.askStyle === 'uvacha') {
+      setRound(buildAskForUvachaPada(round.verse, round.pada, nextCount))
+    } else {
+      setRound(buildAskForPada(round.verse, round.pada, nextCount))
+    }
     setShown(null)
   }, [round, filters.askByNumber])
 
@@ -186,6 +211,31 @@ export function Drill() {
     setUpgradeReason(reason)
   }, [])
 
+  const handleStartTrial = useCallback(async () => {
+    if (!accessToken) return
+    await startTrial(accessToken)
+    await refetchMe()
+  }, [accessToken, refetchMe])
+
+  const trialEndsLabel = useMemo(() => {
+    const raw = entitlements.trial.endsAt
+    if (!raw) return null
+    try {
+      return new Intl.DateTimeFormat(undefined, {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }).format(new Date(raw))
+    } catch {
+      return raw
+    }
+  }, [entitlements.trial.endsAt])
+
+  useEffect(() => {
+    if (!authApi || !entitlements.trial.active) return
+    const id = window.setInterval(() => void refetchMe(), 60_000)
+    return () => window.clearInterval(id)
+  }, [authApi, entitlements.trial.active, refetchMe])
+
   const summaryPills = useMemo(
     () => filtersSummaryPills(filters, entitlements),
     [filters, entitlements],
@@ -204,7 +254,7 @@ export function Drill() {
     )
   }
 
-  if (all.length === 0) {
+  if (all.length === 0 || (authApi && meLoading)) {
     return (
       <div className="drill-shell" data-script={gitaScript}>
         <p className="drill-muted">Loading…</p>
@@ -212,10 +262,28 @@ export function Drill() {
     )
   }
 
+  if (authApi && meError) {
+    return (
+      <div className="drill-shell" data-script={gitaScript}>
+        <p className="drill-error">{meError}</p>
+        <button type="button" className="btn primary" onClick={() => void refetchMe()}>
+          Retry
+        </button>
+      </div>
+    )
+  }
+
   return (
     <div className="drill-shell" data-script={gitaScript}>
-      <header className="app-bar">
+      <header className="app-bar app-bar--split">
         <span className="app-bar-title">Gitabhyas</span>
+        {authApi ? (
+          <div className="app-bar-actions">
+            <a href="/profile" className="app-bar-link app-bar-link--icon" aria-label="Profile">
+              <ProfileUserIcon />
+            </a>
+          </div>
+        ) : null}
       </header>
 
       <FilterBar
@@ -223,27 +291,76 @@ export function Drill() {
         onOpenFilters={() => setFilterSheetOpen(true)}
       />
 
+      {entitlements.trial.active && trialEndsLabel ? (
+        <p className="filter-included-banner" style={{ margin: 0 }}>
+          Trial active — exam features on chapters 1–5 until {trialEndsLabel}.
+        </p>
+      ) : null}
+
       <div className="drill-scroll">
         <section className="hint-card" aria-live="polite" aria-label="Ask hint">
           {round ? (
             <>
               <p className="hint-kicker">
-                {filters.askByNumber && canNumber ? 'Recite this śloka' : 'Recite from memory'}
+                {filters.askByNumber && canNumber
+                  ? uvachaNumbering
+                    ? 'Recite this uvacha (by number)'
+                    : 'Recite this śloka'
+                  : round.askStyle === 'uvacha' && round.uvachaLine
+                    ? 'Recite uvacha and pada'
+                    : 'Recite from memory'}
               </p>
-              <p className="hint-text" dir="auto">
-                {round.askText
-                  .trim()
-                  .split(/\s+/)
-                  .filter(Boolean)
-                  .map((word, idx) => (
-                    <span
-                      key={`${round.verse.verseOrder}-${round.pada}-${round.wordCount}-${idx}`}
-                      className="hint-word"
-                    >
-                      {word}
-                    </span>
-                  ))}
-              </p>
+              {round.askStyle === 'uvacha' && round.uvachaLine ? (
+                <div className="hint-ask-stack">
+                  <p className="hint-uvacha-line" dir="auto">
+                    {round.uvachaLine}
+                  </p>
+                  <p className="hint-text hint-text--pada" dir="auto">
+                    {round.askText
+                      .trim()
+                      .split(/\s+/)
+                      .filter(Boolean)
+                      .map((word, idx) => (
+                        <span
+                          key={`${round.verse.verseOrder}-${round.pada}-${round.wordCount}-${idx}`}
+                          className="hint-word"
+                        >
+                          {word}
+                        </span>
+                      ))}
+                  </p>
+                </div>
+              ) : round.askStyle === 'uvacha' ? (
+                <p className="hint-text" dir="auto">
+                  {round.askText
+                    .trim()
+                    .split(/\s+/)
+                    .filter(Boolean)
+                    .map((word, idx) => (
+                      <span
+                        key={`${round.verse.verseOrder}-${round.pada}-${round.wordCount}-${idx}`}
+                        className="hint-word"
+                      >
+                        {word}
+                      </span>
+                    ))}
+                </p>
+              ) : (
+                <p className="hint-text" dir="auto">
+                  {round.askText
+                    .trim()
+                    .split(/\s+/)
+                    .filter(Boolean)
+                    .map((word, idx) => (
+                      <span
+                        key={`${round.verse.verseOrder}-${round.pada}-${round.wordCount}-${idx}`}
+                        className="hint-word"
+                      >
+                        {word}
+                      </span>
+                    ))}
+                </p>
+              )}
             </>
           ) : (
             <>
@@ -304,7 +421,12 @@ export function Drill() {
       />
 
       {upgradeReason ? (
-        <UpgradeSheet reason={upgradeReason} onClose={() => setUpgradeReason(null)} />
+        <UpgradeSheet
+          reason={upgradeReason}
+          onClose={() => setUpgradeReason(null)}
+          trialEligible={me?.trial.eligible ?? false}
+          onStartTrial={authApi && accessToken ? handleStartTrial : undefined}
+        />
       ) : null}
     </div>
   )
