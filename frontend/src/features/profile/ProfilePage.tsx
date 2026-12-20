@@ -5,13 +5,14 @@ import { isAuthEnabled } from '../../api/config'
 import { useAuth } from '../auth/AuthContext'
 import { INDIAN_STATES_AND_UTS } from '../auth/indianStates'
 import { useMe } from '../../hooks/useMe'
+import { ScreenHeader } from '../../components/ScreenHeader'
 import '../auth/Auth.css'
 import '../drill/Drill.css'
 
 const LOCALE_OPTIONS = [{ code: 'te', label: 'Telugu' }] as const
 
 export function ProfilePage() {
-  const { accessToken } = useAuth()
+  const { accessToken, signOut } = useAuth()
   const authApi = isAuthEnabled()
   const { me, loading, error: loadError, refetch } = useMe(accessToken, authApi)
 
@@ -22,17 +23,23 @@ export function ProfilePage() {
   const [saveError, setSaveError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [editing, setEditing] = useState(false)
+
+  const fillFromMe = (profile: NonNullable<typeof me>['profile'], locale: string) => {
+    setName(profile.name ?? '')
+    setDob(profile.dob ?? '')
+    setCity(profile.city ?? '')
+    setLanguage(profile.language || locale || 'te')
+  }
 
   useEffect(() => {
-    if (!me) return
-    setName(me.profile.name ?? '')
-    setDob(me.profile.dob ?? '')
-    setCity(me.profile.city ?? '')
-    setLanguage(me.profile.language || me.display_locale || 'te')
-  }, [me])
+    if (!me || editing) return
+    fillFromMe(me.profile, me.display_locale)
+  }, [me, editing])
 
   const onSubmit = async (ev: FormEvent) => {
     ev.preventDefault()
+    if (!editing) return
     if (!accessToken) {
       setSaveError('Sign in to update your profile.')
       return
@@ -49,6 +56,7 @@ export function ProfilePage() {
       })
       await refetch()
       setSaved(true)
+      setEditing(false)
     } catch (err) {
       const msg =
         err instanceof ApiError ? err.message : err instanceof Error ? err.message : 'Could not save profile'
@@ -60,9 +68,7 @@ export function ProfilePage() {
 
   return (
     <div className="drill-shell">
-      <header className="app-bar">
-        <span className="app-bar-title">Profile</span>
-      </header>
+      <ScreenHeader brand />
       <div className="drill-scroll">
         {!authApi ? (
           <p className="drill-muted">Sign-in is disabled in this build.</p>
@@ -90,6 +96,7 @@ export function ProfilePage() {
               <input
                 className="auth-input"
                 value={name}
+                readOnly={!editing}
                 onChange={(ev) => {
                   setName(ev.target.value)
                   setSaved(false)
@@ -104,6 +111,7 @@ export function ProfilePage() {
                 className="auth-input"
                 type="date"
                 value={dob}
+                readOnly={!editing}
                 onChange={(ev) => {
                   setDob(ev.target.value)
                   setSaved(false)
@@ -115,6 +123,7 @@ export function ProfilePage() {
               <select
                 className="auth-input auth-select"
                 value={city}
+                disabled={!editing}
                 onChange={(ev) => {
                   setCity(ev.target.value)
                   setSaved(false)
@@ -133,6 +142,7 @@ export function ProfilePage() {
               <select
                 className="auth-input auth-select"
                 value={language}
+                disabled={!editing}
                 onChange={(ev) => {
                   setLanguage(ev.target.value)
                   setSaved(false)
@@ -155,14 +165,44 @@ export function ProfilePage() {
                 Profile saved.
               </p>
             ) : null}
-            <button type="submit" className="auth-btn auth-btn--primary" disabled={busy}>
-              {busy ? 'Saving…' : 'Save profile'}
-            </button>
+            {editing ? (
+              <div className="profile-actions">
+                <button type="submit" className="btn primary" disabled={busy}>
+                  {busy ? 'Saving…' : 'Save profile'}
+                </button>
+                <button
+                  type="button"
+                  className="btn ghost"
+                  disabled={busy}
+                  onClick={() => {
+                    if (me) fillFromMe(me.profile, me.display_locale)
+                    setSaveError(null)
+                    setEditing(false)
+                  }}
+                >
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button type="button" className="btn primary" onClick={() => setEditing(true)}>
+                Edit
+              </button>
+            )}
+            <div className="profile-footer">
+              <button
+                type="button"
+                className="btn ghost profile-logout"
+                onClick={() => {
+                  void signOut().then(() => {
+                    window.location.href = '/'
+                  })
+                }}
+              >
+                Log out
+              </button>
+            </div>
           </form>
         ) : null}
-        <a href="/" className="btn ghost" style={{ marginTop: '1rem' }}>
-          Back to practice
-        </a>
       </div>
     </div>
   )

@@ -199,6 +199,32 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.auth-input:read-only,
+.auth-input:disabled {
+  background: var(--ask-bg);
+  color: var(--ink);
+  cursor: default;
+  opacity: 1;
+}
+
+.profile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.profile-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  width: 100%;
+}
+
+.profile-logout {
+  width: 100%;
+}
+
 .auth-input--padded {
   padding-right: 2.85rem;
 }

@@ -3,6 +3,7 @@ import { createCheckout, type CheckoutPlanId } from '../../api/billing'
 import { ApiError } from '../../api/http'
 import { isAuthEnabled } from '../../api/config'
 import { useAuth } from '../auth/AuthContext'
+import { ScreenHeader } from '../../components/ScreenHeader'
 import '../drill/Drill.css'
 
 const PLANS: { id: CheckoutPlanId; name: string; price: number; blurb: string }[] = [
@@ -40,9 +41,7 @@ export function PlansPage() {
 
   return (
     <div className="drill-shell">
-      <header className="app-bar">
-        <span className="app-bar-title">Plans</span>
-      </header>
+      <ScreenHeader title="Plans" />
       <div className="drill-scroll">
         {PLANS.map((p) => (
           <article key={p.id} className="hint-card" style={{ marginBottom: '1rem' }}>
@@ -61,9 +60,6 @@ export function PlansPage() {
           </article>
         ))}
         {error ? <p className="drill-error">{error}</p> : null}
-        <a href="/" className="btn ghost">
-          Back to practice
-        </a>
       </div>
     </div>
   )

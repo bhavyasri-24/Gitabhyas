@@ -1,15 +1,10 @@
-.billing-return-shell {
-  min-height: 100svh;
-  max-width: 28rem;
-  margin: 0 auto;
-  width: 100%;
+.billing-return-shell--with-header {
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 1.5rem 1.05rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line);
+  padding: 1.25rem 1.05rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 .billing-return-card {
