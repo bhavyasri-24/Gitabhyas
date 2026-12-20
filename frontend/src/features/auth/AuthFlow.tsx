@@ -13,6 +13,8 @@ import { INDIAN_STATES_AND_UTS } from './indianStates'
 import { OtpStep } from './OtpStep'
 import { PasswordField } from './PasswordField'
 import { BackChevron } from '../../components/BackChevron'
+import { LoadingScreen } from '../../components/LoadingScreen'
+import '../../components/LoadingScreen.css'
 import './Auth.css'
 
 type Step = 'phone' | 'otp' | 'login' | 'onboarding' | 'reset-password'
@@ -153,7 +155,7 @@ export function AuthFlow() {
       try {
         const tokens = await login(phone.trim(), password, getDeviceId())
         clearPasswordFields()
-        setSession(tokens.access_token, tokens.refresh_token)
+        setSession(tokens.access_token)
       } catch (e) {
         clearPasswordFields()
         setError(e instanceof ApiError ? e.message : 'Something went wrong.')
@@ -179,7 +181,7 @@ export function AuthFlow() {
         state: stateRegion.trim(),
         device_id: getDeviceId(),
       })
-      setSession(tokens.access_token, tokens.refresh_token)
+      setSession(tokens.access_token)
     })
   }
 
@@ -309,6 +311,12 @@ export function AuthFlow() {
                 }
               />
             ))}
+          </div>
+        ) : null}
+
+        {busy && step !== 'otp' ? (
+          <div className="loading-overlay" role="status" aria-live="polite" aria-busy="true">
+            <LoadingScreen embedded message="Please wait…" />
           </div>
         ) : null}
 

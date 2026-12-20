@@ -1,18 +1,40 @@
+import { useEffect, useState } from 'react'
 import { BillingReturn } from './features/billing/BillingReturn'
 import { PlansPage } from './features/billing/PlansPage'
 import { ProfilePage } from './features/profile/ProfilePage'
 import { Drill } from './features/drill/Drill'
 import { AuthFlow } from './features/auth/AuthFlow'
 import { AuthProvider, useAuth } from './features/auth/AuthContext'
+import { LoadingScreen } from './components/LoadingScreen'
 import './App.css'
+
+function useAppPathname() {
+  const [path, setPath] = useState(() => window.location.pathname)
+  useEffect(() => {
+    const sync = () => setPath(window.location.pathname)
+    window.addEventListener('popstate', sync)
+    return () => window.removeEventListener('popstate', sync)
+  }, [])
+  return path
+}
 
 function AppGate() {
   const { accessToken, isReady, authRequired, authFlowEpoch } = useAuth()
-  const path = window.location.pathname
+  const path = useAppPathname()
+  const isBillingReturn = path === '/billing/return' || path.startsWith('/billing/return')
 
-  if (path === '/billing/return' || path.startsWith('/billing/return')) {
+  if (authRequired && !isReady && !isBillingReturn) {
+    return <LoadingScreen />
+  }
+
+  if (isBillingReturn) {
     return <BillingReturn />
   }
+
+  if (authRequired && !accessToken) {
+    return <AuthFlow key={authFlowEpoch} />
+  }
+
   if (path === '/plans') {
     return <PlansPage />
   }
@@ -22,14 +44,6 @@ function AppGate() {
 
   if (!authRequired) {
     return <Drill />
-  }
-
-  if (!isReady) {
-    return <p className="auth-loading">Loading…</p>
-  }
-
-  if (!accessToken) {
-    return <AuthFlow key={authFlowEpoch} />
   }
 
   return <Drill />

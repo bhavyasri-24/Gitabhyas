@@ -35,12 +35,14 @@ def _user_agent(request: Request) -> str | None:
 
 def _set_refresh_cookie(response: Response, refresh_token: str) -> None:
     settings = get_settings()
+    secure = settings.auth_cookie_secure
     response.set_cookie(
         key=settings.refresh_cookie_name,
         value=refresh_token,
         httponly=True,
-        secure=settings.auth_cookie_secure,
-        samesite="lax",
+        secure=secure,
+        # Cross-origin SPA (web host ≠ API host): None+Secure. Local http: Lax.
+        samesite="none" if secure else "lax",
         max_age=settings.jwt_refresh_ttl_seconds,
         path="/auth",
     )
@@ -48,7 +50,13 @@ def _set_refresh_cookie(response: Response, refresh_token: str) -> None:
 
 def _clear_refresh_cookie(response: Response) -> None:
     settings = get_settings()
-    response.delete_cookie(key=settings.refresh_cookie_name, path="/auth")
+    secure = settings.auth_cookie_secure
+    response.delete_cookie(
+        key=settings.refresh_cookie_name,
+        path="/auth",
+        secure=secure,
+        samesite="none" if secure else "lax",
+    )
 
 
 def _token_response(

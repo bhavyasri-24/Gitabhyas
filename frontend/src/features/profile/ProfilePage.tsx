@@ -5,6 +5,8 @@ import { isAuthEnabled } from '../../api/config'
 import { useAuth } from '../auth/AuthContext'
 import { INDIAN_STATES_AND_UTS } from '../auth/indianStates'
 import { useMe } from '../../hooks/useMe'
+import { LoadingScreen } from '../../components/LoadingScreen'
+import '../../components/LoadingScreen.css'
 import { ScreenHeader } from '../../components/ScreenHeader'
 import '../auth/Auth.css'
 import '../drill/Drill.css'
@@ -72,11 +74,9 @@ export function ProfilePage() {
       <div className="drill-scroll">
         {!authApi ? (
           <p className="drill-muted">Sign-in is disabled in this build.</p>
-        ) : !accessToken ? (
-          <p className="drill-muted">Sign in to view and edit your profile.</p>
-        ) : loading ? (
-          <p className="drill-muted">Loading…</p>
-        ) : loadError ? (
+        ) : !me && loading ? (
+          <LoadingScreen embedded />
+        ) : loadError && !me ? (
           <>
             <p className="drill-error">{loadError}</p>
             <button type="button" className="btn primary" onClick={() => void refetch()}>
@@ -84,7 +84,12 @@ export function ProfilePage() {
             </button>
           </>
         ) : me ? (
-          <form className="auth-form profile-form" onSubmit={(ev) => void onSubmit(ev)}>
+          <form className="auth-form profile-form profile-form--loadable" onSubmit={(ev) => void onSubmit(ev)}>
+            {busy ? (
+              <div className="loading-overlay" aria-hidden>
+                <LoadingScreen embedded message="Saving profile…" />
+              </div>
+            ) : null}
             <p className="auth-subtitle" style={{ margin: 0 }}>
               Phone <strong className="auth-phone">{me.phone}</strong>
             </p>

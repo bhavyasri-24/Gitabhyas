@@ -70,17 +70,19 @@ export async function login(phone: string, password: string, device_id: string) 
   })
 }
 
+/** Uses httpOnly refresh cookie when set; optional body for legacy clients only. */
 export async function refreshSession(refreshToken?: string) {
   return apiFetch<TokenPair & { ok: boolean }>('/auth/refresh', {
     method: 'POST',
-    body: JSON.stringify({ refresh_token: refreshToken ?? null }),
+    body: JSON.stringify(refreshToken ? { refresh_token: refreshToken } : {}),
   })
 }
 
+/** Clears httpOnly refresh cookie on the server when credentials are sent. */
 export async function logout(refreshToken?: string) {
   return apiFetch<{ ok: boolean }>('/auth/logout', {
     method: 'POST',
-    body: JSON.stringify({ refresh_token: refreshToken ?? null }),
+    body: JSON.stringify(refreshToken ? { refresh_token: refreshToken } : {}),
   })
 }
 
