@@ -22,8 +22,11 @@ class Settings(BaseSettings):
     otp_ttl_seconds: int = 300
     otp_resend_cooldown_seconds: int = 10
     setup_token_ttl_seconds: int = 600
-    # Production: true + widget env on frontend. Local/test: false → /auth/send-otp + Redis.
-    msg91_otp_enabled: bool = False
+    # Production real SMS (MSG91 widget): LIVE_OTP=true. Local: false → /auth/send-otp + Redis log.
+    msg91_otp_enabled: bool = Field(
+        default=False,
+        validation_alias=AliasChoices("LIVE_OTP", "MSG91_OTP_ENABLED"),
+    )
     otp_hmac_pepper: str = "dev-otp-pepper-change-me"
     sms_dry_run: bool = True
     # msg91 (India DLT) | twilio

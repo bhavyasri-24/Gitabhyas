@@ -4,7 +4,7 @@ import { productionFrontendEnvErrors } from "./check-prod-env.mjs"
 
 const ok = {
   VITE_API_URL: "https://gitabhyas-api.onrender.com",
-  VITE_MSG91_OTP_ENABLED: "true",
+  VITE_LIVE_OTP: "true",
   VITE_MSG91_WIDGET_ID: "widget",
   VITE_MSG91_TOKEN_AUTH: "token",
 }
@@ -21,7 +21,7 @@ test("rejects localhost, ngrok, and missing MSG91", () => {
   })
   assert.ok(errors.some((line) => line.includes("ngrok")))
   assert.ok(errors.some((line) => line.includes("VITE_SKIP_AUTH")))
-  assert.ok(errors.some((line) => line.includes("VITE_MSG91_OTP_ENABLED")))
+  assert.ok(errors.some((line) => line.includes("VITE_LIVE_OTP")))
   assert.ok(errors.some((line) => line.includes("VITE_MSG91_WIDGET_ID")))
 })
 

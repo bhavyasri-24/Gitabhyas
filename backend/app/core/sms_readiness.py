@@ -11,7 +11,7 @@ def require_production_sms(*, msg91_otp_enabled: bool, msg91_authkey: str) -> No
         return
     if not msg91_authkey.strip():
         raise SmsConfigError(
-            "MSG91_OTP_ENABLED=true requires MSG91_AUTHKEY "
+            "LIVE_OTP=true requires MSG91_AUTHKEY "
             "(server-only key used for verifyAccessToken)."
         )
 
