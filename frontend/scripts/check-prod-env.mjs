@@ -30,8 +30,10 @@ export function productionFrontendEnvErrors(env) {
   if ((env.VITE_SKIP_AUTH ?? "").trim().toLowerCase() === "true") {
     errors.push("VITE_SKIP_AUTH must not be true in production.")
   }
-  if ((env.VITE_MSG91_OTP_ENABLED ?? "").trim().toLowerCase() !== "true") {
-    errors.push("VITE_MSG91_OTP_ENABLED must be true in production.")
+  const liveOtp =
+    (env.VITE_LIVE_OTP ?? env.VITE_MSG91_OTP_ENABLED ?? "").trim().toLowerCase() === "true"
+  if (!liveOtp) {
+    errors.push("VITE_LIVE_OTP must be true in production (real MSG91 OTP).")
   }
   if (!(env.VITE_MSG91_WIDGET_ID ?? "").trim()) {
     errors.push("VITE_MSG91_WIDGET_ID is required in production.")

@@ -82,6 +82,18 @@ def test_send_otp_and_verify_roundtrip(monkeypatch, fake_redis, mock_db) -> None
     )
     monkeypatch.setattr(subscription_repo, "create_free_subscription", lambda _db, _uid: None)
     monkeypatch.setattr("app.services.auth_service.send_otp_sms", capture_sms)
+    monkeypatch.setattr(
+        "app.config.get_settings",
+        lambda: type(
+            "S",
+            (),
+            {
+                "otp_ttl_seconds": 300,
+                "otp_resend_cooldown_seconds": 10,
+                "msg91_otp_enabled": False,
+            },
+        )(),
+    )
 
     expires, resend_after = auth_service.send_otp(
         mock_db, raw_phone=PHONE, purpose="signup", ip="127.0.0.1"

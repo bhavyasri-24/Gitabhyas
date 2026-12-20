@@ -1,6 +1,15 @@
-/** Single switch: `true` in production only. When `false`, same OTP UI uses local `/auth/send-otp`. */
+function envFlag(name: string): boolean {
+  const v = import.meta.env[name]
+  return typeof v === 'string' && v.trim().toLowerCase() === 'true'
+}
+
+/**
+ * Real SMS via MSG91 widget. Flip one build/runtime flag:
+ * `VITE_LIVE_OTP=true` (alias: `VITE_MSG91_OTP_ENABLED`).
+ * When false, OTP UI uses local `/auth/send-otp` + log.
+ */
 export function isMsg91OtpEnabled(): boolean {
-  return import.meta.env.VITE_MSG91_OTP_ENABLED?.trim().toLowerCase() === 'true'
+  return envFlag('VITE_LIVE_OTP') || envFlag('VITE_MSG91_OTP_ENABLED')
 }
 
 export function isMsg91WidgetConfigured(): boolean {
