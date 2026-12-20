@@ -1,5 +1,7 @@
 import { useId, useState } from 'react'
 
+export const PASSWORD_MIN_LENGTH = 8
+
 type Props = {
   label: string
   value: string
@@ -7,6 +9,11 @@ type Props = {
   autoComplete?: string
   required?: boolean
   minLength?: number
+  placeholder?: string
+  /** Shown under the field when set (e.g. after submit). */
+  error?: string | null
+  /** When set, replaces the default length hint (e.g. login screen). */
+  hint?: string
   /** When set, show green tick when value equals this string (confirm field). */
   matchWith?: string
   /** Show tick on this row when passwords match (typically confirm row). */
@@ -49,12 +56,17 @@ export function PasswordField({
   onChange,
   autoComplete,
   required = true,
-  minLength = 8,
+  minLength = PASSWORD_MIN_LENGTH,
+  placeholder,
+  error,
+  hint,
   matchWith,
   showMatchTick = false,
   inputName,
 }: Props) {
   const id = useId()
+  const hintId = `${id}-hint`
+  const errorId = `${id}-error`
   const [visible, setVisible] = useState(false)
 
   const matches =
@@ -70,6 +82,8 @@ export function PasswordField({
   const wrapClass =
     'auth-input-wrap' + (showMatchTick ? ' auth-input-wrap--match' : '')
 
+  const describedBy = [error ? errorId : null, !error ? hintId : null].filter(Boolean).join(' ') || undefined
+
   return (
     <label className="auth-label" htmlFor={id}>
       <span className="auth-label-row">
@@ -79,13 +93,16 @@ export function PasswordField({
         <input
           id={id}
           name={inputName}
-          className="auth-input auth-input--padded"
+          className={'auth-input auth-input--padded' + (error ? ' auth-input--invalid' : '')}
           type={visible ? 'text' : 'password'}
           autoComplete={autoComplete}
+          placeholder={placeholder}
           value={value}
           onChange={(ev) => onChange(ev.target.value)}
           required={required}
           minLength={minLength}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
         />
         <div className="auth-input-actions">
           <button
@@ -109,6 +126,18 @@ export function PasswordField({
           ) : null}
         </div>
       </div>
+      {error ? (
+        <p className="auth-field-error" id={errorId} role="alert">
+          {error}
+        </p>
+      ) : hint || showMatchTick || minLength >= PASSWORD_MIN_LENGTH ? (
+        <p className="auth-field-hint" id={hintId}>
+          {hint ??
+            (showMatchTick
+              ? 'Type the same password again.'
+              : `At least ${minLength} characters.`)}
+        </p>
+      ) : null}
     </label>
   )
 }

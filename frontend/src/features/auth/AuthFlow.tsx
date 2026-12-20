@@ -11,7 +11,7 @@ import { getDeviceId } from '../../lib/deviceId'
 import { useAuth } from './AuthContext'
 import { INDIAN_STATES_AND_UTS } from './indianStates'
 import { OtpStep } from './OtpStep'
-import { PasswordField } from './PasswordField'
+import { PASSWORD_MIN_LENGTH, PasswordField } from './PasswordField'
 import { BackChevron } from '../../components/BackChevron'
 import { LoadingScreen } from '../../components/LoadingScreen'
 import '../../components/LoadingScreen.css'
@@ -63,7 +63,7 @@ function progressAriaLabel(flow: ProgressFlow): string {
 export function AuthFlow() {
   const { setSession } = useAuth()
   const [step, setStep] = useState<Step>('phone')
-  const [phoneIntent, setPhoneIntent] = useState<PhoneIntent>('register')
+  const [phoneIntent, setPhoneIntent] = useState<PhoneIntent>('login')
   const [phone, setPhone] = useState('')
   const [purpose, setPurpose] = useState<OtpPurpose>('signup')
   const [setupToken, setSetupToken] = useState('')
@@ -74,11 +74,30 @@ export function AuthFlow() {
   const [stateRegion, setStateRegion] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [passwordError, setPasswordError] = useState<string | null>(null)
+  const [confirmPasswordError, setConfirmPasswordError] = useState<string | null>(null)
   const clearError = () => setError(null)
+
+  const validatePassword = (value: string): string | null => {
+    if (!value.trim()) return 'Please enter your password.'
+    if (value.length < PASSWORD_MIN_LENGTH) {
+      return `Password must be at least ${PASSWORD_MIN_LENGTH} characters.`
+    }
+    return null
+  }
+
+  const validateConfirm = (value: string, primary: string): string | null => {
+    const base = validatePassword(value)
+    if (base) return 'Please re-enter your password.'
+    if (value !== primary) return 'The two passwords do not match.'
+    return null
+  }
 
   const clearPasswordFields = () => {
     setPassword('')
     setConfirmPassword('')
+    setPasswordError(null)
+    setConfirmPasswordError(null)
   }
 
   const clearProfileFields = () => {
@@ -149,8 +168,11 @@ export function AuthFlow() {
 
   const onLogin = (e: FormEvent) => {
     e.preventDefault()
-    setBusy(true)
     clearError()
+    const pwErr = !password.trim() ? 'Please enter your password.' : null
+    setPasswordError(pwErr)
+    if (pwErr) return
+    setBusy(true)
     void (async () => {
       try {
         const tokens = await login(phone.trim(), password, getDeviceId())
@@ -167,10 +189,11 @@ export function AuthFlow() {
 
   const onCompleteOnboarding = (e: FormEvent) => {
     e.preventDefault()
-    if (password !== confirmPassword) {
-      setError('Passwords do not match.')
-      return
-    }
+    const pwErr = validatePassword(password)
+    const confErr = validateConfirm(confirmPassword, password)
+    setPasswordError(pwErr)
+    setConfirmPasswordError(confErr)
+    if (pwErr || confErr) return
     void run(async () => {
       const tokens = await completeOnboarding({
         setup_token: setupToken,
@@ -187,10 +210,11 @@ export function AuthFlow() {
 
   const onResetPassword = (e: FormEvent) => {
     e.preventDefault()
-    if (password !== confirmPassword) {
-      setError('Passwords do not match.')
-      return
-    }
+    const pwErr = validatePassword(password)
+    const confErr = validateConfirm(confirmPassword, password)
+    setPasswordError(pwErr)
+    setConfirmPasswordError(confErr)
+    if (pwErr || confErr) return
     void run(async () => {
       await resetPassword({
         setup_token: setupToken,
@@ -250,9 +274,6 @@ export function AuthFlow() {
             : 'Choose a new password'
 
   const progressFlow = resolveProgressFlow(step, phoneIntent, purpose)
-  const passwordsMatch =
-    password.length >= 8 && confirmPassword.length >= 8 && password === confirmPassword
-
   const switchToRegister = () => {
     setPhoneIntent('register')
     setPurpose('signup')
@@ -282,8 +303,8 @@ export function AuthFlow() {
           {step === 'phone' ? (
             <p className="auth-subtitle">
               {phoneIntent === 'login'
-                ? 'Enter the mobile number on your account.'
-                : 'Enter your mobile number. We will send a verification code.'}
+                ? 'Enter the mobile number you use for Gitabhyas.'
+                : 'New here? Enter your mobile number. We will send a one-time code.'}
             </p>
           ) : null}
           {step === 'login' ? (
@@ -330,12 +351,13 @@ export function AuthFlow() {
           {step === 'phone' ? (
             <form className="auth-form" onSubmit={onContinuePhone}>
               <label className="auth-label">
-                Phone number
+                Mobile number
                 <input
                   className="auth-input"
                   type="tel"
+                  inputMode="tel"
                   autoComplete={phoneIntent === 'login' ? 'username' : 'tel'}
-                  placeholder="9876543210 or +91…"
+                  placeholder="Enter your phone number"
                   value={phone}
                   onChange={(ev) => {
                     setPhone(ev.target.value)
@@ -349,18 +371,18 @@ export function AuthFlow() {
                 {phoneIntent === 'login' ? 'Continue to log in' : 'Send verification code'}
               </button>
               <p className="auth-alt">
-                {phoneIntent === 'register' ? (
+                {phoneIntent === 'login' ? (
                   <>
-                    Already have an account?{' '}
-                    <button type="button" className="auth-alt-link" onClick={switchToLogin}>
-                      Log in
+                    First time here?{' '}
+                    <button type="button" className="auth-alt-link" onClick={switchToRegister}>
+                      Create an account
                     </button>
                   </>
                 ) : (
                   <>
-                    No account yet?{' '}
-                    <button type="button" className="auth-alt-link" onClick={switchToRegister}>
-                      Register
+                    Already registered?{' '}
+                    <button type="button" className="auth-alt-link" onClick={switchToLogin}>
+                      Log in
                     </button>
                   </>
                 )}
@@ -382,9 +404,16 @@ export function AuthFlow() {
               <PasswordField
                 label="Password"
                 value={password}
-                onChange={setPassword}
+                onChange={(v) => {
+                  setPassword(v)
+                  setPasswordError(null)
+                }}
+                placeholder="Enter your password"
+                error={passwordError}
                 autoComplete="current-password"
                 inputName="gitabhyas-login-password"
+                minLength={1}
+                hint="Use the password you created when you registered."
               />
               <button type="submit" className="auth-btn auth-btn--primary" disabled={busy}>
                 Log in
@@ -455,16 +484,26 @@ export function AuthFlow() {
                 </select>
               </label>
               <PasswordField
-                label="Password"
+                label="Create password"
                 value={password}
-                onChange={setPassword}
+                onChange={(v) => {
+                  setPassword(v)
+                  setPasswordError(null)
+                }}
+                placeholder="Enter password (8 letters or more)"
+                error={passwordError}
                 autoComplete="new-password"
                 inputName="gitabhyas-register-password"
               />
               <PasswordField
-                label="Confirm password"
+                label="Re-enter password"
                 value={confirmPassword}
-                onChange={setConfirmPassword}
+                onChange={(v) => {
+                  setConfirmPassword(v)
+                  setConfirmPasswordError(null)
+                }}
+                placeholder="Type the same password again"
+                error={confirmPasswordError}
                 autoComplete="new-password"
                 inputName="gitabhyas-register-password-confirm"
                 matchWith={password}
@@ -473,7 +512,7 @@ export function AuthFlow() {
               <button
                 type="submit"
                 className="auth-btn auth-btn--primary"
-                disabled={busy || !passwordsMatch}
+                disabled={busy}
               >
                 Complete registration
               </button>
@@ -485,14 +524,24 @@ export function AuthFlow() {
               <PasswordField
                 label="New password"
                 value={password}
-                onChange={setPassword}
+                onChange={(v) => {
+                  setPassword(v)
+                  setPasswordError(null)
+                }}
+                placeholder="Enter new password (8 letters or more)"
+                error={passwordError}
                 autoComplete="new-password"
                 inputName="gitabhyas-reset-password"
               />
               <PasswordField
-                label="Confirm password"
+                label="Re-enter new password"
                 value={confirmPassword}
-                onChange={setConfirmPassword}
+                onChange={(v) => {
+                  setConfirmPassword(v)
+                  setConfirmPasswordError(null)
+                }}
+                placeholder="Type the same password again"
+                error={confirmPasswordError}
                 autoComplete="new-password"
                 inputName="gitabhyas-reset-password-confirm"
                 matchWith={password}
@@ -501,7 +550,7 @@ export function AuthFlow() {
               <button
                 type="submit"
                 className="auth-btn auth-btn--primary"
-                disabled={busy || !passwordsMatch}
+                disabled={busy}
               >
                 Update password
               </button>
