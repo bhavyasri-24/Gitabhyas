@@ -6,6 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { ApiError } from '../../api/http'
 import { checkSession, logout as apiLogout, refreshSession } from '../../api/auth'
 import { isAuthEnabled } from '../../api/config'
 import { clearLegacyBrowserAuthStorage } from './authSession'
@@ -75,17 +76,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!authRequired || !accessToken) return
 
+    const shouldTryRefresh = (err: unknown) => {
+      if (err instanceof ApiError) {
+        if (err.status === 0) return false
+        return err.status === 401 || err.status === 403
+      }
+      return false
+    }
+
     const verify = async () => {
       try {
         await checkSession(accessToken)
-      } catch {
-        try {
-          const t = await refreshSession()
-          setAccessToken(t.access_token)
-          return
-        } catch {
-          /* kicked or expired */
-        }
+        return
+      } catch (err) {
+        if (!shouldTryRefresh(err)) return
+      }
+      try {
+        const t = await refreshSession()
+        setAccessToken(t.access_token)
+      } catch (err) {
+        if (!shouldTryRefresh(err)) return
         setAccessToken(null)
         setAuthFlowEpoch((n) => n + 1)
       }
@@ -94,7 +104,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const onFocus = () => void verify()
     window.addEventListener('focus', onFocus)
     document.addEventListener('visibilitychange', onFocus)
-    const interval = window.setInterval(verify, 45_000)
+    const interval = window.setInterval(() => void verify(), 10 * 60_000)
 
     return () => {
       window.removeEventListener('focus', onFocus)
