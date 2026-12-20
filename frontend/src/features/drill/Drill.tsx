@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { BookPanel } from '../../components/BookPanel'
-import { hasFeature } from '../../lib/entitlements'
+import { FREE_ENTITLEMENTS, hasFeature } from '../../lib/entitlements'
 import { useMe } from '../../hooks/useMe'
 import { loadVerseCorpus } from '../../lib/loadVerses'
 import {
@@ -33,7 +33,9 @@ import { useAuth } from '../auth/AuthContext'
 import { isAuthEnabled } from '../../api/config'
 import { startTrial } from '../../api/trial'
 import { HARD_SLOKAS_UPCOMING } from '../../lib/featureFlags'
+import { LoadingScreen } from '../../components/LoadingScreen'
 import { ProfileUserIcon } from '../../components/ProfileUserIcon'
+import { navigate } from '../../lib/navigate'
 import { FilterBar } from './FilterBar'
 import { FilterSheet } from './FilterSheet'
 import { UpgradeSheet } from './UpgradeSheet'
@@ -57,6 +59,10 @@ export function Drill() {
     authApi,
   )
 
+  /** Until /api/me succeeds, never trust cached or guessed entitlements. */
+  const effectiveEntitlements =
+    authApi && (meLoading || !me) ? FREE_ENTITLEMENTS : entitlements
+
   const [all, setAll] = useState<ParsedVerse[]>([])
   const [gitaScript, setGitaScript] = useState<GitaScript>('devanagari')
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -68,9 +74,9 @@ export function Drill() {
   const [round, setRound] = useState<AskRound | null>(null)
   const [shown, setShown] = useState<ParsedVerse[] | null>(null)
 
-  const canNumber = hasFeature(entitlements, 'NUMBERING')
-  const canUvacha = hasFeature(entitlements, 'UVACHA')
-  const canConfusion = !HARD_SLOKAS_UPCOMING && hasFeature(entitlements, 'CONFUSION')
+  const canNumber = hasFeature(effectiveEntitlements, 'NUMBERING')
+  const canUvacha = hasFeature(effectiveEntitlements, 'UVACHA')
+  const canConfusion = !HARD_SLOKAS_UPCOMING && hasFeature(effectiveEntitlements, 'CONFUSION')
 
   useEffect(() => {
     let cancelled = false
@@ -90,8 +96,8 @@ export function Drill() {
   }, [])
 
   const pool = useMemo(
-    () => applyPracticeFilters(all, filters, entitlements),
-    [all, filters, entitlements],
+    () => applyPracticeFilters(all, filters, effectiveEntitlements),
+    [all, filters, effectiveEntitlements],
   )
 
   const padas = useMemo(() => effectivePadaSlots(filters.padas), [filters.padas])
@@ -102,7 +108,7 @@ export function Drill() {
     [filters, pool.length],
   )
 
-  const uvachaNumbering = isUvachaNumberingMode(filters, entitlements)
+  const uvachaNumbering = isUvachaNumberingMode(filters, effectiveEntitlements)
   const uvachaAsk = canUvacha && !filters.askByNumber
 
   const buildRound = useCallback(
@@ -162,9 +168,9 @@ export function Drill() {
   const onShow = useCallback(() => {
     if (!round) return
     setShown(
-      showWindow(all, round.verse.verseOrder, entitlements.maxChapter, SHOW_WINDOW),
+      showWindow(all, round.verse.verseOrder, effectiveEntitlements.maxChapter, SHOW_WINDOW),
     )
-  }, [all, round, entitlements.maxChapter])
+  }, [all, round, effectiveEntitlements.maxChapter])
 
   const onNextWord = useCallback(() => {
     if (!round || filters.askByNumber) return
@@ -193,9 +199,9 @@ export function Drill() {
 
   const applyFilters = useCallback(
     (next: PracticeFilters) => {
-      const chapters = clampChaptersForEntitlements(next.chapters, entitlements)
+      const chapters = clampChaptersForEntitlements(next.chapters, effectiveEntitlements)
       let uvachas = next.uvachas
-      if (uvachas.length > 0 && !hasFeature(entitlements, 'UVACHA')) {
+      if (uvachas.length > 0 && !hasFeature(effectiveEntitlements, 'UVACHA')) {
         uvachas = []
       }
       let askByNumber = next.askByNumber
@@ -204,7 +210,7 @@ export function Drill() {
       if (confusionOnly && !canConfusion) confusionOnly = false
       setFilters({ ...next, chapters, uvachas, askByNumber, confusionOnly })
     },
-    [entitlements, canNumber, canConfusion],
+    [effectiveEntitlements, canNumber, canConfusion],
   )
 
   const openUpgrade = useCallback((reason: UpgradeReason) => {
@@ -218,7 +224,7 @@ export function Drill() {
   }, [accessToken, refetchMe])
 
   const trialEndsLabel = useMemo(() => {
-    const raw = entitlements.trial.endsAt
+    const raw = effectiveEntitlements.trial.endsAt
     if (!raw) return null
     try {
       return new Intl.DateTimeFormat(undefined, {
@@ -228,17 +234,17 @@ export function Drill() {
     } catch {
       return raw
     }
-  }, [entitlements.trial.endsAt])
+  }, [effectiveEntitlements.trial.endsAt])
 
   useEffect(() => {
-    if (!authApi || !entitlements.trial.active) return
+    if (!authApi || !effectiveEntitlements.trial.active) return
     const id = window.setInterval(() => void refetchMe(), 60_000)
     return () => window.clearInterval(id)
-  }, [authApi, entitlements.trial.active, refetchMe])
+  }, [authApi, effectiveEntitlements.trial.active, refetchMe])
 
   const summaryPills = useMemo(
-    () => filtersSummaryPills(filters, entitlements),
-    [filters, entitlements],
+    () => filtersSummaryPills(filters, effectiveEntitlements),
+    [filters, effectiveEntitlements],
   )
   const showVerseNumbers = filters.askByNumber && canNumber
   const inRound = Boolean(currentCard && round)
@@ -254,23 +260,8 @@ export function Drill() {
     )
   }
 
-  if (all.length === 0 || (authApi && meLoading)) {
-    return (
-      <div className="drill-shell" data-script={gitaScript}>
-        <p className="drill-muted">Loading…</p>
-      </div>
-    )
-  }
-
-  if (authApi && meError) {
-    return (
-      <div className="drill-shell" data-script={gitaScript}>
-        <p className="drill-error">{meError}</p>
-        <button type="button" className="btn primary" onClick={() => void refetchMe()}>
-          Retry
-        </button>
-      </div>
-    )
+  if (all.length === 0) {
+    return <LoadingScreen message="Loading verses…" data-script={gitaScript} />
   }
 
   return (
@@ -279,7 +270,15 @@ export function Drill() {
         <span className="app-bar-title">Gitabhyas</span>
         {authApi ? (
           <div className="app-bar-actions">
-            <a href="/profile" className="app-bar-link app-bar-link--icon" aria-label="Profile">
+            <a
+              href="/profile"
+              className="app-bar-link app-bar-link--icon"
+              aria-label="Profile"
+              onClick={(ev) => {
+                ev.preventDefault()
+                navigate('/profile')
+              }}
+            >
               <ProfileUserIcon />
             </a>
           </div>
@@ -291,7 +290,16 @@ export function Drill() {
         onOpenFilters={() => setFilterSheetOpen(true)}
       />
 
-      {entitlements.trial.active && trialEndsLabel ? (
+      {authApi && meError ? (
+        <p className="drill-error" style={{ margin: '0 1rem 0.5rem' }}>
+          {meError}{' '}
+          <button type="button" className="auth-alt-link" onClick={() => void refetchMe()}>
+            Retry
+          </button>
+        </p>
+      ) : null}
+
+      {effectiveEntitlements.trial.active && trialEndsLabel ? (
         <p className="filter-included-banner" style={{ margin: 0 }}>
           Trial active — exam features on chapters 1–5 until {trialEndsLabel}.
         </p>
@@ -414,7 +422,7 @@ export function Drill() {
       <FilterSheet
         open={filterSheetOpen}
         applied={filters}
-        entitlements={entitlements}
+        entitlements={effectiveEntitlements}
         onClose={() => setFilterSheetOpen(false)}
         onApply={applyFilters}
         onRequestUpgrade={openUpgrade}

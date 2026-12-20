@@ -84,7 +84,8 @@ export function OtpStepPanel({
 
         {captcha}
         {loadingHint ? (
-          <p className="auth-hint" role="status">
+          <p className="auth-hint auth-hint--loading" role="status" aria-busy="true">
+            <span className="auth-hint-spinner" aria-hidden />
             {loadingHint}
           </p>
         ) : null}

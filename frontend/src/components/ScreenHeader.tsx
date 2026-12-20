@@ -1,3 +1,4 @@
+import { navigate } from '../lib/navigate'
 import { AppBarBrand } from './AppBarBrand'
 import { BackChevron } from './BackChevron'
 import '../features/drill/Drill.css'
@@ -14,7 +15,16 @@ type Props = {
 export function ScreenHeader({ title, brand = false, backHref = '/', backLabel = 'Go back' }: Props) {
   return (
     <header className="app-bar app-bar--nav">
-      <a href={backHref} className="app-bar-back" aria-label={backLabel}>
+      <a
+        href={backHref}
+        className="app-bar-back"
+        aria-label={backLabel}
+        onClick={(ev) => {
+          if (!backHref.startsWith('/') || backHref.startsWith('//')) return
+          ev.preventDefault()
+          navigate(backHref)
+        }}
+      >
         <BackChevron />
       </a>
       {brand ? <AppBarBrand /> : <span className="app-bar-title">{title}</span>}

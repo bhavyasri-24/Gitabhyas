@@ -46,29 +46,29 @@
 }
 
 .billing-status-icon--loading {
-  background: rgba(244, 190, 56, 0.2);
-  box-shadow: 0 0 0 0 rgba(107, 124, 61, 0.25);
+  background: rgba(244, 190, 56, 0.18);
+  box-shadow: 0 0 0 0 rgba(244, 190, 56, 0.35);
   animation: billing-pulse 1.6s ease-out infinite;
 }
 
 @keyframes billing-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(107, 124, 61, 0.28);
+    box-shadow: 0 0 0 0 rgba(244, 190, 56, 0.4);
   }
   70% {
-    box-shadow: 0 0 0 0.85rem rgba(107, 124, 61, 0);
+    box-shadow: 0 0 0 0.85rem rgba(244, 190, 56, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(107, 124, 61, 0);
+    box-shadow: 0 0 0 0 rgba(244, 190, 56, 0);
   }
 }
 
 .billing-spinner {
   width: 2.35rem;
   height: 2.35rem;
-  border: 3px solid rgba(107, 124, 61, 0.22);
-  border-top-color: var(--olive);
-  border-right-color: var(--gold);
+  border: 3px solid rgba(143, 111, 15, 0.18);
+  border-top-color: var(--gold);
+  border-right-color: rgba(244, 190, 56, 0.55);
   border-radius: 50%;
   animation: billing-spin 0.75s linear infinite;
 }

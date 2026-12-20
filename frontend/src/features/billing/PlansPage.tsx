@@ -3,6 +3,8 @@ import { createCheckout, type CheckoutPlanId } from '../../api/billing'
 import { ApiError } from '../../api/http'
 import { isAuthEnabled } from '../../api/config'
 import { useAuth } from '../auth/AuthContext'
+import { LoadingScreen } from '../../components/LoadingScreen'
+import '../../components/LoadingScreen.css'
 import { ScreenHeader } from '../../components/ScreenHeader'
 import '../drill/Drill.css'
 
@@ -40,7 +42,12 @@ export function PlansPage() {
   )
 
   return (
-    <div className="drill-shell">
+    <div className="drill-shell drill-shell--loadable">
+      {loadingPlan ? (
+        <div className="loading-overlay loading-overlay--fixed" role="status" aria-live="polite" aria-busy="true">
+          <LoadingScreen embedded message="Opening checkout…" />
+        </div>
+      ) : null}
       <ScreenHeader title="Plans" />
       <div className="drill-scroll">
         {PLANS.map((p) => (
