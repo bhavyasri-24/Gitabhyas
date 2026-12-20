@@ -3,13 +3,12 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useMemo,
   useState,
   type ReactNode,
 } from 'react'
 import { checkSession, logout as apiLogout, refreshSession } from '../../api/auth'
 import { isAuthEnabled } from '../../api/config'
-import { clearTokens, loadStoredTokens, saveTokens } from './authSession'
+import { clearLegacyBrowserAuthStorage } from './authSession'
 
 type AuthContextValue = {
   accessToken: string | null
@@ -17,38 +16,12 @@ type AuthContextValue = {
   authRequired: boolean
   /** Bumps on logout / session kick so AuthFlow remounts with clean state. */
   authFlowEpoch: number
-  setSession: (access: string, refresh: string) => void
+  /** Access token in memory only; refresh lives in httpOnly cookie (set by API). */
+  setSession: (access: string) => void
   signOut: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
-
-async function restoreOrValidate(): Promise<string | null> {
-  const { access, refresh } = loadStoredTokens()
-
-  if (access) {
-    try {
-      await checkSession(access)
-      return access
-    } catch {
-      /* access stale — try refresh */
-    }
-  }
-
-  if (refresh) {
-    try {
-      const t = await refreshSession(refresh)
-      saveTokens(t.access_token, t.refresh_token)
-      return t.access_token
-    } catch {
-      clearTokens()
-    }
-  } else if (access) {
-    clearTokens()
-  }
-
-  return null
-}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const authRequired = isAuthEnabled()
@@ -60,34 +33,45 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setAuthFlowEpoch((n) => n + 1)
   }, [])
 
-  const signOut = useCallback(async () => {
-    const { refresh } = loadStoredTokens()
-    try {
-      await apiLogout(refresh ?? undefined)
-    } catch {
-      /* still clear local session */
-    }
-    clearTokens()
-    setAccessToken(null)
-    bumpAuthFlow()
-  }, [bumpAuthFlow])
+  useEffect(() => {
+    clearLegacyBrowserAuthStorage()
+  }, [])
 
+  /** Restore session via httpOnly refresh cookie — no tokens in browser storage. */
   useEffect(() => {
     if (!authRequired) return
 
     let cancelled = false
-    restoreOrValidate().then((token) => {
-      if (!cancelled) {
-        setAccessToken(token)
-        setIsReady(true)
-      }
-    })
+    void refreshSession()
+      .then((t) => {
+        if (!cancelled) {
+          setAccessToken(t.access_token)
+          setIsReady(true)
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setAccessToken(null)
+          setIsReady(true)
+        }
+      })
+
     return () => {
       cancelled = true
     }
   }, [authRequired])
 
-  /** Re-check with server when another device logs in (one active session). */
+  const signOut = useCallback(async () => {
+    try {
+      await apiLogout()
+    } catch {
+      /* still clear local session */
+    }
+    setAccessToken(null)
+    bumpAuthFlow()
+  }, [bumpAuthFlow])
+
+  /** Re-check when another device logs in (one active session). */
   useEffect(() => {
     if (!authRequired || !accessToken) return
 
@@ -95,18 +79,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         await checkSession(accessToken)
       } catch {
-        const { refresh } = loadStoredTokens()
-        if (refresh) {
-          try {
-            const t = await refreshSession(refresh)
-            saveTokens(t.access_token, t.refresh_token)
-            setAccessToken(t.access_token)
-            return
-          } catch {
-            /* kicked */
-          }
+        try {
+          const t = await refreshSession()
+          setAccessToken(t.access_token)
+          return
+        } catch {
+          /* kicked or expired */
         }
-        clearTokens()
         setAccessToken(null)
         setAuthFlowEpoch((n) => n + 1)
       }
@@ -124,15 +103,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [authRequired, accessToken])
 
-  const setSession = useCallback((access: string, refresh: string) => {
-    saveTokens(access, refresh)
+  const setSession = useCallback((access: string) => {
     setAccessToken(access)
+    setIsReady(true)
   }, [])
 
-  const value = useMemo(
-    () => ({ accessToken, isReady, authRequired, authFlowEpoch, setSession, signOut }),
-    [accessToken, isReady, authRequired, authFlowEpoch, setSession, signOut],
-  )
+  const value = {
+    accessToken,
+    isReady,
+    authRequired,
+    authFlowEpoch,
+    setSession,
+    signOut,
+  }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

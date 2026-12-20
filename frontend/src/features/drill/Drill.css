@@ -17,6 +17,10 @@
   box-shadow: 0 0 0 1px var(--line);
 }
 
+.drill-shell--loadable {
+  position: relative;
+}
+
 .app-bar {
   position: sticky;
   top: 0;
