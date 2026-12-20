@@ -12,6 +12,7 @@ import { useAuth } from './AuthContext'
 import { INDIAN_STATES_AND_UTS } from './indianStates'
 import { OtpStep } from './OtpStep'
 import { PasswordField } from './PasswordField'
+import { BackChevron } from '../../components/BackChevron'
 import './Auth.css'
 
 type Step = 'phone' | 'otp' | 'login' | 'onboarding' | 'reset-password'
@@ -19,19 +20,6 @@ type PhoneIntent = 'register' | 'login'
 
 type ProgressFlow = 'register' | 'login' | 'reset'
 
-function AuthBackIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path
-        d="M15 6l-6 6 6 6"
-        stroke="currentColor"
-        strokeWidth="2.25"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
 
 function resolveProgressFlow(
   step: Step,
@@ -283,7 +271,7 @@ export function AuthFlow() {
       <div className="auth-card" key={step}>
         {showBack ? (
           <button type="button" className="auth-back" onClick={goBack} aria-label="Go back">
-            <AuthBackIcon />
+            <BackChevron />
           </button>
         ) : null}
         <header className="auth-header">

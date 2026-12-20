@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { fetchOrderStatus } from '../../api/billing'
 import { isAuthEnabled } from '../../api/config'
 import { useMe } from '../../hooks/useMe'
 import { useAuth } from '../auth/AuthContext'
+import { ScreenHeader } from '../../components/ScreenHeader'
 import '../drill/Drill.css'
 import './Billing.css'
 
@@ -12,6 +13,15 @@ const UX_MAX_MS = 120_000
 function orderIdFromQuery(): string | null {
   const params = new URLSearchParams(window.location.search)
   return params.get('order_id')
+}
+
+function BillingReturnLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="drill-shell">
+      <ScreenHeader title="Payment" />
+      <div className="billing-return-shell billing-return-shell--with-header">{children}</div>
+    </div>
+  )
 }
 
 function BillingSpinnerIcon() {
@@ -79,24 +89,19 @@ export function BillingReturn() {
 
   if (status === 'succeeded') {
     return (
-      <div className="billing-return-shell">
+      <BillingReturnLayout>
         <div className="billing-return-card" role="status" aria-live="polite">
           <BillingSuccessIcon />
           <p className="hint-kicker billing-return-title">Payment confirmed</p>
           <p className="hint-empty billing-return-body">Your plan is updated. Happy practice!</p>
-          <div className="billing-return-actions">
-            <a href="/" className="btn primary">
-              Continue
-            </a>
-          </div>
         </div>
-      </div>
+      </BillingReturnLayout>
     )
   }
 
   if (status === 'missing_order') {
     return (
-      <div className="billing-return-shell">
+      <BillingReturnLayout>
         <div className="billing-return-card">
           <p className="hint-kicker billing-return-title">Order not found</p>
           <p className="hint-empty billing-return-body">
@@ -104,19 +109,16 @@ export function BillingReturn() {
           </p>
           <div className="billing-return-actions">
             <a href="/plans" className="btn primary">
-              Plans
-            </a>
-            <a href="/" className="btn ghost">
-              Home
+              View plans
             </a>
           </div>
         </div>
-      </div>
+      </BillingReturnLayout>
     )
   }
 
   return (
-    <div className="billing-return-shell">
+    <BillingReturnLayout>
       <div className="billing-return-card" role="status" aria-live="polite" aria-busy={!softWait}>
         <BillingSpinnerIcon />
         <p className="hint-kicker billing-return-title">Confirming payment</p>
@@ -129,11 +131,8 @@ export function BillingReturn() {
           <button type="button" className="btn primary" onClick={() => void poll()}>
             Refresh
           </button>
-          <a href="/plans" className="btn ghost">
-            Plans
-          </a>
         </div>
       </div>
-    </div>
+    </BillingReturnLayout>
   )
 }

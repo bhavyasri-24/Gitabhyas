@@ -1,0 +1,24 @@
+import { AppBarBrand } from './AppBarBrand'
+import { BackChevron } from './BackChevron'
+import '../features/drill/Drill.css'
+
+type Props = {
+  /** Page title (Plans, Payment, …). Omit when `brand` is set. */
+  title?: string
+  /** Show Gitabhyas wordmark instead of a page title. */
+  brand?: boolean
+  backHref?: string
+  backLabel?: string
+}
+
+export function ScreenHeader({ title, brand = false, backHref = '/', backLabel = 'Go back' }: Props) {
+  return (
+    <header className="app-bar app-bar--nav">
+      <a href={backHref} className="app-bar-back" aria-label={backLabel}>
+        <BackChevron />
+      </a>
+      {brand ? <AppBarBrand /> : <span className="app-bar-title">{title}</span>}
+      <span className="app-bar-nav-spacer" aria-hidden />
+    </header>
+  )
+}

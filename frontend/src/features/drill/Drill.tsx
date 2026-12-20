@@ -33,6 +33,7 @@ import { useAuth } from '../auth/AuthContext'
 import { isAuthEnabled } from '../../api/config'
 import { startTrial } from '../../api/trial'
 import { HARD_SLOKAS_UPCOMING } from '../../lib/featureFlags'
+import { ProfileUserIcon } from '../../components/ProfileUserIcon'
 import { FilterBar } from './FilterBar'
 import { FilterSheet } from './FilterSheet'
 import { UpgradeSheet } from './UpgradeSheet'
@@ -49,9 +50,8 @@ function filtersKey(f: PracticeFilters): string {
 }
 
 export function Drill() {
-  const { accessToken, signOut } = useAuth()
+  const { accessToken } = useAuth()
   const authApi = isAuthEnabled()
-  const showLogout = authApi
   const { me, entitlements, loading: meLoading, error: meError, refetch: refetchMe } = useMe(
     accessToken,
     authApi,
@@ -277,14 +277,11 @@ export function Drill() {
     <div className="drill-shell" data-script={gitaScript}>
       <header className="app-bar app-bar--split">
         <span className="app-bar-title">Gitabhyas</span>
-        {showLogout ? (
+        {authApi ? (
           <div className="app-bar-actions">
-            <a href="/profile" className="app-bar-link">
-              Profile
+            <a href="/profile" className="app-bar-link app-bar-link--icon" aria-label="Profile">
+              <ProfileUserIcon />
             </a>
-            <button type="button" className="app-bar-logout" onClick={() => void signOut()}>
-              Log out
-            </button>
           </div>
         ) : null}
       </header>
