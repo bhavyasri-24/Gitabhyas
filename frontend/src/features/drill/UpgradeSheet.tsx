@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { navigate } from '../../lib/navigate'
 import { upgradeCopy, type UpgradeReason } from '../../lib/practiceFilters'
 import { HARD_SLOKAS_UPCOMING } from '../../lib/featureFlags'
 
@@ -67,7 +68,14 @@ export function UpgradeSheet({
               {starting ? 'Starting…' : copy.cta}
             </button>
           ) : (
-            <a href="/plans" className="btn primary">
+            <a
+              href="/plans"
+              className="btn primary"
+              onClick={(ev) => {
+                ev.preventDefault()
+                navigate('/plans')
+              }}
+            >
               {copy.cta}
             </a>
           )}

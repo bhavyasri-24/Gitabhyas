@@ -561,6 +561,24 @@
   text-align: center;
 }
 
+.auth-field-error {
+  margin: 0.35rem 0 0;
+  color: #9a2c24;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.auth-field-hint {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.auth-input--invalid {
+  border-color: #c94a40;
+}
+
 .auth-loading {
   flex: 1;
   display: flex;

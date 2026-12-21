@@ -45,6 +45,8 @@ export type ParsedVerse = {
   effectiveSpeaker?: UvachaSpeaker | null
   /** Uvacha heading for this speaker block (from nearest earlier śloka with uvacha). */
   sectionUvacha?: string | null
+  /** Four-line metre (two lines per pada); Show uses these instead of collapsing to first/last. */
+  displayLines?: string[]
 }
 
 export type AskStyle = 'default' | 'uvacha' | 'number'
