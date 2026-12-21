@@ -1,2 +1,2 @@
-/** Hard / confusion śloka practice — API not shipped yet. */
-export const HARD_SLOKAS_UPCOMING = true
+/** Set false when confusion list + Show UI are ready for users. */
+export const HARD_SLOKAS_UPCOMING = false

@@ -5,6 +5,7 @@ WORKDIR /app
 
 COPY pyproject.toml uv.lock README.md ./
 COPY app ./app
+COPY gita_data ./gita_data
 
 RUN uv sync --frozen --no-dev
 
