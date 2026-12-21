@@ -33,6 +33,7 @@ function fromPadas(
   uvachaDev: string | null,
   pada1Dev: string,
   pada2Dev: string,
+  displayLines?: string[],
 ): ParsedVerse | null {
   const pada1 = cleanPada(pada1Dev)
   const pada2 = cleanPada(pada2Dev)
@@ -46,7 +47,15 @@ function fromPadas(
     speakerAtHeading: uvachaTrim ? speakerFromUvachaDev(uvachaTrim) : undefined,
     pada1: toTelugu(pada1),
     pada2: toTelugu(pada2),
+    displayLines,
   }
+}
+
+function fromFourLineBody(raw: VerseRaw, uvachaDev: string | null, body: string[]): ParsedVerse | null {
+  const displayLines = body.map((line) => toTelugu(cleanPada(line)))
+  const pada1Dev = `${body[0]!} ${body[1]!}`
+  const pada2Dev = `${body[2]!} ${body[3]!}`
+  return fromPadas(raw, uvachaDev, pada1Dev, pada2Dev, displayLines)
 }
 
 /** Split one compacted line: optional uvacha + pada1। + pada2॥ref */
@@ -96,8 +105,17 @@ export function parseVerse(raw: VerseRaw): ParsedVerse | null {
     body.shift()
   }
 
-  if (body.length >= 2) {
-    return fromPadas(raw, uvachaDev, body[0]!, body[body.length - 1]!)
+  if (body.length === 4) {
+    return fromFourLineBody(raw, uvachaDev, body)
+  }
+
+  if (body.length === 2) {
+    return fromPadas(raw, uvachaDev, body[0]!, body[1]!)
+  }
+
+  if (body.length > 2) {
+    const mid = Math.floor(body.length / 2)
+    return fromPadas(raw, uvachaDev, body.slice(0, mid).join(' '), body.slice(mid).join(' '))
   }
 
   if (body.length === 1) {

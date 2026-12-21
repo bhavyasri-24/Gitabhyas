@@ -66,7 +66,8 @@ export function buildPracticeRound(
   if (mode === 'number') {
     return buildAskByNumber(verse, pada)
   }
-  if (mode === 'uvacha' && isUvachaHeadingVerse(verse)) {
+  // Uvacha is sung with pada 1 only; pada-2 cards are always plain word hints.
+  if (mode === 'uvacha' && pada === 'pada1' && isUvachaHeadingVerse(verse)) {
     return buildAskForUvachaPada(verse, pada, 1)
   }
   return buildAskForPada(verse, pada, 2)

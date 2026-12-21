@@ -63,9 +63,9 @@ export function Drill() {
     authApi,
   )
 
-  /** Until /api/me succeeds, never trust cached or guessed entitlements. */
+  /** Free tier only on first load; background /api/me must not reset practice. */
   const effectiveEntitlements =
-    authApi && (meLoading || !me) ? FREE_ENTITLEMENTS : entitlements
+    authApi && meLoading && !me ? FREE_ENTITLEMENTS : entitlements
 
   const [all, setAll] = useState<ParsedVerse[]>([])
   const [gitaScript, setGitaScript] = useState<GitaScript>('devanagari')
@@ -141,7 +141,9 @@ export function Drill() {
     setCurrentCard(null)
     setRound(null)
     setShown(null)
-  }, [deckSettingsKey, allCards])
+    // Reset practice only when filters/deck size change — not on background /api/me.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- allCards is derived from deckSettingsKey
+  }, [deckSettingsKey])
 
   const applyCard = useCallback(
     (card: PracticeCard) => {
@@ -251,7 +253,10 @@ export function Drill() {
 
   useEffect(() => {
     if (!authApi || !effectiveEntitlements.trial.active) return
-    const id = window.setInterval(() => void refetchMe(), 60_000)
+    const id = window.setInterval(
+      () => void refetchMe({ background: true }),
+      5 * 60_000,
+    )
     return () => window.clearInterval(id)
   }, [authApi, effectiveEntitlements.trial.active, refetchMe])
 

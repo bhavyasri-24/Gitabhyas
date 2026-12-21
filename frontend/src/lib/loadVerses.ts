@@ -5,6 +5,17 @@ import type { GitaScript, ParsedVerse, TeluguVerseRow, VerseRaw } from './types'
 
 const TELUGU_URL = '/data/verse_telugu.json'
 
+function splitPadaByWordCounts(pada: string, counts: number[]): string[] {
+  const words = pada.trim().split(/\s+/).filter(Boolean)
+  const lines: string[] = []
+  let offset = 0
+  for (const count of counts) {
+    lines.push(words.slice(offset, offset + count).join(' '))
+    offset += count
+  }
+  return lines
+}
+
 function mergeTeluguOverlay(
   verses: ParsedVerse[],
   telugu: TeluguVerseRow[],
@@ -17,11 +28,19 @@ function mergeTeluguOverlay(
   const merged = verses.map((v) => {
     const row = map.get(v.verseOrder)
     if (!row) return v
+    let displayLines = v.displayLines
+    if (displayLines?.length === 4) {
+      const counts = displayLines.map((line) => line.trim().split(/\s+/).filter(Boolean).length)
+      const p1 = splitPadaByWordCounts(row.pada1, counts.slice(0, 2))
+      const p2 = splitPadaByWordCounts(row.pada2, counts.slice(2, 4))
+      displayLines = [...p1, ...p2]
+    }
     return {
       ...v,
       uvacha: row.uvacha ?? v.uvacha,
       pada1: row.pada1,
       pada2: row.pada2,
+      displayLines,
     }
   })
 
