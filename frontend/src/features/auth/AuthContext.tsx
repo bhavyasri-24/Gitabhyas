@@ -6,8 +6,8 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { ApiError } from '../../api/http'
 import { checkSession, logout as apiLogout, refreshSession } from '../../api/auth'
+import { registerAuthRefreshBridge } from '../../api/authRefreshCoordinator'
 import { isAuthEnabled } from '../../api/config'
 import { clearLegacyBrowserAuthStorage } from './authSession'
 
@@ -37,6 +37,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     clearLegacyBrowserAuthStorage()
   }, [])
+
+  useEffect(() => {
+    if (!authRequired) return
+    registerAuthRefreshBridge({
+      setAccessToken,
+      onSessionExpired: bumpAuthFlow,
+    })
+  }, [authRequired, bumpAuthFlow])
 
   /** Restore session via httpOnly refresh cookie — no tokens in browser storage. */
   useEffect(() => {
@@ -72,44 +80,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     bumpAuthFlow()
   }, [bumpAuthFlow])
 
-  /** Re-check when another device logs in (one active session). */
+  /** Tab focus: one-device kick check; 401/403 refresh is handled inside apiFetch. */
   useEffect(() => {
     if (!authRequired || !accessToken) return
 
-    const shouldTryRefresh = (err: unknown) => {
-      if (err instanceof ApiError) {
-        if (err.status === 0) return false
-        return err.status === 401 || err.status === 403
-      }
-      return false
+    const verify = () => {
+      void checkSession(accessToken).catch(() => {
+        /* apiFetch refreshes on 401/403; on failure clears session via bridge */
+      })
     }
 
-    const verify = async () => {
-      try {
-        await checkSession(accessToken)
-        return
-      } catch (err) {
-        if (!shouldTryRefresh(err)) return
-      }
-      try {
-        const t = await refreshSession()
-        setAccessToken(t.access_token)
-      } catch (err) {
-        if (!shouldTryRefresh(err)) return
-        setAccessToken(null)
-        setAuthFlowEpoch((n) => n + 1)
-      }
-    }
-
-    const onFocus = () => void verify()
+    const onFocus = () => verify()
     window.addEventListener('focus', onFocus)
     document.addEventListener('visibilitychange', onFocus)
-    const interval = window.setInterval(() => void verify(), 10 * 60_000)
 
     return () => {
       window.removeEventListener('focus', onFocus)
       document.removeEventListener('visibilitychange', onFocus)
-      window.clearInterval(interval)
     }
   }, [authRequired, accessToken])
 

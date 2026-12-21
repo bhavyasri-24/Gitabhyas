@@ -30,14 +30,17 @@ export function BookPanel({ verses, showVerseNumbers = false }: Props) {
                 </span>
               ) : null}
               <div className="book-verse-text">
-                <p className="book-pada">
-                  {v.pada1}
-                  <span className="danda">।</span>
-                </p>
-                <p className="book-pada">
-                  {v.pada2}
-                  <span className="danda">॥</span>
-                </p>
+                {(v.displayLines?.length ? v.displayLines : [v.pada1, v.pada2]).map((line, idx, lines) => {
+                  const isQuad = lines.length === 4
+                  const danda =
+                    isQuad && idx === 1 ? '।' : isQuad && idx === 3 ? '॥' : !isQuad && idx === 0 ? '।' : !isQuad && idx === 1 ? '॥' : null
+                  return (
+                    <p key={idx} className="book-pada">
+                      {line}
+                      {danda ? <span className="danda">{danda}</span> : null}
+                    </p>
+                  )
+                })}
               </div>
             </div>
           </div>
