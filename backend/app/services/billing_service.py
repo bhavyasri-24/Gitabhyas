@@ -20,11 +20,13 @@ from app.repositories.payment_repo import (
     STATUS_PENDING,
     STATUS_SUCCEEDED,
 )
+from app.repositories import subscription_repo
 from app.repositories.subscription_repo import FREE_PLAN_ID, upgrade_active_subscription
+from app.services import trial_service
 
 logger = logging.getLogger("gitabhyas.billing")
 
-PAID_PLAN_IDS: frozenset[str] = frozenset({"CHAPTERS", "PRO", "CONFUSION"})
+PAID_PLAN_IDS: frozenset[str] = frozenset({"PLUS", "PRO", "PREMIUM"})
 
 
 def _paid_at_from_cf(cf_status: cashfree_adapter.CashfreeOrderStatus) -> datetime:
@@ -232,6 +234,9 @@ def apply_paid_order(
         paid_at=when,
         period_days=settings.billing_period_days,
     )
+    user = user_repo.get_by_id(db, payment.user_id)
+    if user is not None:
+        trial_service.consume_trial_on_purchase(db, user, when=when)
     payment_repo.update_status(
         db,
         payment,
@@ -349,4 +354,35 @@ def get_order_status(
         "plan_id": payment.plan_id,
         "amount_inr": payment.amount_inr,
         "paid_at": payment.paid_at.isoformat() if payment.paid_at else None,
+    }
+
+
+def cancel_subscription_at_period_end(
+    db: Session,
+    *,
+    user_id: uuid.UUID,
+) -> dict[str, Any]:
+    """Stop renewal; paid entitlements continue until current_period_end, then row becomes FREE."""
+    now = datetime.now(UTC)
+    try:
+        sub = subscription_repo.cancel_subscription_at_period_end(db, user_id=user_id, now=now)
+    except ValueError as exc:
+        code = str(exc)
+        if code == "no_paid_subscription":
+            raise BillingError(
+                "No paid subscription to cancel.",
+                code="no_paid_subscription",
+                status_code=404,
+            ) from exc
+        raise BillingError(
+            "Subscription is not active.",
+            code="subscription_not_active",
+            status_code=409,
+        ) from exc
+    db.commit()
+    return {
+        "plan_id": sub.plan_id,
+        "access_ends_at": sub.current_period_end,
+        "cancel_at_period_end": sub.cancel_at_period_end,
+        "canceled_at": sub.canceled_at,
     }

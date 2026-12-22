@@ -1,6 +1,6 @@
 import { apiFetch } from './http'
 
-export type CheckoutPlanId = 'CHAPTERS' | 'PRO' | 'CONFUSION'
+export type CheckoutPlanId = 'PLUS' | 'PRO' | 'PREMIUM'
 
 export type CheckoutResponse = {
   order_id: string

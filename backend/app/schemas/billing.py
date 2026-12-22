@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-CheckoutPlanId = Literal["CHAPTERS", "PRO", "CONFUSION"]
+CheckoutPlanId = Literal["PLUS", "PRO", "PREMIUM"]
 
 
 class CheckoutRequest(BaseModel):
@@ -27,3 +27,10 @@ class OrderStatusResponse(BaseModel):
 
 class WebhookAckResponse(BaseModel):
     ok: bool = True
+
+
+class SubscriptionCancelResponse(BaseModel):
+    plan_id: str
+    access_ends_at: datetime | None
+    cancel_at_period_end: bool
+    canceled_at: datetime | None

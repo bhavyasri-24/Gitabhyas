@@ -5,8 +5,6 @@ import type { ParsedVerse, PracticeFilters, UvachaSpeaker } from './types'
 import type { PadaSlot } from './practiceDeck'
 import { filterByChapters } from './verseOrder'
 
-const CONFUSION_VERSE_ORDERS = new Set<number>()
-
 export const ALL_CHAPTER_NUMBERS = Array.from({ length: 18 }, (_, i) => i + 1)
 
 export const FREE_CHAPTER_NUMBERS = [1, 2, 3, 4, 5] as const
@@ -27,10 +25,11 @@ export const FILTER_DESCRIPTIONS = {
   chaptersLocked: 'Chapters 6–18 need an upgrade. Tap a locked number to learn more.',
   pada: 'First half of the verse (Pada 1), second half (Pada 2), or both.',
   uvachas:
-    'All = all ślokas (uvacha headings get uvacha + 1 word; others 2 words). Pick speakers = only those speakers’ uvacha-opening ślokas.',
+    'All = every śloka in your chapters (Ask = 2 words). Pick speakers = only their uvacha-opening ślokas (Ask = uvacha + 1 word, then Next word).',
   askByNumber:
     'Ask shows chapter.verse only. All speakers = every śloka; specific speakers = numbered uvacha-heading ślokas only.',
-  confusionOnly: 'Hard śloka list — coming soon.',
+  confusionOnly:
+    'On Show: mark confusing ślokas (★) and list similar-sounding pairs in your group. Ask still uses your other filters.',
 } as const
 
 export function allowedChapterNumbers(maxChapter: number): number[] {
@@ -72,12 +71,6 @@ export function applyPracticeFilters(
         set.has(v.effectiveSpeaker) &&
         Boolean(v.uvacha?.trim()),
     )
-  }
-
-  if (filters.confusionOnly && hasFeature(ent, 'CONFUSION')) {
-    if (CONFUSION_VERSE_ORDERS.size > 0) {
-      pool = pool.filter((v) => CONFUSION_VERSE_ORDERS.has(v.verseOrder))
-    }
   }
 
   if (
@@ -162,7 +155,7 @@ export function filtersSummaryPills(
     pills.push({ id: 'number', label: 'Number on' })
   }
   if (filters.confusionOnly && hasFeature(ent, 'CONFUSION')) {
-    pills.push({ id: 'hard', label: 'Hard on' })
+    pills.push({ id: 'hard', label: 'Confusion on' })
   }
   return pills
 }
@@ -193,31 +186,31 @@ export function upgradeCopy(reason: UpgradeReason): {
     case 'chapter':
       return {
         title: 'Chapters 6–18',
-        body: 'Free practice covers chapters 1–5. Unlock the full Gita with the Chapters plan (₹20/mo) or higher.',
+        body: 'Free practice covers chapters 1–5. Unlock the full Gita with Plus (₹20/mo) or higher.',
         cta: 'View plans',
       }
     case 'uvacha':
       return {
         title: 'Practice by speaker',
-        body: 'Filter by Dhritarashtra, Sanjaya, Arjuna, or Bhagavan. Start a free 3-day trial (chapters 1–5) or subscribe to Pro.',
-        cta: 'Start 3-day trial',
+        body: 'Filter by Dhritarashtra, Sanjaya, Arjuna, or Bhagavan. Included in Pro (₹50/mo).',
+        cta: 'View plans',
       }
     case 'numbering':
       return {
         title: 'Ask by śloka number',
-        body: 'Get hints as chapter.verse numbers (exam style). Try free for 3 days or unlock with Pro.',
-        cta: 'Start 3-day trial',
+        body: 'Get hints as chapter.verse numbers (exam style). Included in Premium (₹80/mo).',
+        cta: 'View plans',
       }
     case 'confusion':
       return {
         title: 'Hard ślokas',
-        body: 'Focused practice on your hardest ślokas. Coming soon on the Confusion plan.',
+        body: 'Similar-sounding groups and hard ślokas in Show. Included in Pro (₹50/mo) and Premium.',
         cta: 'View plans',
       }
     default:
       return {
         title: 'Upgrade practice',
-        body: 'Choose a plan for all chapters, speakers, numbering, and hard ślokas.',
+        body: 'Plus, Pro, and Premium — chapters, speakers, hard ślokas, and exam numbering.',
         cta: 'View plans',
       }
   }

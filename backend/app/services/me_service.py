@@ -7,15 +7,17 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from app.db.models.user import User
-from app.repositories import user_repo
+from app.repositories import subscription_repo, user_repo
+from app.repositories.subscription_repo import FREE_PLAN_ID
 from app.schemas.me import (
     MePlanSchema,
     MeProfilePatchRequest,
     MeProfileSchema,
     MeResponse,
+    MeSubscriptionSchema,
     MeTrialSchema,
 )
-from app.services import entitlement_service
+from app.services import app_settings_service, entitlement_service
 
 
 def profile_from_user(user: User) -> MeProfileSchema:
@@ -44,6 +46,15 @@ def build_me_response(
     now: datetime | None = None,
 ) -> MeResponse:
     ent = entitlement_service.resolve_for_user(db, user, now=now)
+    sub = subscription_repo.get_active_for_user(db, user.id)
+    if ent.plan_id != FREE_PLAN_ID and sub is not None and sub.plan_id != FREE_PLAN_ID:
+        me_subscription = MeSubscriptionSchema(
+            access_ends_at=sub.current_period_end,
+            cancel_at_period_end=bool(sub.cancel_at_period_end),
+            canceled_at=sub.canceled_at,
+        )
+    else:
+        me_subscription = MeSubscriptionSchema()
     return MeResponse(
         user_id=str(user.id),
         phone=user.phone,
@@ -54,8 +65,12 @@ def build_me_response(
         trial=MeTrialSchema(
             active=ent.trial_active,
             ends_at=ent.trial_ends_at,
-            eligible=user.trial_started_at is None,
+            eligible=user.trial_started_at is None
+            and app_settings_service.is_trial_self_service_enabled(db, user),
+            used=user.trial_started_at is not None,
+            self_service_enabled=app_settings_service.is_trial_self_service_enabled(db, user),
         ),
+        subscription=me_subscription,
         confusion_teaser_percent=ent.confusion_teaser_pct,
         profile=profile_from_user(user),
     )

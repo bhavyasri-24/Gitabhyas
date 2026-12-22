@@ -88,6 +88,14 @@ def _patch_repos(
         "list_feature_ids_for_plan",
         lambda _db, pid: list(features_by_plan.get(pid, [])),
     )
+    monkeypatch.setattr(
+        "app.services.me_service.app_settings_service.is_trial_self_service_enabled",
+        lambda _db, _user=None: False,
+    )
+    monkeypatch.setattr(
+        "app.services.app_settings_service.is_trial_self_service_enabled",
+        lambda _db, _user=None: False,
+    )
 
 
 def test_me_service_free_user(monkeypatch) -> None:
@@ -116,15 +124,15 @@ def test_me_service_trial_unions_features_on_free(monkeypatch) -> None:
     assert me is not None
     assert me.trial.active is True
     assert me.trial.ends_at == ends
-    assert me.features == ["UVACHA", "NUMBERING"]
+    assert me.features == ["UVACHA", "NUMBERING", "CONFUSION"]
     assert me.confusion_teaser_percent == 0
 
 
 def test_me_service_pro_plan(monkeypatch) -> None:
     user = _user()
-    plan = _plan("PRO", "Pro", max_chapter=18, teaser=15)
+    plan = _plan("PRO", "Pro", max_chapter=18, teaser=0)
     sub = _subscription(user.id, "PRO")
-    pro_features = ["ALL_CHAPTERS", "UVACHA", "NUMBERING"]
+    pro_features = ["ALL_CHAPTERS", "UVACHA", "CONFUSION"]
     _patch_repos(
         monkeypatch,
         user=user,
@@ -138,7 +146,7 @@ def test_me_service_pro_plan(monkeypatch) -> None:
     assert me.plan.id == "PRO"
     assert me.max_chapter == 18
     assert me.features == pro_features
-    assert me.confusion_teaser_percent == 15
+    assert me.confusion_teaser_percent == 0
 
 
 def test_get_me_http_with_real_me_stack(monkeypatch) -> None:

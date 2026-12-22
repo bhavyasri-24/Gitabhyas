@@ -55,6 +55,14 @@ def test_build_me_response_uses_entitlements(monkeypatch) -> None:
         "resolve_for_user",
         lambda _db, _user, now=None: resolved,
     )
+    monkeypatch.setattr(
+        "app.services.me_service.app_settings_service.is_trial_self_service_enabled",
+        lambda _db, _user=None: False,
+    )
+    monkeypatch.setattr(
+        "app.services.me_service.subscription_repo.get_active_for_user",
+        lambda _db, _uid: None,
+    )
 
     me = build_me_response(db, user)
     assert me.user_id == str(user_id)
@@ -63,5 +71,5 @@ def test_build_me_response_uses_entitlements(monkeypatch) -> None:
     assert me.features == ["UVACHA", "NUMBERING", "CONFUSION"]
     assert me.trial.active is True
     assert me.trial.ends_at == ends
-    assert me.trial.eligible is True
+    assert me.trial.eligible is False
     assert me.confusion_teaser_percent == 0

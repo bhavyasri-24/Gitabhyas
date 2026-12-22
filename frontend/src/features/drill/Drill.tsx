@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { BookPanel } from '../../components/BookPanel'
+import { ConfusionGroupPanel } from '../../components/ConfusionGroupPanel'
 import { FREE_ENTITLEMENTS, hasFeature } from '../../lib/entitlements'
 import { useMe } from '../../hooks/useMe'
 import { loadVerseCorpus } from '../../lib/loadVerses'
@@ -21,12 +22,16 @@ import {
   type PracticeCard,
   type PracticeQueue,
 } from '../../lib/practiceDeck'
+import { fetchConfusionShow } from '../../api/confusion'
 import {
-  SHOW_WINDOW,
+  buildLocalShowView,
+  buildShowViewFromApi,
+  type ShowView,
+} from '../../lib/showView'
+import {
   buildAskForPada,
   buildAskForUvachaPada,
   buildPracticeRound,
-  showWindow,
 } from '../../lib/verseOrder'
 import type { AskRound, GitaScript, ParsedVerse, PracticeFilters } from '../../lib/types'
 import { useAuth } from '../auth/AuthContext'
@@ -47,7 +52,6 @@ function filtersKey(f: PracticeFilters): string {
     uvachas: [...f.uvachas].sort(),
     padas: [...f.padas].sort(),
     askByNumber: f.askByNumber,
-    confusionOnly: f.confusionOnly,
   })
 }
 
@@ -72,11 +76,11 @@ export function Drill() {
   const [practiceQueue, setPracticeQueue] = useState<PracticeQueue | null>(null)
   const [currentCard, setCurrentCard] = useState<PracticeCard | null>(null)
   const [round, setRound] = useState<AskRound | null>(null)
-  const [shown, setShown] = useState<ParsedVerse[] | null>(null)
-
+  const [shown, setShown] = useState<ShowView | null>(null)
   const canNumber = hasFeature(effectiveEntitlements, 'NUMBERING')
   const canUvacha = hasFeature(effectiveEntitlements, 'UVACHA')
   const canConfusion = !HARD_SLOKAS_UPCOMING && hasFeature(effectiveEntitlements, 'CONFUSION')
+  const confusionShowOn = filters.confusionOnly && canConfusion
 
   useEffect(() => {
     let cancelled = false
@@ -109,7 +113,8 @@ export function Drill() {
   )
 
   const uvachaNumbering = isUvachaNumberingMode(filters, effectiveEntitlements)
-  const uvachaAsk = canUvacha && !filters.askByNumber
+  const uvachaAsk =
+    canUvacha && !filters.askByNumber && filters.uvachas.length > 0
 
   const buildRound = useCallback(
     (verse: ParsedVerse, pada: 'pada1' | 'pada2') => {
@@ -169,10 +174,18 @@ export function Drill() {
 
   const onShow = useCallback(() => {
     if (!round) return
-    setShown(
-      showWindow(all, round.verse.verseOrder, effectiveEntitlements.maxChapter, SHOW_WINDOW),
-    )
-  }, [all, round, effectiveEntitlements.maxChapter])
+    const anchor = round.verse
+    const applyLocal = () => {
+      setShown(buildLocalShowView(all, anchor, effectiveEntitlements.maxChapter))
+    }
+    if (authApi && accessToken && confusionShowOn) {
+      void fetchConfusionShow(accessToken, anchor.verseOrder)
+        .then((payload) => setShown(buildShowViewFromApi(all, payload)))
+        .catch(() => applyLocal())
+    } else {
+      applyLocal()
+    }
+  }, [all, round, effectiveEntitlements.maxChapter, authApi, accessToken, confusionShowOn])
 
   const onNextWord = useCallback(() => {
     if (!round || filters.askByNumber) return
@@ -251,6 +264,7 @@ export function Drill() {
     () => filtersSummaryPills(filters, effectiveEntitlements),
     [filters, effectiveEntitlements],
   )
+  const showPassageNumbers = true
   const inRound = Boolean(currentCard && round)
   const canNextWord = Boolean(
     round && !filters.askByNumber && round.wordCount < round.maxWords,
@@ -305,7 +319,7 @@ export function Drill() {
 
       {effectiveEntitlements.trial.active && trialEndsLabel ? (
         <p className="filter-included-banner" style={{ margin: 0 }}>
-          Trial active — exam features on chapters 1–5 until {trialEndsLabel}.
+          Trial active — speakers, numbering, and hard ślokas on chapters 1–5 until {trialEndsLabel}.
         </p>
       ) : null}
 
@@ -386,7 +400,21 @@ export function Drill() {
 
         {shown ? (
           <section className="answer-block" aria-label="Shown passage">
-            <BookPanel verses={shown} showVerseNumbers />
+            <BookPanel
+              verses={shown.window}
+              showVerseNumbers={showPassageNumbers}
+              confusionHighlightOrders={
+                confusionShowOn ? shown.confusionInWindowOrders : []
+              }
+            />
+            {confusionShowOn &&
+            shown.showConfusionPanel &&
+            shown.confusionGroup.length > 0 ? (
+              <ConfusionGroupPanel
+                verses={shown.confusionGroup}
+                anchorOrder={round?.verse.verseOrder ?? shown.confusionGroup[0]!.verseOrder}
+              />
+            ) : null}
           </section>
         ) : null}
       </div>

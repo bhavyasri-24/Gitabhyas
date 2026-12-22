@@ -13,6 +13,7 @@ export type PracticeFilters = {
   uvachas: UvachaSpeaker[]
   padas: ('pada1' | 'pada2')[]
   askByNumber: boolean
+  /** When on (with CONFUSION entitlement), Show marks similar-sounding groups — does not limit Ask deck. */
   confusionOnly: boolean
 }
 

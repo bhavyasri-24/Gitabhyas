@@ -82,6 +82,7 @@ def test_apply_paid_order_upgrades_subscription(monkeypatch) -> None:
         "upgrade_active_subscription",
         lambda _db, **kwargs: upgraded,
     )
+    monkeypatch.setattr(billing_service.user_repo, "get_by_id", lambda _db, _uid: None)
     updated = []
     monkeypatch.setattr(
         billing_service.payment_repo,

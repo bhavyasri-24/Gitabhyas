@@ -63,6 +63,10 @@ class Settings(BaseSettings):
     trial_days: int = 3
     # When > 0, overrides trial_days (local testing — e.g. 10 = ten-minute trial).
     trial_duration_minutes: int = 0
+    # Fallback if feature_flag_buckets has no trial row. Support feature-flags API overrides.
+    trial_self_service_enabled: bool = False
+    # X-Support-Secret header for POST /api/support/users/entitlements (empty = route disabled).
+    support_api_secret: str = ""
 
 
 @lru_cache
