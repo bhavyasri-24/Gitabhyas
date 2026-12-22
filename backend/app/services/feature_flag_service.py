@@ -11,7 +11,6 @@ from app.core.feature_flags import (
     METADATA_BITSET_KEY,
     apply_flag_map,
     bit_on,
-    decode_named,
 )
 from app.db.models.user import User
 from app.repositories import feature_flag_repo

@@ -12,7 +12,7 @@ from app.repositories import subscription_repo, user_repo
 from app.repositories.subscription_repo import FREE_PLAN_ID
 from app.schemas.support import SupportUserEntitlementsRequest, SupportUserEntitlementsResponse
 from app.core.feature_flags import METADATA_BITSET_KEY, decode_named
-from app.services import entitlement_service, feature_flag_service, me_service, trial_service
+from app.services import feature_flag_service, me_service, trial_service
 from app.services.entitlement_service import SUPPORT_FEATURE_IDS, support_feature_list
 
 

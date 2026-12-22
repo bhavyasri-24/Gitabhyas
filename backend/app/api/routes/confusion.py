@@ -14,7 +14,7 @@ router = APIRouter(prefix="/api/confusion", tags=["confusion"])
 
 @router.get("/verse-orders", response_model=ConfusionVerseOrdersResponse)
 def get_confusion_verse_orders(
-    _ent: ResolvedEntitlements = Depends(require_confusion_access),
+    ent: ResolvedEntitlements = Depends(require_confusion_access),
 ) -> ConfusionVerseOrdersResponse:
     return ConfusionVerseOrdersResponse(
         verse_orders=confusion_index_service.confusion_verse_orders_for_max_chapter(
