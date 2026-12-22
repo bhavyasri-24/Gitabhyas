@@ -21,7 +21,7 @@ export function UpgradeSheet({
   const [error, setError] = useState<string | null>(null)
 
   const showTrialCta =
-    (reason === 'uvacha' || reason === 'numbering') &&
+    (reason === 'uvacha' || reason === 'numbering' || reason === 'confusion') &&
     trialEligible &&
     Boolean(onStartTrial)
 

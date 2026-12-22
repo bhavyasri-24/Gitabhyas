@@ -107,24 +107,27 @@ export function FilterSheet({
     })
   }
 
-  const setToggle = useCallback(
-    (key: 'askByNumber' | 'confusionOnly', value: boolean) => {
-      if (key === 'askByNumber') {
-        if (value && !canNumber) {
-          onRequestUpgrade('numbering')
-          return
-        }
+  const setAskByNumber = useCallback(
+    (value: boolean) => {
+      if (value && !canNumber) {
+        onRequestUpgrade('numbering')
+        return
       }
-      if (key === 'confusionOnly') {
-        if (HARD_SLOKAS_UPCOMING) return
-        if (value && !canConfusion) {
-          onRequestUpgrade('confusion')
-          return
-        }
-      }
-      setDraft((d) => ({ ...d, [key]: value }))
+      setDraft((d) => ({ ...d, askByNumber: value }))
     },
-    [canNumber, canConfusion, onRequestUpgrade],
+    [canNumber, onRequestUpgrade],
+  )
+
+  const setConfusionShow = useCallback(
+    (value: boolean) => {
+      if (HARD_SLOKAS_UPCOMING) return
+      if (value && !canConfusion) {
+        onRequestUpgrade('confusion')
+        return
+      }
+      setDraft((d) => ({ ...d, confusionOnly: value }))
+    },
+    [canConfusion, onRequestUpgrade],
   )
 
   const reset = () => setDraft(defaultPracticeFilters())
@@ -240,16 +243,16 @@ export function FilterSheet({
               badge={!canNumber ? 'Pro' : undefined}
               value={draft.askByNumber}
               locked={!canNumber}
-              onChange={(on) => setToggle('askByNumber', on)}
+              onChange={(on) => setAskByNumber(on)}
               onLocked={() => onRequestUpgrade('numbering')}
             />
             <OnOffPills
-              label="Hard ślokas"
+              label="Confusion ślokas"
               description={FILTER_DESCRIPTIONS.confusionOnly}
-              badge={HARD_SLOKAS_UPCOMING ? 'Soon' : !canConfusion ? 'Trial+' : undefined}
+              badge={HARD_SLOKAS_UPCOMING ? 'Soon' : !canConfusion ? 'Pro' : undefined}
               value={draft.confusionOnly}
               locked={HARD_SLOKAS_UPCOMING || !canConfusion}
-              onChange={(on) => setToggle('confusionOnly', on)}
+              onChange={(on) => setConfusionShow(on)}
               onLocked={() => {
                 if (!HARD_SLOKAS_UPCOMING) onRequestUpgrade('confusion')
               }}

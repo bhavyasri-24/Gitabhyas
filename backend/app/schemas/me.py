@@ -14,8 +14,22 @@ class MeTrialSchema(BaseModel):
     active: bool
     ends_at: datetime | None = None
     eligible: bool = Field(
-        description="True when this account has never started a trial (one per phone).",
+        description="True when self-serve trial can be started (never used and TRIAL_SELF_SERVICE_ENABLED).",
     )
+    used: bool = Field(
+        description="True after any trial start (self-serve or support grant).",
+    )
+    self_service_enabled: bool = Field(
+        description="True when the trial flag is on globally or for this user.",
+    )
+
+
+class MeSubscriptionSchema(BaseModel):
+    """Paid period and cancellation; null dates when on FREE."""
+
+    access_ends_at: datetime | None = None
+    cancel_at_period_end: bool = False
+    canceled_at: datetime | None = None
 
 
 class MeProfileSchema(BaseModel):
@@ -44,5 +58,6 @@ class MeResponse(BaseModel):
     max_chapter: int
     features: list[str]
     trial: MeTrialSchema
+    subscription: MeSubscriptionSchema
     confusion_teaser_percent: int
     profile: MeProfileSchema

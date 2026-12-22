@@ -33,7 +33,18 @@ def test_start_trial_sets_clock_once(monkeypatch) -> None:
     monkeypatch.setattr("app.services.trial_service.user_repo.get_by_id", get_by_id)
     monkeypatch.setattr(
         "app.services.trial_service.get_settings",
-        lambda: type("S", (), {"trial_days": 3, "trial_duration_minutes": 0})(),
+        lambda: type(
+            "S",
+            (),
+            {
+                "trial_days": 3,
+                "trial_duration_minutes": 0,
+            },
+        )(),
+    )
+    monkeypatch.setattr(
+        "app.services.trial_service.app_settings_service.is_trial_self_service_enabled",
+        lambda _db, _user=None: True,
     )
     monkeypatch.setattr(
         "app.services.trial_service.me_service.build_me_response",
@@ -47,6 +58,28 @@ def test_start_trial_sets_clock_once(monkeypatch) -> None:
     db.commit.assert_called_once()
 
 
+def _enable_self_service(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        "app.services.trial_service.app_settings_service.is_trial_self_service_enabled",
+        lambda _db, _user=None: True,
+    )
+
+
+def test_start_trial_disabled_when_self_service_off(monkeypatch) -> None:
+    from app.core.trial_errors import TrialError
+
+    user_id = uuid.uuid4()
+    user = User(id=user_id, phone="+919999999999")
+    db = MagicMock()
+    monkeypatch.setattr("app.services.trial_service.user_repo.get_by_id", lambda _db, _uid: user)
+    monkeypatch.setattr(
+        "app.services.trial_service.app_settings_service.is_trial_self_service_enabled",
+        lambda _db, _user=None: False,
+    )
+    with pytest.raises(TrialError, match="not available"):
+        trial_service.start_trial(db, user_id=user_id)
+
+
 def test_start_trial_rejects_second_start() -> None:
     user_id = uuid.uuid4()
     user = User(
@@ -57,6 +90,7 @@ def test_start_trial_rejects_second_start() -> None:
     )
     db = MagicMock()
     monkeypatch = pytest.MonkeyPatch()
+    _enable_self_service(monkeypatch)
     monkeypatch.setattr(
         "app.services.trial_service.user_repo.get_by_id",
         lambda _db, _uid: user,
@@ -76,6 +110,7 @@ def test_start_trial_rejects_while_active() -> None:
     )
     db = MagicMock()
     monkeypatch = pytest.MonkeyPatch()
+    _enable_self_service(monkeypatch)
     monkeypatch.setattr(
         "app.services.trial_service.user_repo.get_by_id",
         lambda _db, _uid: user,

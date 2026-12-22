@@ -4,7 +4,13 @@ from fastapi.testclient import TestClient
 
 from app.api import deps
 from app.main import app
-from app.schemas.me import MePlanSchema, MeProfileSchema, MeResponse, MeTrialSchema
+from app.schemas.me import (
+    MePlanSchema,
+    MeProfileSchema,
+    MeResponse,
+    MeSubscriptionSchema,
+    MeTrialSchema,
+)
 
 client = TestClient(app)
 
@@ -17,7 +23,14 @@ def _sample_me(user_id: uuid.UUID) -> MeResponse:
         plan=MePlanSchema(id="FREE", name="Free"),
         max_chapter=5,
         features=[],
-        trial=MeTrialSchema(active=False, ends_at=None, eligible=True),
+        trial=MeTrialSchema(
+            active=False,
+            ends_at=None,
+            eligible=True,
+            used=False,
+            self_service_enabled=True,
+        ),
+        subscription=MeSubscriptionSchema(),
         confusion_teaser_percent=0,
         profile=MeProfileSchema(language="te"),
     )

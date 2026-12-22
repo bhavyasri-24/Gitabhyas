@@ -9,9 +9,19 @@ import { ScreenHeader } from '../../components/ScreenHeader'
 import '../drill/Drill.css'
 
 const PLANS: { id: CheckoutPlanId; name: string; price: number; blurb: string }[] = [
-  { id: 'CHAPTERS', name: 'Chapters', price: 20, blurb: 'All chapters 1–18' },
-  { id: 'PRO', name: 'Pro', price: 50, blurb: 'Chapters + uvacha + ask by number' },
-  { id: 'CONFUSION', name: 'Confusion', price: 80, blurb: 'Full hard-śloka practice' },
+  { id: 'PLUS', name: 'Plus', price: 20, blurb: 'All chapters 1–18' },
+  {
+    id: 'PRO',
+    name: 'Pro',
+    price: 50,
+    blurb: 'Plus + practice by speaker (uvacha) + hard / similar-sounding ślokas',
+  },
+  {
+    id: 'PREMIUM',
+    name: 'Premium',
+    price: 80,
+    blurb: 'Pro + ask by śloka number (exam-style chapter.verse hints)',
+  },
 ]
 
 export function PlansPage() {

@@ -9,6 +9,14 @@ export type MeTrial = {
   active: boolean
   ends_at: string | null
   eligible: boolean
+  used: boolean
+  self_service_enabled: boolean
+}
+
+export type MeSubscription = {
+  access_ends_at: string | null
+  cancel_at_period_end: boolean
+  canceled_at: string | null
 }
 
 export type MeProfile = {
@@ -26,6 +34,7 @@ export type MeResponse = {
   max_chapter: number
   features: string[]
   trial: MeTrial
+  subscription: MeSubscription
   confusion_teaser_percent: number
   profile: MeProfile
 }
