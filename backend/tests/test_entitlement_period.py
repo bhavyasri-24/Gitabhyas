@@ -17,10 +17,17 @@ def test_expired_paid_period_treated_as_free(monkeypatch) -> None:
         current_period_end=datetime.now(UTC) - timedelta(days=1),
     )
     db = MagicMock()
+    monkeypatch.setattr(db, "commit", lambda: None)
+    get_calls = {"n": 0}
+
+    def get_sub(_db, _uid):
+        get_calls["n"] += 1
+        return sub
+
     monkeypatch.setattr(
         entitlement_service.subscription_repo,
         "get_active_for_user",
-        lambda _db, _uid: sub,
+        get_sub,
     )
     def mock_plan(_db, pid: str):
         return MagicMock(
@@ -39,3 +46,4 @@ def test_expired_paid_period_treated_as_free(monkeypatch) -> None:
     ent = entitlement_service.resolve_for_user(db, user)
     assert ent.plan_id == FREE_PLAN_ID
     assert ent.max_chapter == 5
+    assert sub.plan_id == FREE_PLAN_ID

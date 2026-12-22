@@ -8,6 +8,7 @@ from app.api.routes import (
     confusion,
     health,
     me,
+    support,
     trial,
 )
 
@@ -18,5 +19,6 @@ api_router.include_router(auth_sessions.router)
 api_router.include_router(me.router)
 api_router.include_router(confusion.router)
 api_router.include_router(trial.router)
+api_router.include_router(support.router)
 api_router.include_router(billing_checkout.router)
 api_router.include_router(billing_webhook.router)

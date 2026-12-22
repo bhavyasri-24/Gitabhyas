@@ -29,6 +29,11 @@ def build_show_for_anchor(
     group_orders = (
         confusion_index_service.group_verse_orders(group) if show_panel and group else []
     )
+    group_orders = confusion_index_service.filter_group_orders_for_max_chapter(
+        group_orders,
+        max_chapter,
+    )
+    show_panel = len(group_orders) >= 2
     group_set = set(group_orders)
     in_window = [o for o in window if o in group_set] if show_panel else []
 

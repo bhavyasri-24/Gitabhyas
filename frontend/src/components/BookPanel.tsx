@@ -37,14 +37,13 @@ export function BookPanel({
         const displayLines = v.displayLines?.length ? v.displayLines : [v.pada1, v.pada2]
         return (
           <div key={v.verseOrder} className="book-verse">
-            {showUvacha ? <p className="book-uvacha">{v.uvacha}</p> : null}
-            <div className={showVerseNumbers ? 'book-verse-row' : undefined}>
-              {isConfusion ? (
-                <span className="book-verse-star" aria-hidden="true">
-                  ★
-                </span>
-              ) : null}
-              {showVerseNumbers ? (
+            {isConfusion ? (
+              <span className="book-verse-star" aria-hidden="true">
+                ★
+              </span>
+            ) : null}
+            {showVerseNumbers ? (
+              <p className="book-verse-ref">
                 <span
                   className={
                     'verse-num verse-num--show' + (isAnchor ? ' verse-num--anchor' : '')
@@ -54,28 +53,29 @@ export function BookPanel({
                 >
                   {refLabel}
                 </span>
-              ) : null}
-              <div className="book-verse-text">
-                {displayLines.map((line, idx, lines) => {
-                  const isQuad = lines.length === 4
-                  const danda =
-                    isQuad && idx === 1
-                      ? '।'
-                      : isQuad && idx === 3
-                        ? '॥'
-                        : !isQuad && idx === 0
-                          ? '।'
-                          : !isQuad && idx === 1
-                            ? '॥'
-                            : null
-                  return (
-                    <p key={idx} className="book-pada">
-                      {line}
-                      {danda ? <span className="danda">{danda}</span> : null}
-                    </p>
-                  )
-                })}
-              </div>
+              </p>
+            ) : null}
+            {showUvacha ? <p className="book-uvacha">{v.uvacha}</p> : null}
+            <div className="book-verse-text">
+              {displayLines.map((line, idx, lines) => {
+                const isQuad = lines.length === 4
+                const danda =
+                  isQuad && idx === 1
+                    ? '।'
+                    : isQuad && idx === 3
+                      ? '॥'
+                      : !isQuad && idx === 0
+                        ? '।'
+                        : !isQuad && idx === 1
+                          ? '॥'
+                          : null
+                return (
+                  <p key={idx} className="book-pada">
+                    {line}
+                    {danda ? <span className="danda">{danda}</span> : null}
+                  </p>
+                )
+              })}
             </div>
           </div>
         )

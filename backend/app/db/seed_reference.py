@@ -35,9 +35,9 @@ def seed_reference_data(connection: Connection) -> None:
 
     plans = [
         ("FREE", "Free", 0, 5, 0, 0),
-        ("CHAPTERS", "Chapters", 20, 18, 15, 10),
-        ("PRO", "Pro", 50, 18, 15, 20),
-        ("CONFUSION", "Confusion", 80, 18, 0, 30),
+        ("PLUS", "Plus", 20, 18, 15, 10),
+        ("PRO", "Pro", 50, 18, 0, 20),
+        ("PREMIUM", "Premium", 80, 18, 0, 30),
     ]
     for pid, name, price, max_ch, teaser, sort_order in plans:
         connection.execute(
@@ -64,14 +64,14 @@ def seed_reference_data(connection: Connection) -> None:
         )
 
     plan_features = [
-        ("CHAPTERS", "ALL_CHAPTERS"),
+        ("PLUS", "ALL_CHAPTERS"),
         ("PRO", "ALL_CHAPTERS"),
         ("PRO", "UVACHA"),
-        ("PRO", "NUMBERING"),
-        ("CONFUSION", "ALL_CHAPTERS"),
-        ("CONFUSION", "UVACHA"),
-        ("CONFUSION", "NUMBERING"),
-        ("CONFUSION", "CONFUSION"),
+        ("PRO", "CONFUSION"),
+        ("PREMIUM", "ALL_CHAPTERS"),
+        ("PREMIUM", "UVACHA"),
+        ("PREMIUM", "CONFUSION"),
+        ("PREMIUM", "NUMBERING"),
     ]
     for plan_id, feature_id in plan_features:
         connection.execute(
@@ -83,4 +83,29 @@ def seed_reference_data(connection: Connection) -> None:
                 """
             ),
             {"plan_id": plan_id, "feature_id": feature_id},
+        )
+
+    # Catalog-only: documents trial entitlements; not checkout/subscription (active=false).
+    connection.execute(
+        text(
+            """
+            INSERT INTO plans (
+                id, name, price_inr_month, max_chapter, confusion_teaser_pct,
+                active, sort_order, deleted
+            )
+            VALUES ('TRIAL', 'Trial', 0, 5, 0, false, 5, false)
+            ON CONFLICT (id) DO NOTHING
+            """
+        )
+    )
+    for feature_id in ("UVACHA", "NUMBERING", "CONFUSION"):
+        connection.execute(
+            text(
+                """
+                INSERT INTO plan_features (plan_id, feature_id, deleted)
+                VALUES ('TRIAL', :feature_id, false)
+                ON CONFLICT (plan_id, feature_id) DO NOTHING
+                """
+            ),
+            {"feature_id": feature_id},
         )

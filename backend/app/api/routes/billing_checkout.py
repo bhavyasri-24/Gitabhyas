@@ -6,7 +6,12 @@ from sqlalchemy.orm import Session
 from app.api.billing_errors import http_error_from_billing
 from app.api.deps import get_current_user_id, get_db
 from app.core.billing_errors import BillingError
-from app.schemas.billing import CheckoutRequest, CheckoutResponse, OrderStatusResponse
+from app.schemas.billing import (
+    CheckoutRequest,
+    CheckoutResponse,
+    OrderStatusResponse,
+    SubscriptionCancelResponse,
+)
 from app.services import billing_service
 
 router = APIRouter(prefix="/api/billing", tags=["billing"])
@@ -63,3 +68,15 @@ def order_status(
         amount_inr=data["amount_inr"],
         paid_at=paid_dt,
     )
+
+
+@router.post("/subscription/cancel", response_model=SubscriptionCancelResponse)
+def cancel_subscription(
+    user_id: uuid.UUID = Depends(get_current_user_id),
+    db: Session = Depends(get_db),
+) -> SubscriptionCancelResponse:
+    try:
+        data = billing_service.cancel_subscription_at_period_end(db, user_id=user_id)
+    except BillingError as exc:
+        raise http_error_from_billing(exc) from exc
+    return SubscriptionCancelResponse(**data)

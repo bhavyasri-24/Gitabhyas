@@ -186,31 +186,31 @@ export function upgradeCopy(reason: UpgradeReason): {
     case 'chapter':
       return {
         title: 'Chapters 6–18',
-        body: 'Free practice covers chapters 1–5. Unlock the full Gita with the Chapters plan (₹20/mo) or higher.',
+        body: 'Free practice covers chapters 1–5. Unlock the full Gita with Plus (₹20/mo) or higher.',
         cta: 'View plans',
       }
     case 'uvacha':
       return {
         title: 'Practice by speaker',
-        body: 'Filter by Dhritarashtra, Sanjaya, Arjuna, or Bhagavan. Start a free 3-day trial (chapters 1–5) or subscribe to Pro.',
-        cta: 'Start 3-day trial',
+        body: 'Filter by Dhritarashtra, Sanjaya, Arjuna, or Bhagavan. Included in Pro (₹50/mo).',
+        cta: 'View plans',
       }
     case 'numbering':
       return {
         title: 'Ask by śloka number',
-        body: 'Get hints as chapter.verse numbers (exam style). Try free for 3 days or unlock with Pro.',
-        cta: 'Start 3-day trial',
+        body: 'Get hints as chapter.verse numbers (exam style). Included in Premium (₹80/mo).',
+        cta: 'View plans',
       }
     case 'confusion':
       return {
         title: 'Hard ślokas',
-        body: 'Focused practice on your hardest ślokas. Coming soon on the Confusion plan.',
+        body: 'Similar-sounding groups and hard ślokas in Show. Included in Pro (₹50/mo) and Premium.',
         cta: 'View plans',
       }
     default:
       return {
         title: 'Upgrade practice',
-        body: 'Choose a plan for all chapters, speakers, numbering, and hard ślokas.',
+        body: 'Plus, Pro, and Premium — chapters, speakers, hard ślokas, and exam numbering.',
         cta: 'View plans',
       }
   }

@@ -11,8 +11,8 @@ client = TestClient(app)
 
 def _confusion_entitlements() -> ResolvedEntitlements:
     return ResolvedEntitlements(
-        plan_id="CONFUSION",
-        plan_name="Hard ślokas",
+        plan_id="PRO",
+        plan_name="Pro",
         max_chapter=5,
         features=("CONFUSION",),
         confusion_teaser_pct=0,

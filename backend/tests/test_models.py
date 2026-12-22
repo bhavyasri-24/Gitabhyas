@@ -6,6 +6,7 @@ def test_models_import_and_metadata_tables() -> None:
     assert tables == [
         "auth_events",
         "confusion_rows",
+        "feature_flags",
         "features",
         "locales",
         "payments",

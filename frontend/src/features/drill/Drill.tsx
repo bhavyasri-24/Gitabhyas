@@ -319,7 +319,7 @@ export function Drill() {
 
       {effectiveEntitlements.trial.active && trialEndsLabel ? (
         <p className="filter-included-banner" style={{ margin: 0 }}>
-          Trial active — exam features on chapters 1–5 until {trialEndsLabel}.
+          Trial active — speakers, numbering, and hard ślokas on chapters 1–5 until {trialEndsLabel}.
         </p>
       ) : null}
 

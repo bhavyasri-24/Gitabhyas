@@ -249,7 +249,7 @@ export function FilterSheet({
             <OnOffPills
               label="Confusion ślokas"
               description={FILTER_DESCRIPTIONS.confusionOnly}
-              badge={HARD_SLOKAS_UPCOMING ? 'Soon' : !canConfusion ? 'Trial+' : undefined}
+              badge={HARD_SLOKAS_UPCOMING ? 'Soon' : !canConfusion ? 'Pro' : undefined}
               value={draft.confusionOnly}
               locked={HARD_SLOKAS_UPCOMING || !canConfusion}
               onChange={(on) => setConfusionShow(on)}

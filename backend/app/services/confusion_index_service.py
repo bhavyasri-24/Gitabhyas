@@ -87,3 +87,25 @@ def all_confusion_verse_orders() -> list[int]:
         if row is not None:
             orders.add(row.verse_order)
     return sorted(orders)
+
+
+def confusion_verse_orders_for_max_chapter(max_chapter: int) -> list[int]:
+    """Confusion-list verse orders limited to chapters 1..max_chapter (trial = 5)."""
+    out: list[int] = []
+    for order in all_confusion_verse_orders():
+        ref = gita_corpus_service.verse_by_order(order)
+        if ref is not None and ref.chapter <= max_chapter:
+            out.append(order)
+    return out
+
+
+def filter_group_orders_for_max_chapter(
+    group_orders: list[int],
+    max_chapter: int,
+) -> list[int]:
+    out: list[int] = []
+    for order in group_orders:
+        ref = gita_corpus_service.verse_by_order(order)
+        if ref is not None and ref.chapter <= max_chapter:
+            out.append(order)
+    return out
