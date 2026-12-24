@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <path
+    d="M10 12h14v28H12a2 2 0 0 1-2-2V12Z"
+    stroke="#1a1a1a"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M24 12h14v28h-12a2 2 0 0 1-2-2V12Z"
+    stroke="#1a1a1a"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <text
+    x="24"
+    y="29"
+    text-anchor="middle"
+    font-family="system-ui,sans-serif"
+    font-size="11"
+    font-weight="700"
+    fill="#1a1a1a"
+  >
+    18
+  </text>
+</svg>

@@ -147,7 +147,7 @@ export function Msg91OtpStep({ phone, purpose, onVerified }: Props) {
 
     if (!isMsg91WidgetConfigured()) {
       setWidgetLoading(false)
-      setError('MSG91 is enabled but VITE_MSG91_WIDGET_ID or VITE_MSG91_TOKEN_AUTH is missing.')
+      setError('Sign-in verification is temporarily unavailable. Please email support.')
       return
     }
 
@@ -284,7 +284,7 @@ export function Msg91OtpStep({ phone, purpose, onVerified }: Props) {
       }
       loadingHint={widgetLoading ? 'Loading verification…' : null}
       captchaPending={captchaPending}
-      expiredHint="Code expired. Resend below (max 2 resends in MSG91 widget settings)."
+      expiredHint="Code expired. Tap Resend below for a new code."
     />
   )
 }
