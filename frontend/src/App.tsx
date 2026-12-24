@@ -6,7 +6,17 @@ import { Drill } from './features/drill/Drill'
 import { AuthFlow } from './features/auth/AuthFlow'
 import { AuthProvider, useAuth } from './features/auth/AuthContext'
 import { LoadingScreen } from './components/LoadingScreen'
+import { PublicHome } from './features/public/PublicHome'
+import { PrivacyPage, TermsPage } from './features/public/LegalPages'
+import { navigate } from './lib/navigate'
 import './App.css'
+
+function Redirect({ to }: { to: string }) {
+  useEffect(() => {
+    navigate(to)
+  }, [to])
+  return <LoadingScreen />
+}
 
 function useAppPathname() {
   const [path, setPath] = useState(() => window.location.pathname)
@@ -23,16 +33,49 @@ function AppGate() {
   const path = useAppPathname()
   const isBillingReturn = path === '/billing/return' || path.startsWith('/billing/return')
 
-  if (authRequired && !isReady && !isBillingReturn) {
-    return <LoadingScreen />
+  if (path === '/privacy') {
+    return <PrivacyPage />
+  }
+  if (path === '/terms') {
+    return <TermsPage />
   }
 
   if (isBillingReturn) {
     return <BillingReturn />
   }
 
+  if (path === '/') {
+    return <PublicHome />
+  }
+
+  if (path === '/login') {
+    if (authRequired && !isReady) {
+      return <LoadingScreen />
+    }
+    if (authRequired && accessToken) {
+      return <Redirect to="/practice" />
+    }
+    if (authRequired && !accessToken) {
+      return <AuthFlow key={authFlowEpoch} />
+    }
+  }
+
+  if (path === '/practice') {
+    if (authRequired && !isReady) {
+      return <LoadingScreen />
+    }
+    if (authRequired && !accessToken) {
+      return <Redirect to="/login" />
+    }
+    return <Drill />
+  }
+
   if (authRequired && !accessToken) {
-    return <AuthFlow key={authFlowEpoch} />
+    return <PublicHome />
+  }
+
+  if (authRequired && !isReady) {
+    return <LoadingScreen />
   }
 
   if (path === '/plans') {

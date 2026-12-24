@@ -12,6 +12,7 @@ import { useAuth } from './AuthContext'
 import { INDIAN_STATES_AND_UTS } from './indianStates'
 import { OtpStep } from './OtpStep'
 import { PASSWORD_MIN_LENGTH, PasswordField } from './PasswordField'
+import { navigate } from '../../lib/navigate'
 import { BackChevron } from '../../components/BackChevron'
 import { LoadingScreen } from '../../components/LoadingScreen'
 import '../../components/LoadingScreen.css'
@@ -178,6 +179,7 @@ export function AuthFlow() {
         const tokens = await login(phone.trim(), password, getDeviceId())
         clearPasswordFields()
         setSession(tokens.access_token)
+        navigate('/practice')
       } catch (e) {
         clearPasswordFields()
         setError(e instanceof ApiError ? e.message : 'Something went wrong.')
@@ -205,6 +207,7 @@ export function AuthFlow() {
         device_id: getDeviceId(),
       })
       setSession(tokens.access_token)
+      navigate('/practice')
     })
   }
 
