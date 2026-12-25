@@ -163,10 +163,10 @@
   top: 3.1rem;
   z-index: 2;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.55rem 0.75rem;
+  gap: 0.35rem;
+  padding: 0.35rem 0.6rem;
   background: rgba(255, 254, 248, 0.96);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
@@ -174,26 +174,34 @@
 
 .filter-detail-pills {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
   flex: 1;
   min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.filter-detail-pills::-webkit-scrollbar {
+  display: none;
 }
 
 .filter-detail-pill {
   margin: 0;
-  padding: 0.4rem 0.65rem;
+  padding: 0.22rem 0.48rem;
   border-radius: 999px;
   border: 1px solid var(--filter-selected-border);
   background: var(--filter-selected-bg);
   color: var(--olive-deep);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.68rem;
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
-  max-width: 100%;
+  flex-shrink: 0;
+  white-space: nowrap;
   text-align: left;
 }
 
@@ -207,16 +215,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  min-height: 2.35rem;
-  padding: 0.45rem 0.85rem;
+  gap: 0.25rem;
+  min-height: 0;
+  padding: 0.22rem 0.52rem;
   border-radius: 999px;
   border: 1px solid var(--filter-selected-border);
   background: var(--filter-selected-bg);
   color: var(--olive-deep);
   cursor: pointer;
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
@@ -455,38 +463,79 @@
   margin-left: 0.15rem;
 }
 
-.onoff-pair {
-  display: inline-flex;
+.onoff-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
   flex-shrink: 0;
-  padding: 0.15rem;
+  width: 5.6rem;
+  margin: 0;
+  padding: 0.18rem;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--ask-bg);
-}
-
-.onoff-row--locked .onoff-pair {
-  border-style: dashed;
-  opacity: 0.9;
-}
-
-.onoff-pill {
-  margin: 0;
-  border: none;
-  background: transparent;
-  color: var(--muted);
   font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.onoff-switch--locked {
+  border-style: dashed;
+  opacity: 0.92;
+  cursor: not-allowed;
+}
+
+.onoff-switch-slider {
+  position: absolute;
+  top: 0.18rem;
+  bottom: 0.18rem;
+  left: 0.18rem;
+  width: calc(50% - 0.18rem);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(49, 74, 63, 0.12),
+    0 0 0 1px rgba(244, 190, 56, 0.35);
+  transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.onoff-switch--on .onoff-switch-slider {
+  transform: translateX(calc(100% + 0.18rem));
+  background: var(--filter-selected-bg);
+  box-shadow: 0 0 0 1px var(--filter-selected-border);
+}
+
+.onoff-switch-opt {
+  position: relative;
+  z-index: 1;
+  padding: 0.32rem 0;
   font-size: 0.72rem;
   font-weight: 600;
-  min-width: 2.65rem;
-  padding: 0.35rem 0.55rem;
-  border-radius: 999px;
-  cursor: pointer;
+  color: var(--muted);
+  text-align: center;
+  pointer-events: none;
+  transition: color 0.2s ease;
+  user-select: none;
 }
 
-.onoff-pill--selected {
-  background: var(--filter-selected-bg);
+.onoff-switch--on .onoff-switch-opt:last-child {
   color: var(--olive-deep);
-  box-shadow: 0 0 0 1px var(--filter-selected-border);
+}
+
+.onoff-switch:not(.onoff-switch--on) .onoff-switch-opt:first-child {
+  color: var(--olive-deep);
+}
+
+.onoff-switch:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
 .off-pills-row {
@@ -712,8 +761,46 @@
   opacity: 1;
 }
 
-.answer-block .book + .confusion-panel {
+.confusion-show-intro {
+  margin: 0 0 0.65rem;
+  text-align: center;
+}
+
+.confusion-show-heading {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--olive-deep);
+}
+
+.confusion-show-sloka-label {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #8a6d12;
+  text-align: center;
+}
+
+.confusion-show-below {
   margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(244, 190, 56, 0.28);
+}
+
+.answer-block .confusion-show-below .confusion-show-intro {
+  margin-bottom: 0.65rem;
+}
+
+.answer-block .confusion-show-below .confusion-panels-stack {
+  margin-top: 0;
+}
+
+.confusion-panels-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .confusion-panel {
@@ -722,12 +809,12 @@
 
 .confusion-panel-title {
   margin: 0 0 0.35rem;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--olive-deep);
-  text-align: center;
+  text-align: left;
 }
 
 .confusion-panel-hint {
@@ -850,7 +937,36 @@
   text-align: center;
 }
 
-/* After `.book` gold shell — green variant for similar-sounding list */
+/* Current śloka (practice) in confusion Show */
+.book.book--confusion-current {
+  background: linear-gradient(
+    155deg,
+    rgba(244, 190, 56, 0.22) 0%,
+    rgba(255, 248, 230, 0.95) 55%,
+    #fff 100%
+  );
+  border: 2px solid rgba(244, 190, 56, 0.55);
+}
+
+.confusion-panel .book--confusion-current + .confusion-panel-kicker {
+  margin-top: 0.85rem;
+}
+
+.confusion-panel-kicker {
+  margin: 0.65rem 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+
+.confusion-panel .confusion-show-sloka-label {
+  margin-bottom: 0.5rem;
+}
+
+/* Green variant — similar-sounding references */
 .book.book--confusion-group {
   background: linear-gradient(
     155deg,
@@ -862,7 +978,9 @@
 }
 
 .book.book--confusion-group .book-verse + .book-verse {
-  border-top-color: rgba(88, 117, 41, 0.28);
+  margin-top: 1rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(244, 190, 56, 0.28);
 }
 
 .book.book--confusion-group .book-uvacha {
@@ -870,6 +988,12 @@
 }
 
 .book.book--confusion-group .verse-num--show {
+  color: var(--olive-deep);
+}
+
+.book.book--confusion-group .verse-num--anchor {
+  font-size: 0.82rem;
+  font-weight: 700;
   color: var(--olive-deep);
 }
 

@@ -22,7 +22,7 @@ export function FilterBar({ pills, onOpenFilters }: Props) {
         ))}
       </div>
       <button type="button" className="filter-pill-btn" onClick={onOpenFilters}>
-        <FilterIcon size={20} />
+        <FilterIcon size={14} />
         <span>Filters</span>
       </button>
     </div>

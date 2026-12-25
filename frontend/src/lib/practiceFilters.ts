@@ -19,13 +19,18 @@ export function defaultPracticeFilters(): PracticeFilters {
   }
 }
 
+/** Labels for toggles and active filter bar chips (no “on/off” — state is implied). */
+export const FILTER_MODE_LABELS = {
+  askByNumber: 'Numbering',
+  confusionShow: 'Confusion slokas',
+} as const
+
 /** Short helper text shown under each filter heading in the sheet. */
 export const FILTER_DESCRIPTIONS = {
   chapters: 'Choose which chapters your practice cards come from.',
-  chaptersLocked: 'Chapters 6–18 need an upgrade. Tap a locked number to learn more.',
   pada: 'First half of the verse (Pada 1), second half (Pada 2), or both.',
   uvachas:
-    'All = every śloka in your chapters (Ask = 2 words). Pick speakers = only their uvacha-opening ślokas (Ask = uvacha + 1 word, then Next word).',
+    'All = every śloka in your chapters.\n Pick speakers = only their uvacha-opening ślokas.',
   askByNumber:
     'Ask shows chapter.verse only. All speakers = every śloka; specific speakers = numbered uvacha-heading ślokas only.',
   confusionOnly:
@@ -106,20 +111,10 @@ export function effectivePadaSlots(padas: PadaSlot[]): PadaSlot[] {
   return out.length ? out : ['pada1']
 }
 
-export function formatChapterSummary(chapters: number[], maxChapter: number): string {
+export function formatChapterSummary(chapters: number[], _maxChapter: number): string {
   const ch = [...chapters].sort((a, b) => a - b)
-  if (ch.length === 0) return '—'
-  if (
-    ch.length === FREE_CHAPTER_NUMBERS.length &&
-    FREE_CHAPTER_NUMBERS.every((c) => ch.includes(c))
-  ) {
-    return 'Ch 1–5'
-  }
-  if (allChaptersSelected(chapters, maxChapter) && maxChapter >= 18) {
-    return 'Ch 1–18'
-  }
-  if (ch.length <= 4) return `Ch ${ch.join(', ')}`
-  return `${ch.length} chapters`
+  if (ch.length === 0) return 'Ch - —'
+  return `Ch - ${ch.join(', ')}`
 }
 
 export function formatUvachaSummary(uvachas: UvachaSpeaker[]): string | null {
@@ -132,13 +127,15 @@ export function formatUvachaSummary(uvachas: UvachaSpeaker[]): string | null {
 
 export function formatPadaSummary(padas: PadaSlot[]): string {
   const slots = effectivePadaSlots(padas)
-  if (slots.length === 2) return 'Pada 1+2'
-  return slots[0] === 'pada2' ? 'Pada 2' : 'Pada 1'
+  const nums = slots.map((s) => (s === 'pada2' ? 2 : 1))
+  return `Pada - ${nums.join(', ')}`
 }
 
 export type FilterSummaryPill = {
   id: string
   label: string
+  /** Scope = chapters / pada / speakers; mode = optional practice toggles when enabled. */
+  kind: 'scope' | 'mode'
 }
 
 export function filtersSummaryPills(
@@ -146,16 +143,20 @@ export function filtersSummaryPills(
   ent: Entitlements,
 ): FilterSummaryPill[] {
   const pills: FilterSummaryPill[] = [
-    { id: 'chapters', label: formatChapterSummary(filters.chapters, ent.maxChapter) },
-    { id: 'pada', label: formatPadaSummary(filters.padas) },
+    {
+      id: 'chapters',
+      label: formatChapterSummary(filters.chapters, ent.maxChapter),
+      kind: 'scope',
+    },
+    { id: 'pada', label: formatPadaSummary(filters.padas), kind: 'scope' },
   ]
   const uv = formatUvachaSummary(filters.uvachas)
-  if (uv) pills.push({ id: 'uvacha', label: uv })
+  if (uv) pills.push({ id: 'uvacha', label: uv, kind: 'scope' })
   if (filters.askByNumber && hasFeature(ent, 'NUMBERING')) {
-    pills.push({ id: 'number', label: 'Number on' })
+    pills.push({ id: 'number', label: FILTER_MODE_LABELS.askByNumber, kind: 'mode' })
   }
   if (filters.confusionOnly && hasFeature(ent, 'CONFUSION')) {
-    pills.push({ id: 'hard', label: 'Confusion on' })
+    pills.push({ id: 'confusion', label: FILTER_MODE_LABELS.confusionShow, kind: 'mode' })
   }
   return pills
 }
@@ -203,8 +204,8 @@ export function upgradeCopy(reason: UpgradeReason): {
       }
     case 'confusion':
       return {
-        title: 'Hard ślokas',
-        body: 'Similar-sounding groups and hard ślokas in Show. Included in Pro (₹50/mo) and Premium.',
+        title: 'Confusion ślokas',
+        body: 'Similar-sounding groups in Show. Included in Pro (₹50/mo) and above.',
         cta: 'View plans',
       }
     default:

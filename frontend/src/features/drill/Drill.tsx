@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BookPanel } from '../../components/BookPanel'
 import { ConfusionGroupPanel } from '../../components/ConfusionGroupPanel'
 import { FREE_ENTITLEMENTS, hasFeature } from '../../lib/entitlements'
@@ -22,8 +22,9 @@ import {
   type PracticeCard,
   type PracticeQueue,
 } from '../../lib/practiceDeck'
-import { fetchConfusionShow } from '../../api/confusion'
+import { fetchConfusionShow, type ConfusionShowResponse } from '../../api/confusion'
 import {
+  anchorOrderForConfusionGroup,
   buildLocalShowView,
   buildShowViewFromApi,
   type ShowView,
@@ -80,7 +81,42 @@ export function Drill() {
   const canNumber = hasFeature(effectiveEntitlements, 'NUMBERING')
   const canUvacha = hasFeature(effectiveEntitlements, 'UVACHA')
   const canConfusion = !HARD_SLOKAS_UPCOMING && hasFeature(effectiveEntitlements, 'CONFUSION')
+  /** Confusion ślokas filter (pill): gates Show API, ★ in window, and similar-sounding block. */
   const confusionShowOn = filters.confusionOnly && canConfusion
+  const confusionShowApi = confusionShowOn && authApi && Boolean(accessToken)
+  const confusionShowCacheRef = useRef<{
+    maxChapter: number
+    byOrder: Map<number, ConfusionShowResponse>
+    inflight: Map<number, Promise<ConfusionShowResponse | null>>
+  }>({ maxChapter: -1, byOrder: new Map(), inflight: new Map() })
+
+  const prefetchConfusionShow = useCallback(
+    (anchorVerseOrder: number) => {
+      if (!confusionShowApi || !accessToken) return
+      const cache = confusionShowCacheRef.current
+      const maxChapter = effectiveEntitlements.maxChapter
+      if (cache.maxChapter !== maxChapter) {
+        cache.maxChapter = maxChapter
+        cache.byOrder.clear()
+        cache.inflight.clear()
+      }
+      if (cache.byOrder.has(anchorVerseOrder) || cache.inflight.has(anchorVerseOrder)) {
+        return
+      }
+      const p = fetchConfusionShow(accessToken, anchorVerseOrder)
+        .then((payload) => {
+          cache.byOrder.set(anchorVerseOrder, payload)
+          cache.inflight.delete(anchorVerseOrder)
+          return payload
+        })
+        .catch(() => {
+          cache.inflight.delete(anchorVerseOrder)
+          return null
+        })
+      cache.inflight.set(anchorVerseOrder, p)
+    },
+    [accessToken, confusionShowApi, effectiveEntitlements.maxChapter],
+  )
 
   useEffect(() => {
     let cancelled = false
@@ -152,8 +188,9 @@ export function Drill() {
       setCurrentCard(card)
       setRound(buildRound(verse, card.pada))
       setShown(null)
+      prefetchConfusionShow(verse.verseOrder)
     },
-    [all, buildRound],
+    [all, buildRound, prefetchConfusionShow],
   )
 
   const pullNextCard = useCallback(() => {
@@ -175,17 +212,39 @@ export function Drill() {
   const onShow = useCallback(() => {
     if (!round) return
     const anchor = round.verse
-    const applyLocal = () => {
-      setShown(buildLocalShowView(all, anchor, effectiveEntitlements.maxChapter))
+    const maxChapter = effectiveEntitlements.maxChapter
+    const local = buildLocalShowView(all, anchor, maxChapter)
+    setShown(local)
+
+    if (!confusionShowApi || !accessToken) return
+
+    const cache = confusionShowCacheRef.current
+    const cached = cache.byOrder.get(anchor.verseOrder)
+    if (cached) {
+      setShown(buildShowViewFromApi(all, cached))
+      return
     }
-    if (authApi && accessToken && confusionShowOn) {
-      void fetchConfusionShow(accessToken, anchor.verseOrder)
-        .then((payload) => setShown(buildShowViewFromApi(all, payload)))
-        .catch(() => applyLocal())
-    } else {
-      applyLocal()
+
+    const inflight = cache.inflight.get(anchor.verseOrder)
+    const request =
+      inflight ??
+      fetchConfusionShow(accessToken, anchor.verseOrder)
+        .then((payload) => {
+          cache.byOrder.set(anchor.verseOrder, payload)
+          cache.inflight.delete(anchor.verseOrder)
+          return payload
+        })
+        .catch(() => null)
+
+    if (!inflight) {
+      cache.inflight.set(anchor.verseOrder, request)
     }
-  }, [all, round, effectiveEntitlements.maxChapter, authApi, accessToken, confusionShowOn])
+
+    void request.then((payload) => {
+      if (!payload) return
+      setShown(buildShowViewFromApi(all, payload))
+    })
+  }, [all, round, effectiveEntitlements.maxChapter, accessToken, confusionShowApi])
 
   const onNextWord = useCallback(() => {
     if (!round || filters.askByNumber) return
@@ -400,21 +459,49 @@ export function Drill() {
 
         {shown ? (
           <section className="answer-block" aria-label="Shown passage">
-            <BookPanel
-              verses={shown.window}
-              showVerseNumbers={showPassageNumbers}
-              confusionHighlightOrders={
-                confusionShowOn ? shown.confusionInWindowOrders : []
-              }
-            />
-            {confusionShowOn &&
-            shown.showConfusionPanel &&
-            shown.confusionGroup.length > 0 ? (
-              <ConfusionGroupPanel
-                verses={shown.confusionGroup}
-                anchorOrder={round?.verse.verseOrder ?? shown.confusionGroup[0]!.verseOrder}
-              />
-            ) : null}
+            {(() => {
+              const useConfusionLayout =
+                confusionShowOn &&
+                shown.confusionGroups.length > 0 &&
+                round != null
+              const practiceOrder = round?.verse.verseOrder
+              const practiceInWindow =
+                practiceOrder != null &&
+                shown.window.some((v) => v.verseOrder === practiceOrder)
+              return (
+                <>
+                  <BookPanel
+                    verses={shown.window}
+                    showVerseNumbers={showPassageNumbers}
+                    anchorVerseOrder={
+                      practiceInWindow ? practiceOrder : undefined
+                    }
+                    confusionHighlightOrders={
+                      confusionShowOn ? shown.confusionInWindowOrders : []
+                    }
+                  />
+                  {useConfusionLayout ? (
+                    <div className="confusion-show-below">
+                      <header className="confusion-show-intro">
+                        <h3 className="confusion-show-heading">Confusion ślokas</h3>
+                      </header>
+                      <div className="confusion-panels-stack">
+                        {shown.confusionGroups.map((group) => (
+                          <ConfusionGroupPanel
+                            key={group.groupId}
+                            verses={group.verses}
+                            focusOrder={anchorOrderForConfusionGroup(
+                              group,
+                              round.verse.verseOrder,
+                            )}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                </>
+              )
+            })()}
           </section>
         ) : null}
       </div>

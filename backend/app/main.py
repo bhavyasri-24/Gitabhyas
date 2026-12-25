@@ -54,3 +54,10 @@ app.add_middleware(
 )
 
 app.include_router(api_router)
+
+
+@app.on_event("startup")
+def _warm_gita_caches() -> None:
+    from app.services.gita_data_warmup import warmup_gita_data
+
+    warmup_gita_data()

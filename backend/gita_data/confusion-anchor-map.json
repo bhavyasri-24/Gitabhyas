@@ -1,0 +1,5977 @@
+{
+  "schemaVersion": 3,
+  "entryCount": 282,
+  "byRef": {
+    "1.1": {
+      "anchorRef": "1.1",
+      "anchorVerseOrder": 1,
+      "relatedRefs": [
+        "1.14"
+      ],
+      "relatedVerseOrders": [
+        14
+      ],
+      "showRefs": [
+        "1.1",
+        "1.14"
+      ],
+      "showVerseOrders": [
+        1,
+        14
+      ],
+      "mergedGroupId": "c0"
+    },
+    "1.14": {
+      "anchorRef": "1.14",
+      "anchorVerseOrder": 14,
+      "relatedRefs": [
+        "1.1"
+      ],
+      "relatedVerseOrders": [
+        1
+      ],
+      "showRefs": [
+        "1.1",
+        "1.14"
+      ],
+      "showVerseOrders": [
+        1,
+        14
+      ],
+      "mergedGroupId": "c0"
+    },
+    "1.20": {
+      "anchorRef": "1.20",
+      "anchorVerseOrder": 20,
+      "relatedRefs": [
+        "1.37"
+      ],
+      "relatedVerseOrders": [
+        37
+      ],
+      "showRefs": [
+        "1.20",
+        "1.37"
+      ],
+      "showVerseOrders": [
+        20,
+        37
+      ],
+      "mergedGroupId": "c1"
+    },
+    "1.21": {
+      "anchorRef": "1.21",
+      "anchorVerseOrder": 21,
+      "relatedRefs": [
+        "1.24",
+        "2.10"
+      ],
+      "relatedVerseOrders": [
+        24,
+        57
+      ],
+      "showRefs": [
+        "1.21",
+        "1.24",
+        "2.10"
+      ],
+      "showVerseOrders": [
+        21,
+        24,
+        57
+      ],
+      "mergedGroupId": "c2"
+    },
+    "1.24": {
+      "anchorRef": "1.24",
+      "anchorVerseOrder": 24,
+      "relatedRefs": [
+        "1.21",
+        "2.9",
+        "2.10",
+        "11.9"
+      ],
+      "relatedVerseOrders": [
+        21,
+        56,
+        57,
+        423
+      ],
+      "showRefs": [
+        "1.21",
+        "1.24",
+        "2.9",
+        "2.10",
+        "11.9"
+      ],
+      "showVerseOrders": [
+        21,
+        24,
+        56,
+        57,
+        423
+      ],
+      "mergedGroupId": "c2+c3"
+    },
+    "1.28": {
+      "anchorRef": "1.28",
+      "anchorVerseOrder": 28,
+      "relatedRefs": [
+        "11.51"
+      ],
+      "relatedVerseOrders": [
+        465
+      ],
+      "showRefs": [
+        "1.28",
+        "11.51"
+      ],
+      "showVerseOrders": [
+        28,
+        465
+      ],
+      "mergedGroupId": "c4"
+    },
+    "1.37": {
+      "anchorRef": "1.37",
+      "anchorVerseOrder": 37,
+      "relatedRefs": [
+        "1.20"
+      ],
+      "relatedVerseOrders": [
+        20
+      ],
+      "showRefs": [
+        "1.20",
+        "1.37"
+      ],
+      "showVerseOrders": [
+        20,
+        37
+      ],
+      "mergedGroupId": "c1"
+    },
+    "1.38": {
+      "anchorRef": "1.38",
+      "anchorVerseOrder": 38,
+      "relatedRefs": [
+        "1.39"
+      ],
+      "relatedVerseOrders": [
+        39
+      ],
+      "showRefs": [
+        "1.38",
+        "1.39"
+      ],
+      "showVerseOrders": [
+        38,
+        39
+      ],
+      "mergedGroupId": "c5"
+    },
+    "1.39": {
+      "anchorRef": "1.39",
+      "anchorVerseOrder": 39,
+      "relatedRefs": [
+        "1.38"
+      ],
+      "relatedVerseOrders": [
+        38
+      ],
+      "showRefs": [
+        "1.38",
+        "1.39"
+      ],
+      "showVerseOrders": [
+        38,
+        39
+      ],
+      "mergedGroupId": "c5"
+    },
+    "1.47": {
+      "anchorRef": "1.47",
+      "anchorVerseOrder": 47,
+      "relatedRefs": [
+        "11.9"
+      ],
+      "relatedVerseOrders": [
+        423
+      ],
+      "showRefs": [
+        "1.47",
+        "11.9"
+      ],
+      "showVerseOrders": [
+        47,
+        423
+      ],
+      "mergedGroupId": "c6"
+    },
+    "2.1": {
+      "anchorRef": "2.1",
+      "anchorVerseOrder": 48,
+      "relatedRefs": [
+        "2.10"
+      ],
+      "relatedVerseOrders": [
+        57
+      ],
+      "showRefs": [
+        "2.1",
+        "2.10"
+      ],
+      "showVerseOrders": [
+        48,
+        57
+      ],
+      "mergedGroupId": "c7"
+    },
+    "2.6": {
+      "anchorRef": "2.6",
+      "anchorVerseOrder": 53,
+      "relatedRefs": [
+        "11.32"
+      ],
+      "relatedVerseOrders": [
+        446
+      ],
+      "showRefs": [
+        "2.6",
+        "11.32"
+      ],
+      "showVerseOrders": [
+        53,
+        446
+      ],
+      "mergedGroupId": "c8"
+    },
+    "2.9": {
+      "anchorRef": "2.9",
+      "anchorVerseOrder": 56,
+      "relatedRefs": [
+        "1.24",
+        "11.9"
+      ],
+      "relatedVerseOrders": [
+        24,
+        423
+      ],
+      "showRefs": [
+        "1.24",
+        "2.9",
+        "11.9"
+      ],
+      "showVerseOrders": [
+        24,
+        56,
+        423
+      ],
+      "mergedGroupId": "c3"
+    },
+    "2.10": {
+      "anchorRef": "2.10",
+      "anchorVerseOrder": 57,
+      "relatedRefs": [
+        "1.21",
+        "1.24",
+        "2.1"
+      ],
+      "relatedVerseOrders": [
+        21,
+        24,
+        48
+      ],
+      "showRefs": [
+        "1.21",
+        "1.24",
+        "2.1",
+        "2.10"
+      ],
+      "showVerseOrders": [
+        21,
+        24,
+        48,
+        57
+      ],
+      "mergedGroupId": "c2+c7"
+    },
+    "2.14": {
+      "anchorRef": "2.14",
+      "anchorVerseOrder": 61,
+      "relatedRefs": [
+        "6.7",
+        "12.18"
+      ],
+      "relatedVerseOrders": [
+        240,
+        487
+      ],
+      "showRefs": [
+        "2.14",
+        "6.7",
+        "12.18"
+      ],
+      "showVerseOrders": [
+        61,
+        240,
+        487
+      ],
+      "mergedGroupId": "c9"
+    },
+    "2.15": {
+      "anchorRef": "2.15",
+      "anchorVerseOrder": 62,
+      "relatedRefs": [
+        "12.13",
+        "14.24"
+      ],
+      "relatedVerseOrders": [
+        482,
+        548
+      ],
+      "showRefs": [
+        "2.15",
+        "12.13",
+        "14.24"
+      ],
+      "showVerseOrders": [
+        62,
+        482,
+        548
+      ],
+      "mergedGroupId": "c10"
+    },
+    "2.17": {
+      "anchorRef": "2.17",
+      "anchorVerseOrder": 64,
+      "relatedRefs": [
+        "8.22",
+        "18.46"
+      ],
+      "relatedVerseOrders": [
+        332,
+        669
+      ],
+      "showRefs": [
+        "2.17",
+        "8.22",
+        "18.46"
+      ],
+      "showVerseOrders": [
+        64,
+        332,
+        669
+      ],
+      "mergedGroupId": "c11"
+    },
+    "2.19": {
+      "anchorRef": "2.19",
+      "anchorVerseOrder": 66,
+      "relatedRefs": [
+        "13.23"
+      ],
+      "relatedVerseOrders": [
+        512
+      ],
+      "showRefs": [
+        "13.23",
+        "2.19"
+      ],
+      "showVerseOrders": [
+        512,
+        66
+      ],
+      "mergedGroupId": "c132"
+    },
+    "2.25": {
+      "anchorRef": "2.25",
+      "anchorVerseOrder": 72,
+      "relatedRefs": [
+        "2.26",
+        "2.27",
+        "2.30"
+      ],
+      "relatedVerseOrders": [
+        73,
+        74,
+        77
+      ],
+      "showRefs": [
+        "2.25",
+        "2.26",
+        "2.27",
+        "2.30"
+      ],
+      "showVerseOrders": [
+        72,
+        73,
+        74,
+        77
+      ],
+      "mergedGroupId": "c12"
+    },
+    "2.26": {
+      "anchorRef": "2.26",
+      "anchorVerseOrder": 73,
+      "relatedRefs": [
+        "2.25",
+        "2.27",
+        "2.30",
+        "2.33"
+      ],
+      "relatedVerseOrders": [
+        72,
+        74,
+        77,
+        80
+      ],
+      "showRefs": [
+        "2.25",
+        "2.26",
+        "2.27",
+        "2.30",
+        "2.33"
+      ],
+      "showVerseOrders": [
+        72,
+        73,
+        74,
+        77,
+        80
+      ],
+      "mergedGroupId": "c12+c13"
+    },
+    "2.27": {
+      "anchorRef": "2.27",
+      "anchorVerseOrder": 74,
+      "relatedRefs": [
+        "2.25",
+        "2.26",
+        "2.30"
+      ],
+      "relatedVerseOrders": [
+        72,
+        73,
+        77
+      ],
+      "showRefs": [
+        "2.25",
+        "2.26",
+        "2.27",
+        "2.30"
+      ],
+      "showVerseOrders": [
+        72,
+        73,
+        74,
+        77
+      ],
+      "mergedGroupId": "c12"
+    },
+    "2.30": {
+      "anchorRef": "2.30",
+      "anchorVerseOrder": 77,
+      "relatedRefs": [
+        "2.25",
+        "2.26",
+        "2.27"
+      ],
+      "relatedVerseOrders": [
+        72,
+        73,
+        74
+      ],
+      "showRefs": [
+        "2.25",
+        "2.26",
+        "2.27",
+        "2.30"
+      ],
+      "showVerseOrders": [
+        72,
+        73,
+        74,
+        77
+      ],
+      "mergedGroupId": "c12"
+    },
+    "2.32": {
+      "anchorRef": "2.32",
+      "anchorVerseOrder": 79,
+      "relatedRefs": [
+        "4.22"
+      ],
+      "relatedVerseOrders": [
+        184
+      ],
+      "showRefs": [
+        "2.32",
+        "4.22"
+      ],
+      "showVerseOrders": [
+        79,
+        184
+      ],
+      "mergedGroupId": "c14"
+    },
+    "2.33": {
+      "anchorRef": "2.33",
+      "anchorVerseOrder": 80,
+      "relatedRefs": [
+        "2.26",
+        "2.38"
+      ],
+      "relatedVerseOrders": [
+        73,
+        85
+      ],
+      "showRefs": [
+        "2.26",
+        "2.33",
+        "2.38"
+      ],
+      "showVerseOrders": [
+        73,
+        80,
+        85
+      ],
+      "mergedGroupId": "c13+c15"
+    },
+    "2.38": {
+      "anchorRef": "2.38",
+      "anchorVerseOrder": 85,
+      "relatedRefs": [
+        "2.33",
+        "2.50"
+      ],
+      "relatedVerseOrders": [
+        80,
+        97
+      ],
+      "showRefs": [
+        "2.33",
+        "2.38",
+        "2.50"
+      ],
+      "showVerseOrders": [
+        80,
+        85,
+        97
+      ],
+      "mergedGroupId": "c15+c16"
+    },
+    "2.41": {
+      "anchorRef": "2.41",
+      "anchorVerseOrder": 88,
+      "relatedRefs": [
+        "2.44"
+      ],
+      "relatedVerseOrders": [
+        91
+      ],
+      "showRefs": [
+        "2.41",
+        "2.44"
+      ],
+      "showVerseOrders": [
+        88,
+        91
+      ],
+      "mergedGroupId": "c17"
+    },
+    "2.42": {
+      "anchorRef": "2.42",
+      "anchorVerseOrder": 89,
+      "relatedRefs": [
+        "2.60"
+      ],
+      "relatedVerseOrders": [
+        107
+      ],
+      "showRefs": [
+        "2.42",
+        "2.60"
+      ],
+      "showVerseOrders": [
+        89,
+        107
+      ],
+      "mergedGroupId": "c18"
+    },
+    "2.44": {
+      "anchorRef": "2.44",
+      "anchorVerseOrder": 91,
+      "relatedRefs": [
+        "2.41"
+      ],
+      "relatedVerseOrders": [
+        88
+      ],
+      "showRefs": [
+        "2.41",
+        "2.44"
+      ],
+      "showVerseOrders": [
+        88,
+        91
+      ],
+      "mergedGroupId": "c17"
+    },
+    "2.45": {
+      "anchorRef": "2.45",
+      "anchorVerseOrder": 92,
+      "relatedRefs": [
+        "5.3"
+      ],
+      "relatedVerseOrders": [
+        207
+      ],
+      "showRefs": [
+        "2.45",
+        "5.3"
+      ],
+      "showVerseOrders": [
+        92,
+        207
+      ],
+      "mergedGroupId": "c19"
+    },
+    "2.48": {
+      "anchorRef": "2.48",
+      "anchorVerseOrder": 95,
+      "relatedRefs": [
+        "5.10",
+        "18.6",
+        "18.26"
+      ],
+      "relatedVerseOrders": [
+        214,
+        629,
+        649
+      ],
+      "showRefs": [
+        "2.48",
+        "5.10",
+        "18.6",
+        "18.26"
+      ],
+      "showVerseOrders": [
+        95,
+        214,
+        629,
+        649
+      ],
+      "mergedGroupId": "c20+c21"
+    },
+    "2.50": {
+      "anchorRef": "2.50",
+      "anchorVerseOrder": 97,
+      "relatedRefs": [
+        "2.38"
+      ],
+      "relatedVerseOrders": [
+        85
+      ],
+      "showRefs": [
+        "2.38",
+        "2.50"
+      ],
+      "showVerseOrders": [
+        85,
+        97
+      ],
+      "mergedGroupId": "c16"
+    },
+    "2.55": {
+      "anchorRef": "2.55",
+      "anchorVerseOrder": 102,
+      "relatedRefs": [
+        "3.17"
+      ],
+      "relatedVerseOrders": [
+        136
+      ],
+      "showRefs": [
+        "2.55",
+        "3.17"
+      ],
+      "showVerseOrders": [
+        102,
+        136
+      ],
+      "mergedGroupId": "c22"
+    },
+    "2.56": {
+      "anchorRef": "2.56",
+      "anchorVerseOrder": 103,
+      "relatedRefs": [
+        "4.10"
+      ],
+      "relatedVerseOrders": [
+        172
+      ],
+      "showRefs": [
+        "2.56",
+        "4.10"
+      ],
+      "showVerseOrders": [
+        103,
+        172
+      ],
+      "mergedGroupId": "c23"
+    },
+    "2.57": {
+      "anchorRef": "2.57",
+      "anchorVerseOrder": 104,
+      "relatedRefs": [
+        "2.58",
+        "2.61",
+        "2.68"
+      ],
+      "relatedVerseOrders": [
+        105,
+        108,
+        115
+      ],
+      "showRefs": [
+        "2.57",
+        "2.58",
+        "2.61",
+        "2.68"
+      ],
+      "showVerseOrders": [
+        104,
+        105,
+        108,
+        115
+      ],
+      "mergedGroupId": "c24"
+    },
+    "2.58": {
+      "anchorRef": "2.58",
+      "anchorVerseOrder": 105,
+      "relatedRefs": [
+        "2.57",
+        "2.61",
+        "2.68",
+        "5.9"
+      ],
+      "relatedVerseOrders": [
+        104,
+        108,
+        115,
+        213
+      ],
+      "showRefs": [
+        "2.57",
+        "2.58",
+        "2.61",
+        "2.68",
+        "5.9"
+      ],
+      "showVerseOrders": [
+        104,
+        105,
+        108,
+        115,
+        213
+      ],
+      "mergedGroupId": "c24+c25"
+    },
+    "2.60": {
+      "anchorRef": "2.60",
+      "anchorVerseOrder": 107,
+      "relatedRefs": [
+        "2.42"
+      ],
+      "relatedVerseOrders": [
+        89
+      ],
+      "showRefs": [
+        "2.42",
+        "2.60"
+      ],
+      "showVerseOrders": [
+        89,
+        107
+      ],
+      "mergedGroupId": "c18"
+    },
+    "2.61": {
+      "anchorRef": "2.61",
+      "anchorVerseOrder": 108,
+      "relatedRefs": [
+        "2.57",
+        "2.58",
+        "2.68",
+        "6.14"
+      ],
+      "relatedVerseOrders": [
+        104,
+        105,
+        115,
+        247
+      ],
+      "showRefs": [
+        "2.57",
+        "2.58",
+        "2.61",
+        "2.68",
+        "6.14"
+      ],
+      "showVerseOrders": [
+        104,
+        105,
+        108,
+        115,
+        247
+      ],
+      "mergedGroupId": "c24+c26"
+    },
+    "2.68": {
+      "anchorRef": "2.68",
+      "anchorVerseOrder": 115,
+      "relatedRefs": [
+        "2.57",
+        "2.58",
+        "2.61",
+        "5.9"
+      ],
+      "relatedVerseOrders": [
+        104,
+        105,
+        108,
+        213
+      ],
+      "showRefs": [
+        "2.57",
+        "2.58",
+        "2.61",
+        "2.68",
+        "5.9"
+      ],
+      "showVerseOrders": [
+        104,
+        105,
+        108,
+        115,
+        213
+      ],
+      "mergedGroupId": "c24+c25"
+    },
+    "2.71": {
+      "anchorRef": "2.71",
+      "anchorVerseOrder": 118,
+      "relatedRefs": [
+        "12.13"
+      ],
+      "relatedVerseOrders": [
+        482
+      ],
+      "showRefs": [
+        "2.71",
+        "12.13"
+      ],
+      "showVerseOrders": [
+        118,
+        482
+      ],
+      "mergedGroupId": "c27"
+    },
+    "3.6": {
+      "anchorRef": "3.6",
+      "anchorVerseOrder": 125,
+      "relatedRefs": [
+        "3.27",
+        "8.12"
+      ],
+      "relatedVerseOrders": [
+        146,
+        322
+      ],
+      "showRefs": [
+        "3.6",
+        "3.27",
+        "8.12"
+      ],
+      "showVerseOrders": [
+        125,
+        146,
+        322
+      ],
+      "mergedGroupId": "c28+c29"
+    },
+    "3.8": {
+      "anchorRef": "3.8",
+      "anchorVerseOrder": 127,
+      "relatedRefs": [
+        "18.23"
+      ],
+      "relatedVerseOrders": [
+        646
+      ],
+      "showRefs": [
+        "3.8",
+        "18.23"
+      ],
+      "showVerseOrders": [
+        127,
+        646
+      ],
+      "mergedGroupId": "c30"
+    },
+    "3.13": {
+      "anchorRef": "3.13",
+      "anchorVerseOrder": 132,
+      "relatedRefs": [
+        "3.31",
+        "4.31"
+      ],
+      "relatedVerseOrders": [
+        150,
+        193
+      ],
+      "showRefs": [
+        "3.13",
+        "3.31",
+        "4.31"
+      ],
+      "showVerseOrders": [
+        132,
+        150,
+        193
+      ],
+      "mergedGroupId": "c31+c32"
+    },
+    "3.17": {
+      "anchorRef": "3.17",
+      "anchorVerseOrder": 136,
+      "relatedRefs": [
+        "2.55"
+      ],
+      "relatedVerseOrders": [
+        102
+      ],
+      "showRefs": [
+        "2.55",
+        "3.17"
+      ],
+      "showVerseOrders": [
+        102,
+        136
+      ],
+      "mergedGroupId": "c22"
+    },
+    "3.19": {
+      "anchorRef": "3.19",
+      "anchorVerseOrder": 138,
+      "relatedRefs": [
+        "6.1"
+      ],
+      "relatedVerseOrders": [
+        234
+      ],
+      "showRefs": [
+        "3.19",
+        "6.1"
+      ],
+      "showVerseOrders": [
+        138,
+        234
+      ],
+      "mergedGroupId": "c33"
+    },
+    "3.23": {
+      "anchorRef": "3.23",
+      "anchorVerseOrder": 142,
+      "relatedRefs": [
+        "4.11"
+      ],
+      "relatedVerseOrders": [
+        173
+      ],
+      "showRefs": [
+        "3.23",
+        "4.11"
+      ],
+      "showVerseOrders": [
+        142,
+        173
+      ],
+      "mergedGroupId": "c34"
+    },
+    "3.27": {
+      "anchorRef": "3.27",
+      "anchorVerseOrder": 146,
+      "relatedRefs": [
+        "3.6",
+        "13.29"
+      ],
+      "relatedVerseOrders": [
+        125,
+        518
+      ],
+      "showRefs": [
+        "3.6",
+        "3.27",
+        "13.29"
+      ],
+      "showVerseOrders": [
+        125,
+        146,
+        518
+      ],
+      "mergedGroupId": "c28+c35"
+    },
+    "3.28": {
+      "anchorRef": "3.28",
+      "anchorVerseOrder": 147,
+      "relatedRefs": [
+        "4.13"
+      ],
+      "relatedVerseOrders": [
+        175
+      ],
+      "showRefs": [
+        "3.28",
+        "4.13"
+      ],
+      "showVerseOrders": [
+        147,
+        175
+      ],
+      "mergedGroupId": "c36"
+    },
+    "3.31": {
+      "anchorRef": "3.31",
+      "anchorVerseOrder": 150,
+      "relatedRefs": [
+        "3.13"
+      ],
+      "relatedVerseOrders": [
+        132
+      ],
+      "showRefs": [
+        "3.13",
+        "3.31"
+      ],
+      "showVerseOrders": [
+        132,
+        150
+      ],
+      "mergedGroupId": "c31"
+    },
+    "3.34": {
+      "anchorRef": "3.34",
+      "anchorVerseOrder": 153,
+      "relatedRefs": [
+        "18.51"
+      ],
+      "relatedVerseOrders": [
+        674
+      ],
+      "showRefs": [
+        "3.34",
+        "18.51"
+      ],
+      "showVerseOrders": [
+        153,
+        674
+      ],
+      "mergedGroupId": "c37"
+    },
+    "3.35": {
+      "anchorRef": "3.35",
+      "anchorVerseOrder": 154,
+      "relatedRefs": [
+        "18.47"
+      ],
+      "relatedVerseOrders": [
+        670
+      ],
+      "showRefs": [
+        "3.35",
+        "18.47"
+      ],
+      "showVerseOrders": [
+        154,
+        670
+      ],
+      "mergedGroupId": "c38"
+    },
+    "3.40": {
+      "anchorRef": "3.40",
+      "anchorVerseOrder": 159,
+      "relatedRefs": [
+        "3.42",
+        "16.22"
+      ],
+      "relatedVerseOrders": [
+        161,
+        593
+      ],
+      "showRefs": [
+        "3.40",
+        "3.42",
+        "16.22"
+      ],
+      "showVerseOrders": [
+        159,
+        161,
+        593
+      ],
+      "mergedGroupId": "c39+c40"
+    },
+    "3.42": {
+      "anchorRef": "3.42",
+      "anchorVerseOrder": 161,
+      "relatedRefs": [
+        "3.40"
+      ],
+      "relatedVerseOrders": [
+        159
+      ],
+      "showRefs": [
+        "3.40",
+        "3.42"
+      ],
+      "showVerseOrders": [
+        159,
+        161
+      ],
+      "mergedGroupId": "c39"
+    },
+    "4.6": {
+      "anchorRef": "4.6",
+      "anchorVerseOrder": 168,
+      "relatedRefs": [
+        "9.8"
+      ],
+      "relatedVerseOrders": [
+        346
+      ],
+      "showRefs": [
+        "4.6",
+        "9.8"
+      ],
+      "showVerseOrders": [
+        168,
+        346
+      ],
+      "mergedGroupId": "c41"
+    },
+    "4.10": {
+      "anchorRef": "4.10",
+      "anchorVerseOrder": 172,
+      "relatedRefs": [
+        "2.56"
+      ],
+      "relatedVerseOrders": [
+        103
+      ],
+      "showRefs": [
+        "2.56",
+        "4.10"
+      ],
+      "showVerseOrders": [
+        103,
+        172
+      ],
+      "mergedGroupId": "c23"
+    },
+    "4.11": {
+      "anchorRef": "4.11",
+      "anchorVerseOrder": 173,
+      "relatedRefs": [
+        "3.23"
+      ],
+      "relatedVerseOrders": [
+        142
+      ],
+      "showRefs": [
+        "3.23",
+        "4.11"
+      ],
+      "showVerseOrders": [
+        142,
+        173
+      ],
+      "mergedGroupId": "c34"
+    },
+    "4.12": {
+      "anchorRef": "4.12",
+      "anchorVerseOrder": 174,
+      "relatedRefs": [
+        "9.31"
+      ],
+      "relatedVerseOrders": [
+        369
+      ],
+      "showRefs": [
+        "4.12",
+        "9.31"
+      ],
+      "showVerseOrders": [
+        174,
+        369
+      ],
+      "mergedGroupId": "c42"
+    },
+    "4.13": {
+      "anchorRef": "4.13",
+      "anchorVerseOrder": 175,
+      "relatedRefs": [
+        "3.28"
+      ],
+      "relatedVerseOrders": [
+        147
+      ],
+      "showRefs": [
+        "3.28",
+        "4.13"
+      ],
+      "showVerseOrders": [
+        147,
+        175
+      ],
+      "mergedGroupId": "c36"
+    },
+    "4.16": {
+      "anchorRef": "4.16",
+      "anchorVerseOrder": 178,
+      "relatedRefs": [
+        "9.1"
+      ],
+      "relatedVerseOrders": [
+        339
+      ],
+      "showRefs": [
+        "4.16",
+        "9.1"
+      ],
+      "showVerseOrders": [
+        178,
+        339
+      ],
+      "mergedGroupId": "c43"
+    },
+    "4.19": {
+      "anchorRef": "4.19",
+      "anchorVerseOrder": 181,
+      "relatedRefs": [
+        "4.37"
+      ],
+      "relatedVerseOrders": [
+        199
+      ],
+      "showRefs": [
+        "4.19",
+        "4.37"
+      ],
+      "showVerseOrders": [
+        181,
+        199
+      ],
+      "mergedGroupId": "c44"
+    },
+    "4.21": {
+      "anchorRef": "4.21",
+      "anchorVerseOrder": 183,
+      "relatedRefs": [
+        "18.47"
+      ],
+      "relatedVerseOrders": [
+        670
+      ],
+      "showRefs": [
+        "4.21",
+        "18.47"
+      ],
+      "showVerseOrders": [
+        183,
+        670
+      ],
+      "mergedGroupId": "c45"
+    },
+    "4.22": {
+      "anchorRef": "4.22",
+      "anchorVerseOrder": 184,
+      "relatedRefs": [
+        "2.32"
+      ],
+      "relatedVerseOrders": [
+        79
+      ],
+      "showRefs": [
+        "2.32",
+        "4.22"
+      ],
+      "showVerseOrders": [
+        79,
+        184
+      ],
+      "mergedGroupId": "c14"
+    },
+    "4.31": {
+      "anchorRef": "4.31",
+      "anchorVerseOrder": 193,
+      "relatedRefs": [
+        "3.13",
+        "4.40"
+      ],
+      "relatedVerseOrders": [
+        132,
+        202
+      ],
+      "showRefs": [
+        "3.13",
+        "4.31",
+        "4.40"
+      ],
+      "showVerseOrders": [
+        132,
+        193,
+        202
+      ],
+      "mergedGroupId": "c32+c46"
+    },
+    "4.35": {
+      "anchorRef": "4.35",
+      "anchorVerseOrder": 197,
+      "relatedRefs": [
+        "7.2"
+      ],
+      "relatedVerseOrders": [
+        282
+      ],
+      "showRefs": [
+        "4.35",
+        "7.2"
+      ],
+      "showVerseOrders": [
+        197,
+        282
+      ],
+      "mergedGroupId": "c47"
+    },
+    "4.37": {
+      "anchorRef": "4.37",
+      "anchorVerseOrder": 199,
+      "relatedRefs": [
+        "4.19"
+      ],
+      "relatedVerseOrders": [
+        181
+      ],
+      "showRefs": [
+        "4.19",
+        "4.37"
+      ],
+      "showVerseOrders": [
+        181,
+        199
+      ],
+      "mergedGroupId": "c44"
+    },
+    "4.39": {
+      "anchorRef": "4.39",
+      "anchorVerseOrder": 201,
+      "relatedRefs": [
+        "5.6",
+        "6.47",
+        "18.71"
+      ],
+      "relatedVerseOrders": [
+        210,
+        280,
+        694
+      ],
+      "showRefs": [
+        "4.39",
+        "5.6",
+        "6.47",
+        "18.71"
+      ],
+      "showVerseOrders": [
+        201,
+        210,
+        280,
+        694
+      ],
+      "mergedGroupId": "c48+c49"
+    },
+    "4.40": {
+      "anchorRef": "4.40",
+      "anchorVerseOrder": 202,
+      "relatedRefs": [
+        "4.31"
+      ],
+      "relatedVerseOrders": [
+        193
+      ],
+      "showRefs": [
+        "4.31",
+        "4.40"
+      ],
+      "showVerseOrders": [
+        193,
+        202
+      ],
+      "mergedGroupId": "c46"
+    },
+    "4.41": {
+      "anchorRef": "4.41",
+      "anchorVerseOrder": 203,
+      "relatedRefs": [
+        "9.9"
+      ],
+      "relatedVerseOrders": [
+        347
+      ],
+      "showRefs": [
+        "4.41",
+        "9.9"
+      ],
+      "showVerseOrders": [
+        203,
+        347
+      ],
+      "mergedGroupId": "c50"
+    },
+    "5.3": {
+      "anchorRef": "5.3",
+      "anchorVerseOrder": 207,
+      "relatedRefs": [
+        "2.45"
+      ],
+      "relatedVerseOrders": [
+        92
+      ],
+      "showRefs": [
+        "2.45",
+        "5.3"
+      ],
+      "showVerseOrders": [
+        92,
+        207
+      ],
+      "mergedGroupId": "c19"
+    },
+    "5.5": {
+      "anchorRef": "5.5",
+      "anchorVerseOrder": 209,
+      "relatedRefs": [
+        "13.27"
+      ],
+      "relatedVerseOrders": [
+        516
+      ],
+      "showRefs": [
+        "5.5",
+        "13.27"
+      ],
+      "showVerseOrders": [
+        209,
+        516
+      ],
+      "mergedGroupId": "c51"
+    },
+    "5.6": {
+      "anchorRef": "5.6",
+      "anchorVerseOrder": 210,
+      "relatedRefs": [
+        "4.39",
+        "5.7",
+        "18.1"
+      ],
+      "relatedVerseOrders": [
+        201,
+        211,
+        624
+      ],
+      "showRefs": [
+        "4.39",
+        "5.6",
+        "5.7",
+        "18.1"
+      ],
+      "showVerseOrders": [
+        201,
+        210,
+        211,
+        624
+      ],
+      "mergedGroupId": "c48+c52+c53"
+    },
+    "5.7": {
+      "anchorRef": "5.7",
+      "anchorVerseOrder": 211,
+      "relatedRefs": [
+        "5.6"
+      ],
+      "relatedVerseOrders": [
+        210
+      ],
+      "showRefs": [
+        "5.6",
+        "5.7"
+      ],
+      "showVerseOrders": [
+        210,
+        211
+      ],
+      "mergedGroupId": "c52"
+    },
+    "5.9": {
+      "anchorRef": "5.9",
+      "anchorVerseOrder": 213,
+      "relatedRefs": [
+        "2.58",
+        "2.68"
+      ],
+      "relatedVerseOrders": [
+        105,
+        115
+      ],
+      "showRefs": [
+        "2.58",
+        "2.68",
+        "5.9"
+      ],
+      "showVerseOrders": [
+        105,
+        115,
+        213
+      ],
+      "mergedGroupId": "c25"
+    },
+    "5.10": {
+      "anchorRef": "5.10",
+      "anchorVerseOrder": 214,
+      "relatedRefs": [
+        "2.48",
+        "18.6"
+      ],
+      "relatedVerseOrders": [
+        95,
+        629
+      ],
+      "showRefs": [
+        "2.48",
+        "5.10",
+        "18.6"
+      ],
+      "showVerseOrders": [
+        95,
+        214,
+        629
+      ],
+      "mergedGroupId": "c20"
+    },
+    "5.21": {
+      "anchorRef": "5.21",
+      "anchorVerseOrder": 225,
+      "relatedRefs": [
+        "9.28"
+      ],
+      "relatedVerseOrders": [
+        366
+      ],
+      "showRefs": [
+        "5.21",
+        "9.28"
+      ],
+      "showVerseOrders": [
+        225,
+        366
+      ],
+      "mergedGroupId": "c54"
+    },
+    "5.24": {
+      "anchorRef": "5.24",
+      "anchorVerseOrder": 228,
+      "relatedRefs": [
+        "5.25",
+        "5.26"
+      ],
+      "relatedVerseOrders": [
+        229,
+        230
+      ],
+      "showRefs": [
+        "5.24",
+        "5.25",
+        "5.26"
+      ],
+      "showVerseOrders": [
+        228,
+        229,
+        230
+      ],
+      "mergedGroupId": "c55"
+    },
+    "5.25": {
+      "anchorRef": "5.25",
+      "anchorVerseOrder": 229,
+      "relatedRefs": [
+        "5.24",
+        "5.26",
+        "12.4"
+      ],
+      "relatedVerseOrders": [
+        228,
+        230,
+        473
+      ],
+      "showRefs": [
+        "5.24",
+        "5.25",
+        "5.26",
+        "12.4"
+      ],
+      "showVerseOrders": [
+        228,
+        229,
+        230,
+        473
+      ],
+      "mergedGroupId": "c55+c56"
+    },
+    "5.26": {
+      "anchorRef": "5.26",
+      "anchorVerseOrder": 230,
+      "relatedRefs": [
+        "5.24",
+        "5.25"
+      ],
+      "relatedVerseOrders": [
+        228,
+        229
+      ],
+      "showRefs": [
+        "5.24",
+        "5.25",
+        "5.26"
+      ],
+      "showVerseOrders": [
+        228,
+        229,
+        230
+      ],
+      "mergedGroupId": "c55"
+    },
+    "5.27": {
+      "anchorRef": "5.27",
+      "anchorVerseOrder": 231,
+      "relatedRefs": [
+        "15.14"
+      ],
+      "relatedVerseOrders": [
+        565
+      ],
+      "showRefs": [
+        "5.27",
+        "15.14"
+      ],
+      "showVerseOrders": [
+        231,
+        565
+      ],
+      "mergedGroupId": "c57"
+    },
+    "5.29": {
+      "anchorRef": "5.29",
+      "anchorVerseOrder": 233,
+      "relatedRefs": [
+        "10.3"
+      ],
+      "relatedVerseOrders": [
+        375
+      ],
+      "showRefs": [
+        "10.3",
+        "5.29"
+      ],
+      "showVerseOrders": [
+        375,
+        233
+      ],
+      "mergedGroupId": "c105"
+    },
+    "6.1": {
+      "anchorRef": "6.1",
+      "anchorVerseOrder": 234,
+      "relatedRefs": [
+        "3.19",
+        "18.2"
+      ],
+      "relatedVerseOrders": [
+        138,
+        625
+      ],
+      "showRefs": [
+        "3.19",
+        "6.1",
+        "18.2"
+      ],
+      "showVerseOrders": [
+        138,
+        234,
+        625
+      ],
+      "mergedGroupId": "c33+c58"
+    },
+    "6.2": {
+      "anchorRef": "6.2",
+      "anchorVerseOrder": 235,
+      "relatedRefs": [
+        "6.17"
+      ],
+      "relatedVerseOrders": [
+        250
+      ],
+      "showRefs": [
+        "6.2",
+        "6.17"
+      ],
+      "showVerseOrders": [
+        235,
+        250
+      ],
+      "mergedGroupId": "c59"
+    },
+    "6.7": {
+      "anchorRef": "6.7",
+      "anchorVerseOrder": 240,
+      "relatedRefs": [
+        "2.14",
+        "12.18"
+      ],
+      "relatedVerseOrders": [
+        61,
+        487
+      ],
+      "showRefs": [
+        "2.14",
+        "6.7",
+        "12.18"
+      ],
+      "showVerseOrders": [
+        61,
+        240,
+        487
+      ],
+      "mergedGroupId": "c9"
+    },
+    "6.8": {
+      "anchorRef": "6.8",
+      "anchorVerseOrder": 241,
+      "relatedRefs": [
+        "14.24"
+      ],
+      "relatedVerseOrders": [
+        548
+      ],
+      "showRefs": [
+        "6.8",
+        "14.24"
+      ],
+      "showVerseOrders": [
+        241,
+        548
+      ],
+      "mergedGroupId": "c60"
+    },
+    "6.14": {
+      "anchorRef": "6.14",
+      "anchorVerseOrder": 247,
+      "relatedRefs": [
+        "2.61",
+        "6.27"
+      ],
+      "relatedVerseOrders": [
+        108,
+        260
+      ],
+      "showRefs": [
+        "2.61",
+        "6.14",
+        "6.27"
+      ],
+      "showVerseOrders": [
+        108,
+        247,
+        260
+      ],
+      "mergedGroupId": "c26+c61"
+    },
+    "6.15": {
+      "anchorRef": "6.15",
+      "anchorVerseOrder": 248,
+      "relatedRefs": [
+        "6.28"
+      ],
+      "relatedVerseOrders": [
+        261
+      ],
+      "showRefs": [
+        "6.15",
+        "6.28"
+      ],
+      "showVerseOrders": [
+        248,
+        261
+      ],
+      "mergedGroupId": "c62"
+    },
+    "6.17": {
+      "anchorRef": "6.17",
+      "anchorVerseOrder": 250,
+      "relatedRefs": [
+        "6.2"
+      ],
+      "relatedVerseOrders": [
+        235
+      ],
+      "showRefs": [
+        "6.2",
+        "6.17"
+      ],
+      "showVerseOrders": [
+        235,
+        250
+      ],
+      "mergedGroupId": "c59"
+    },
+    "6.22": {
+      "anchorRef": "6.22",
+      "anchorVerseOrder": 255,
+      "relatedRefs": [
+        "18.32"
+      ],
+      "relatedVerseOrders": [
+        655
+      ],
+      "showRefs": [
+        "6.22",
+        "18.32"
+      ],
+      "showVerseOrders": [
+        255,
+        655
+      ],
+      "mergedGroupId": "c63"
+    },
+    "6.27": {
+      "anchorRef": "6.27",
+      "anchorVerseOrder": 260,
+      "relatedRefs": [
+        "6.14"
+      ],
+      "relatedVerseOrders": [
+        247
+      ],
+      "showRefs": [
+        "6.14",
+        "6.27"
+      ],
+      "showVerseOrders": [
+        247,
+        260
+      ],
+      "mergedGroupId": "c61"
+    },
+    "6.28": {
+      "anchorRef": "6.28",
+      "anchorVerseOrder": 261,
+      "relatedRefs": [
+        "6.15"
+      ],
+      "relatedVerseOrders": [
+        248
+      ],
+      "showRefs": [
+        "6.15",
+        "6.28"
+      ],
+      "showVerseOrders": [
+        248,
+        261
+      ],
+      "mergedGroupId": "c62"
+    },
+    "6.29": {
+      "anchorRef": "6.29",
+      "anchorVerseOrder": 262,
+      "relatedRefs": [
+        "6.32",
+        "12.4"
+      ],
+      "relatedVerseOrders": [
+        265,
+        473
+      ],
+      "showRefs": [
+        "6.29",
+        "6.32",
+        "12.4"
+      ],
+      "showVerseOrders": [
+        262,
+        265,
+        473
+      ],
+      "mergedGroupId": "c64+c65"
+    },
+    "6.30": {
+      "anchorRef": "6.30",
+      "anchorVerseOrder": 263,
+      "relatedRefs": [
+        "6.34",
+        "8.14"
+      ],
+      "relatedVerseOrders": [
+        267,
+        324
+      ],
+      "showRefs": [
+        "6.30",
+        "6.34",
+        "8.14"
+      ],
+      "showVerseOrders": [
+        263,
+        267,
+        324
+      ],
+      "mergedGroupId": "c66"
+    },
+    "6.31": {
+      "anchorRef": "6.31",
+      "anchorVerseOrder": 264,
+      "relatedRefs": [
+        "13.23"
+      ],
+      "relatedVerseOrders": [
+        512
+      ],
+      "showRefs": [
+        "6.31",
+        "13.23"
+      ],
+      "showVerseOrders": [
+        264,
+        512
+      ],
+      "mergedGroupId": "c67"
+    },
+    "6.32": {
+      "anchorRef": "6.32",
+      "anchorVerseOrder": 265,
+      "relatedRefs": [
+        "6.29"
+      ],
+      "relatedVerseOrders": [
+        262
+      ],
+      "showRefs": [
+        "6.29",
+        "6.32"
+      ],
+      "showVerseOrders": [
+        262,
+        265
+      ],
+      "mergedGroupId": "c64"
+    },
+    "6.34": {
+      "anchorRef": "6.34",
+      "anchorVerseOrder": 267,
+      "relatedRefs": [
+        "6.30",
+        "8.14"
+      ],
+      "relatedVerseOrders": [
+        263,
+        324
+      ],
+      "showRefs": [
+        "6.30",
+        "6.34",
+        "8.14"
+      ],
+      "showVerseOrders": [
+        263,
+        267,
+        324
+      ],
+      "mergedGroupId": "c66"
+    },
+    "6.37": {
+      "anchorRef": "6.37",
+      "anchorVerseOrder": 270,
+      "relatedRefs": [
+        "6.40"
+      ],
+      "relatedVerseOrders": [
+        273
+      ],
+      "showRefs": [
+        "6.37",
+        "6.40"
+      ],
+      "showVerseOrders": [
+        270,
+        273
+      ],
+      "mergedGroupId": "c68"
+    },
+    "6.40": {
+      "anchorRef": "6.40",
+      "anchorVerseOrder": 273,
+      "relatedRefs": [
+        "6.37"
+      ],
+      "relatedVerseOrders": [
+        270
+      ],
+      "showRefs": [
+        "6.37",
+        "6.40"
+      ],
+      "showVerseOrders": [
+        270,
+        273
+      ],
+      "mergedGroupId": "c68"
+    },
+    "6.42": {
+      "anchorRef": "6.42",
+      "anchorVerseOrder": 275,
+      "relatedRefs": [
+        "10.42"
+      ],
+      "relatedVerseOrders": [
+        414
+      ],
+      "showRefs": [
+        "6.42",
+        "10.42"
+      ],
+      "showVerseOrders": [
+        275,
+        414
+      ],
+      "mergedGroupId": "c69"
+    },
+    "6.45": {
+      "anchorRef": "6.45",
+      "anchorVerseOrder": 278,
+      "relatedRefs": [
+        "9.32",
+        "13.28",
+        "16.22"
+      ],
+      "relatedVerseOrders": [
+        370,
+        517,
+        593
+      ],
+      "showRefs": [
+        "6.45",
+        "9.32",
+        "13.28",
+        "16.22"
+      ],
+      "showVerseOrders": [
+        278,
+        370,
+        517,
+        593
+      ],
+      "mergedGroupId": "c70"
+    },
+    "6.47": {
+      "anchorRef": "6.47",
+      "anchorVerseOrder": 280,
+      "relatedRefs": [
+        "4.39",
+        "18.71"
+      ],
+      "relatedVerseOrders": [
+        201,
+        694
+      ],
+      "showRefs": [
+        "4.39",
+        "6.47",
+        "18.71"
+      ],
+      "showVerseOrders": [
+        201,
+        280,
+        694
+      ],
+      "mergedGroupId": "c49"
+    },
+    "7.2": {
+      "anchorRef": "7.2",
+      "anchorVerseOrder": 282,
+      "relatedRefs": [
+        "4.35"
+      ],
+      "relatedVerseOrders": [
+        197
+      ],
+      "showRefs": [
+        "4.35",
+        "7.2"
+      ],
+      "showVerseOrders": [
+        197,
+        282
+      ],
+      "mergedGroupId": "c47"
+    },
+    "7.6": {
+      "anchorRef": "7.6",
+      "anchorVerseOrder": 286,
+      "relatedRefs": [
+        "9.6",
+        "10.8",
+        "13.1"
+      ],
+      "relatedVerseOrders": [
+        344,
+        380,
+        490
+      ],
+      "showRefs": [
+        "7.6",
+        "9.6",
+        "10.8",
+        "13.1"
+      ],
+      "showVerseOrders": [
+        286,
+        344,
+        380,
+        490
+      ],
+      "mergedGroupId": "c71+c72+c73"
+    },
+    "7.10": {
+      "anchorRef": "7.10",
+      "anchorVerseOrder": 290,
+      "relatedRefs": [
+        "10.24",
+        "10.36"
+      ],
+      "relatedVerseOrders": [
+        396,
+        408
+      ],
+      "showRefs": [
+        "7.10",
+        "10.24",
+        "10.36"
+      ],
+      "showVerseOrders": [
+        290,
+        396,
+        408
+      ],
+      "mergedGroupId": "c74+c75"
+    },
+    "7.11": {
+      "anchorRef": "7.11",
+      "anchorVerseOrder": 291,
+      "relatedRefs": [
+        "7.16"
+      ],
+      "relatedVerseOrders": [
+        296
+      ],
+      "showRefs": [
+        "7.11",
+        "7.16"
+      ],
+      "showVerseOrders": [
+        291,
+        296
+      ],
+      "mergedGroupId": "c76"
+    },
+    "7.13": {
+      "anchorRef": "7.13",
+      "anchorVerseOrder": 293,
+      "relatedRefs": [
+        "7.25"
+      ],
+      "relatedVerseOrders": [
+        305
+      ],
+      "showRefs": [
+        "7.13",
+        "7.25"
+      ],
+      "showVerseOrders": [
+        293,
+        305
+      ],
+      "mergedGroupId": "c77"
+    },
+    "7.15": {
+      "anchorRef": "7.15",
+      "anchorVerseOrder": 295,
+      "relatedRefs": [
+        "7.20"
+      ],
+      "relatedVerseOrders": [
+        300
+      ],
+      "showRefs": [
+        "7.15",
+        "7.20"
+      ],
+      "showVerseOrders": [
+        295,
+        300
+      ],
+      "mergedGroupId": "c78"
+    },
+    "7.16": {
+      "anchorRef": "7.16",
+      "anchorVerseOrder": 296,
+      "relatedRefs": [
+        "7.11"
+      ],
+      "relatedVerseOrders": [
+        291
+      ],
+      "showRefs": [
+        "7.11",
+        "7.16"
+      ],
+      "showVerseOrders": [
+        291,
+        296
+      ],
+      "mergedGroupId": "c76"
+    },
+    "7.20": {
+      "anchorRef": "7.20",
+      "anchorVerseOrder": 300,
+      "relatedRefs": [
+        "7.15"
+      ],
+      "relatedVerseOrders": [
+        295
+      ],
+      "showRefs": [
+        "7.15",
+        "7.20"
+      ],
+      "showVerseOrders": [
+        295,
+        300
+      ],
+      "mergedGroupId": "c78"
+    },
+    "7.24": {
+      "anchorRef": "7.24",
+      "anchorVerseOrder": 304,
+      "relatedRefs": [
+        "9.11"
+      ],
+      "relatedVerseOrders": [
+        349
+      ],
+      "showRefs": [
+        "7.24",
+        "9.11"
+      ],
+      "showVerseOrders": [
+        304,
+        349
+      ],
+      "mergedGroupId": "c79"
+    },
+    "7.25": {
+      "anchorRef": "7.25",
+      "anchorVerseOrder": 305,
+      "relatedRefs": [
+        "7.13"
+      ],
+      "relatedVerseOrders": [
+        293
+      ],
+      "showRefs": [
+        "7.13",
+        "7.25"
+      ],
+      "showVerseOrders": [
+        293,
+        305
+      ],
+      "mergedGroupId": "c77"
+    },
+    "7.27": {
+      "anchorRef": "7.27",
+      "anchorVerseOrder": 307,
+      "relatedRefs": [
+        "13.6"
+      ],
+      "relatedVerseOrders": [
+        495
+      ],
+      "showRefs": [
+        "7.27",
+        "13.6"
+      ],
+      "showVerseOrders": [
+        307,
+        495
+      ],
+      "mergedGroupId": "c80"
+    },
+    "7.30": {
+      "anchorRef": "7.30",
+      "anchorVerseOrder": 310,
+      "relatedRefs": [
+        "8.2",
+        "8.10"
+      ],
+      "relatedVerseOrders": [
+        312,
+        320
+      ],
+      "showRefs": [
+        "7.30",
+        "8.2",
+        "8.10"
+      ],
+      "showVerseOrders": [
+        310,
+        312,
+        320
+      ],
+      "mergedGroupId": "c81"
+    },
+    "8.1": {
+      "anchorRef": "8.1",
+      "anchorVerseOrder": 311,
+      "relatedRefs": [
+        "8.2",
+        "8.4"
+      ],
+      "relatedVerseOrders": [
+        312,
+        314
+      ],
+      "showRefs": [
+        "8.1",
+        "8.2",
+        "8.4"
+      ],
+      "showVerseOrders": [
+        311,
+        312,
+        314
+      ],
+      "mergedGroupId": "c82"
+    },
+    "8.2": {
+      "anchorRef": "8.2",
+      "anchorVerseOrder": 312,
+      "relatedRefs": [
+        "7.30",
+        "8.1",
+        "8.4",
+        "8.10"
+      ],
+      "relatedVerseOrders": [
+        310,
+        311,
+        314,
+        320
+      ],
+      "showRefs": [
+        "7.30",
+        "8.1",
+        "8.2",
+        "8.4",
+        "8.10"
+      ],
+      "showVerseOrders": [
+        310,
+        311,
+        312,
+        314,
+        320
+      ],
+      "mergedGroupId": "c81+c82"
+    },
+    "8.4": {
+      "anchorRef": "8.4",
+      "anchorVerseOrder": 314,
+      "relatedRefs": [
+        "8.1",
+        "8.2"
+      ],
+      "relatedVerseOrders": [
+        311,
+        312
+      ],
+      "showRefs": [
+        "8.1",
+        "8.2",
+        "8.4"
+      ],
+      "showVerseOrders": [
+        311,
+        312,
+        314
+      ],
+      "mergedGroupId": "c82"
+    },
+    "8.5": {
+      "anchorRef": "8.5",
+      "anchorVerseOrder": 315,
+      "relatedRefs": [
+        "8.13"
+      ],
+      "relatedVerseOrders": [
+        323
+      ],
+      "showRefs": [
+        "8.5",
+        "8.13"
+      ],
+      "showVerseOrders": [
+        315,
+        323
+      ],
+      "mergedGroupId": "c83"
+    },
+    "8.7": {
+      "anchorRef": "8.7",
+      "anchorVerseOrder": 317,
+      "relatedRefs": [
+        "8.27",
+        "12.14",
+        "18.68"
+      ],
+      "relatedVerseOrders": [
+        337,
+        483,
+        691
+      ],
+      "showRefs": [
+        "8.7",
+        "8.27",
+        "12.14",
+        "18.68"
+      ],
+      "showVerseOrders": [
+        317,
+        337,
+        483,
+        691
+      ],
+      "mergedGroupId": "c84+c85+c86"
+    },
+    "8.8": {
+      "anchorRef": "8.8",
+      "anchorVerseOrder": 318,
+      "relatedRefs": [
+        "12.9"
+      ],
+      "relatedVerseOrders": [
+        478
+      ],
+      "showRefs": [
+        "8.8",
+        "12.9"
+      ],
+      "showVerseOrders": [
+        318,
+        478
+      ],
+      "mergedGroupId": "c87"
+    },
+    "8.10": {
+      "anchorRef": "8.10",
+      "anchorVerseOrder": 320,
+      "relatedRefs": [
+        "7.30",
+        "8.2"
+      ],
+      "relatedVerseOrders": [
+        310,
+        312
+      ],
+      "showRefs": [
+        "7.30",
+        "8.2",
+        "8.10"
+      ],
+      "showVerseOrders": [
+        310,
+        312,
+        320
+      ],
+      "mergedGroupId": "c81"
+    },
+    "8.12": {
+      "anchorRef": "8.12",
+      "anchorVerseOrder": 322,
+      "relatedRefs": [
+        "3.6"
+      ],
+      "relatedVerseOrders": [
+        125
+      ],
+      "showRefs": [
+        "3.6",
+        "8.12"
+      ],
+      "showVerseOrders": [
+        125,
+        322
+      ],
+      "mergedGroupId": "c29"
+    },
+    "8.13": {
+      "anchorRef": "8.13",
+      "anchorVerseOrder": 323,
+      "relatedRefs": [
+        "8.5",
+        "9.32"
+      ],
+      "relatedVerseOrders": [
+        315,
+        370
+      ],
+      "showRefs": [
+        "8.5",
+        "8.13",
+        "9.32"
+      ],
+      "showVerseOrders": [
+        315,
+        323,
+        370
+      ],
+      "mergedGroupId": "c83+c88"
+    },
+    "8.14": {
+      "anchorRef": "8.14",
+      "anchorVerseOrder": 324,
+      "relatedRefs": [
+        "6.30",
+        "6.34"
+      ],
+      "relatedVerseOrders": [
+        263,
+        267
+      ],
+      "showRefs": [
+        "6.30",
+        "6.34",
+        "8.14"
+      ],
+      "showVerseOrders": [
+        263,
+        267,
+        324
+      ],
+      "mergedGroupId": "c66"
+    },
+    "8.15": {
+      "anchorRef": "8.15",
+      "anchorVerseOrder": 325,
+      "relatedRefs": [
+        "8.16"
+      ],
+      "relatedVerseOrders": [
+        326
+      ],
+      "showRefs": [
+        "8.15",
+        "8.16"
+      ],
+      "showVerseOrders": [
+        325,
+        326
+      ],
+      "mergedGroupId": "c89"
+    },
+    "8.16": {
+      "anchorRef": "8.16",
+      "anchorVerseOrder": 326,
+      "relatedRefs": [
+        "8.15"
+      ],
+      "relatedVerseOrders": [
+        325
+      ],
+      "showRefs": [
+        "8.15",
+        "8.16"
+      ],
+      "showVerseOrders": [
+        325,
+        326
+      ],
+      "mergedGroupId": "c89"
+    },
+    "8.18": {
+      "anchorRef": "8.18",
+      "anchorVerseOrder": 328,
+      "relatedRefs": [
+        "8.19"
+      ],
+      "relatedVerseOrders": [
+        329
+      ],
+      "showRefs": [
+        "8.18",
+        "8.19"
+      ],
+      "showVerseOrders": [
+        328,
+        329
+      ],
+      "mergedGroupId": "c90"
+    },
+    "8.19": {
+      "anchorRef": "8.19",
+      "anchorVerseOrder": 329,
+      "relatedRefs": [
+        "8.18"
+      ],
+      "relatedVerseOrders": [
+        328
+      ],
+      "showRefs": [
+        "8.18",
+        "8.19"
+      ],
+      "showVerseOrders": [
+        328,
+        329
+      ],
+      "mergedGroupId": "c90"
+    },
+    "8.21": {
+      "anchorRef": "8.21",
+      "anchorVerseOrder": 331,
+      "relatedRefs": [
+        "15.6"
+      ],
+      "relatedVerseOrders": [
+        557
+      ],
+      "showRefs": [
+        "8.21",
+        "15.6"
+      ],
+      "showVerseOrders": [
+        331,
+        557
+      ],
+      "mergedGroupId": "c91"
+    },
+    "8.22": {
+      "anchorRef": "8.22",
+      "anchorVerseOrder": 332,
+      "relatedRefs": [
+        "2.17",
+        "18.46"
+      ],
+      "relatedVerseOrders": [
+        64,
+        669
+      ],
+      "showRefs": [
+        "2.17",
+        "8.22",
+        "18.46"
+      ],
+      "showVerseOrders": [
+        64,
+        332,
+        669
+      ],
+      "mergedGroupId": "c11"
+    },
+    "8.23": {
+      "anchorRef": "8.23",
+      "anchorVerseOrder": 333,
+      "relatedRefs": [
+        "10.1"
+      ],
+      "relatedVerseOrders": [
+        373
+      ],
+      "showRefs": [
+        "8.23",
+        "10.1"
+      ],
+      "showVerseOrders": [
+        333,
+        373
+      ],
+      "mergedGroupId": "c92"
+    },
+    "8.24": {
+      "anchorRef": "8.24",
+      "anchorVerseOrder": 334,
+      "relatedRefs": [
+        "8.25"
+      ],
+      "relatedVerseOrders": [
+        335
+      ],
+      "showRefs": [
+        "8.24",
+        "8.25"
+      ],
+      "showVerseOrders": [
+        334,
+        335
+      ],
+      "mergedGroupId": "c93"
+    },
+    "8.25": {
+      "anchorRef": "8.25",
+      "anchorVerseOrder": 335,
+      "relatedRefs": [
+        "8.24"
+      ],
+      "relatedVerseOrders": [
+        334
+      ],
+      "showRefs": [
+        "8.24",
+        "8.25"
+      ],
+      "showVerseOrders": [
+        334,
+        335
+      ],
+      "mergedGroupId": "c93"
+    },
+    "8.27": {
+      "anchorRef": "8.27",
+      "anchorVerseOrder": 337,
+      "relatedRefs": [
+        "8.7"
+      ],
+      "relatedVerseOrders": [
+        317
+      ],
+      "showRefs": [
+        "8.7",
+        "8.27"
+      ],
+      "showVerseOrders": [
+        317,
+        337
+      ],
+      "mergedGroupId": "c84"
+    },
+    "9.1": {
+      "anchorRef": "9.1",
+      "anchorVerseOrder": 339,
+      "relatedRefs": [
+        "4.16",
+        "15.20",
+        "18.64",
+        "18.75"
+      ],
+      "relatedVerseOrders": [
+        178,
+        571,
+        687,
+        698
+      ],
+      "showRefs": [
+        "4.16",
+        "9.1",
+        "15.20",
+        "18.64",
+        "18.75"
+      ],
+      "showVerseOrders": [
+        178,
+        339,
+        571,
+        687,
+        698
+      ],
+      "mergedGroupId": "c137+c43"
+    },
+    "9.4": {
+      "anchorRef": "9.4",
+      "anchorVerseOrder": 342,
+      "relatedRefs": [
+        "9.6"
+      ],
+      "relatedVerseOrders": [
+        344
+      ],
+      "showRefs": [
+        "9.4",
+        "9.6"
+      ],
+      "showVerseOrders": [
+        342,
+        344
+      ],
+      "mergedGroupId": "c94"
+    },
+    "9.5": {
+      "anchorRef": "9.5",
+      "anchorVerseOrder": 343,
+      "relatedRefs": [
+        "11.8"
+      ],
+      "relatedVerseOrders": [
+        422
+      ],
+      "showRefs": [
+        "9.5",
+        "11.8"
+      ],
+      "showVerseOrders": [
+        343,
+        422
+      ],
+      "mergedGroupId": "c95"
+    },
+    "9.6": {
+      "anchorRef": "9.6",
+      "anchorVerseOrder": 344,
+      "relatedRefs": [
+        "7.6",
+        "9.4"
+      ],
+      "relatedVerseOrders": [
+        286,
+        342
+      ],
+      "showRefs": [
+        "7.6",
+        "9.4",
+        "9.6"
+      ],
+      "showVerseOrders": [
+        286,
+        342,
+        344
+      ],
+      "mergedGroupId": "c71+c94"
+    },
+    "9.7": {
+      "anchorRef": "9.7",
+      "anchorVerseOrder": 345,
+      "relatedRefs": [
+        "18.61"
+      ],
+      "relatedVerseOrders": [
+        684
+      ],
+      "showRefs": [
+        "9.7",
+        "18.61"
+      ],
+      "showVerseOrders": [
+        345,
+        684
+      ],
+      "mergedGroupId": "c96"
+    },
+    "9.8": {
+      "anchorRef": "9.8",
+      "anchorVerseOrder": 346,
+      "relatedRefs": [
+        "4.6"
+      ],
+      "relatedVerseOrders": [
+        168
+      ],
+      "showRefs": [
+        "4.6",
+        "9.8"
+      ],
+      "showVerseOrders": [
+        168,
+        346
+      ],
+      "mergedGroupId": "c41"
+    },
+    "9.9": {
+      "anchorRef": "9.9",
+      "anchorVerseOrder": 347,
+      "relatedRefs": [
+        "4.41",
+        "14.23"
+      ],
+      "relatedVerseOrders": [
+        203,
+        547
+      ],
+      "showRefs": [
+        "4.41",
+        "9.9",
+        "14.23"
+      ],
+      "showVerseOrders": [
+        203,
+        347,
+        547
+      ],
+      "mergedGroupId": "c50+c97"
+    },
+    "9.10": {
+      "anchorRef": "9.10",
+      "anchorVerseOrder": 348,
+      "relatedRefs": [
+        "9.23"
+      ],
+      "relatedVerseOrders": [
+        361
+      ],
+      "showRefs": [
+        "9.10",
+        "9.23"
+      ],
+      "showVerseOrders": [
+        348,
+        361
+      ],
+      "mergedGroupId": "c98"
+    },
+    "9.11": {
+      "anchorRef": "9.11",
+      "anchorVerseOrder": 349,
+      "relatedRefs": [
+        "7.24"
+      ],
+      "relatedVerseOrders": [
+        304
+      ],
+      "showRefs": [
+        "7.24",
+        "9.11"
+      ],
+      "showVerseOrders": [
+        304,
+        349
+      ],
+      "mergedGroupId": "c79"
+    },
+    "9.14": {
+      "anchorRef": "9.14",
+      "anchorVerseOrder": 352,
+      "relatedRefs": [
+        "12.2"
+      ],
+      "relatedVerseOrders": [
+        471
+      ],
+      "showRefs": [
+        "9.14",
+        "12.2"
+      ],
+      "showVerseOrders": [
+        352,
+        471
+      ],
+      "mergedGroupId": "c99"
+    },
+    "9.16": {
+      "anchorRef": "9.16",
+      "anchorVerseOrder": 354,
+      "relatedRefs": [
+        "9.24"
+      ],
+      "relatedVerseOrders": [
+        362
+      ],
+      "showRefs": [
+        "9.16",
+        "9.24"
+      ],
+      "showVerseOrders": [
+        354,
+        362
+      ],
+      "mergedGroupId": "c100"
+    },
+    "9.23": {
+      "anchorRef": "9.23",
+      "anchorVerseOrder": 361,
+      "relatedRefs": [
+        "9.10",
+        "17.1"
+      ],
+      "relatedVerseOrders": [
+        348,
+        596
+      ],
+      "showRefs": [
+        "9.10",
+        "9.23",
+        "17.1"
+      ],
+      "showVerseOrders": [
+        348,
+        361,
+        596
+      ],
+      "mergedGroupId": "c101+c98"
+    },
+    "9.24": {
+      "anchorRef": "9.24",
+      "anchorVerseOrder": 362,
+      "relatedRefs": [
+        "9.16"
+      ],
+      "relatedVerseOrders": [
+        354
+      ],
+      "showRefs": [
+        "9.16",
+        "9.24"
+      ],
+      "showVerseOrders": [
+        354,
+        362
+      ],
+      "mergedGroupId": "c100"
+    },
+    "9.28": {
+      "anchorRef": "9.28",
+      "anchorVerseOrder": 366,
+      "relatedRefs": [
+        "5.21",
+        "12.17"
+      ],
+      "relatedVerseOrders": [
+        225,
+        486
+      ],
+      "showRefs": [
+        "5.21",
+        "9.28",
+        "12.17"
+      ],
+      "showVerseOrders": [
+        225,
+        366,
+        486
+      ],
+      "mergedGroupId": "c102+c54"
+    },
+    "9.31": {
+      "anchorRef": "9.31",
+      "anchorVerseOrder": 369,
+      "relatedRefs": [
+        "4.12"
+      ],
+      "relatedVerseOrders": [
+        174
+      ],
+      "showRefs": [
+        "4.12",
+        "9.31"
+      ],
+      "showVerseOrders": [
+        174,
+        369
+      ],
+      "mergedGroupId": "c42"
+    },
+    "9.32": {
+      "anchorRef": "9.32",
+      "anchorVerseOrder": 370,
+      "relatedRefs": [
+        "6.45",
+        "8.13",
+        "13.28",
+        "16.22"
+      ],
+      "relatedVerseOrders": [
+        278,
+        323,
+        517,
+        593
+      ],
+      "showRefs": [
+        "6.45",
+        "8.13",
+        "9.32",
+        "13.28",
+        "16.22"
+      ],
+      "showVerseOrders": [
+        278,
+        323,
+        370,
+        517,
+        593
+      ],
+      "mergedGroupId": "c70+c88"
+    },
+    "9.34": {
+      "anchorRef": "9.34",
+      "anchorVerseOrder": 372,
+      "relatedRefs": [
+        "18.65"
+      ],
+      "relatedVerseOrders": [
+        688
+      ],
+      "showRefs": [
+        "9.34",
+        "18.65"
+      ],
+      "showVerseOrders": [
+        372,
+        688
+      ],
+      "mergedGroupId": "c103"
+    },
+    "10.1": {
+      "anchorRef": "10.1",
+      "anchorVerseOrder": 373,
+      "relatedRefs": [
+        "8.23",
+        "18.64"
+      ],
+      "relatedVerseOrders": [
+        333,
+        687
+      ],
+      "showRefs": [
+        "8.23",
+        "10.1",
+        "18.64"
+      ],
+      "showVerseOrders": [
+        333,
+        373,
+        687
+      ],
+      "mergedGroupId": "c104+c92"
+    },
+    "10.3": {
+      "anchorRef": "10.3",
+      "anchorVerseOrder": 375,
+      "relatedRefs": [
+        "5.29",
+        "15.19"
+      ],
+      "relatedVerseOrders": [
+        233,
+        570
+      ],
+      "showRefs": [
+        "5.29",
+        "10.3",
+        "15.19"
+      ],
+      "showVerseOrders": [
+        233,
+        375,
+        570
+      ],
+      "mergedGroupId": "c105+c106"
+    },
+    "10.5": {
+      "anchorRef": "10.5",
+      "anchorVerseOrder": 377,
+      "relatedRefs": [
+        "16.2"
+      ],
+      "relatedVerseOrders": [
+        573
+      ],
+      "showRefs": [
+        "10.5",
+        "16.2"
+      ],
+      "showVerseOrders": [
+        377,
+        573
+      ],
+      "mergedGroupId": "c107"
+    },
+    "10.8": {
+      "anchorRef": "10.8",
+      "anchorVerseOrder": 380,
+      "relatedRefs": [
+        "7.6"
+      ],
+      "relatedVerseOrders": [
+        286
+      ],
+      "showRefs": [
+        "7.6",
+        "10.8"
+      ],
+      "showVerseOrders": [
+        286,
+        380
+      ],
+      "mergedGroupId": "c72"
+    },
+    "10.9": {
+      "anchorRef": "10.9",
+      "anchorVerseOrder": 381,
+      "relatedRefs": [
+        "18.58"
+      ],
+      "relatedVerseOrders": [
+        681
+      ],
+      "showRefs": [
+        "10.9",
+        "18.58"
+      ],
+      "showVerseOrders": [
+        381,
+        681
+      ],
+      "mergedGroupId": "c108"
+    },
+    "10.16": {
+      "anchorRef": "10.16",
+      "anchorVerseOrder": 388,
+      "relatedRefs": [
+        "10.19"
+      ],
+      "relatedVerseOrders": [
+        391
+      ],
+      "showRefs": [
+        "10.16",
+        "10.19"
+      ],
+      "showVerseOrders": [
+        388,
+        391
+      ],
+      "mergedGroupId": "c109"
+    },
+    "10.19": {
+      "anchorRef": "10.19",
+      "anchorVerseOrder": 391,
+      "relatedRefs": [
+        "10.16"
+      ],
+      "relatedVerseOrders": [
+        388
+      ],
+      "showRefs": [
+        "10.16",
+        "10.19"
+      ],
+      "showVerseOrders": [
+        388,
+        391
+      ],
+      "mergedGroupId": "c109"
+    },
+    "10.24": {
+      "anchorRef": "10.24",
+      "anchorVerseOrder": 396,
+      "relatedRefs": [
+        "7.10"
+      ],
+      "relatedVerseOrders": [
+        290
+      ],
+      "showRefs": [
+        "7.10",
+        "10.24"
+      ],
+      "showVerseOrders": [
+        290,
+        396
+      ],
+      "mergedGroupId": "c74"
+    },
+    "10.32": {
+      "anchorRef": "10.32",
+      "anchorVerseOrder": 404,
+      "relatedRefs": [
+        "10.39"
+      ],
+      "relatedVerseOrders": [
+        411
+      ],
+      "showRefs": [
+        "10.32",
+        "10.39"
+      ],
+      "showVerseOrders": [
+        404,
+        411
+      ],
+      "mergedGroupId": "c110"
+    },
+    "10.36": {
+      "anchorRef": "10.36",
+      "anchorVerseOrder": 408,
+      "relatedRefs": [
+        "7.10"
+      ],
+      "relatedVerseOrders": [
+        290
+      ],
+      "showRefs": [
+        "7.10",
+        "10.36"
+      ],
+      "showVerseOrders": [
+        290,
+        408
+      ],
+      "mergedGroupId": "c75"
+    },
+    "10.39": {
+      "anchorRef": "10.39",
+      "anchorVerseOrder": 411,
+      "relatedRefs": [
+        "10.32",
+        "18.40"
+      ],
+      "relatedVerseOrders": [
+        404,
+        663
+      ],
+      "showRefs": [
+        "10.32",
+        "10.39",
+        "18.40"
+      ],
+      "showVerseOrders": [
+        404,
+        411,
+        663
+      ],
+      "mergedGroupId": "c110+c111"
+    },
+    "10.42": {
+      "anchorRef": "10.42",
+      "anchorVerseOrder": 414,
+      "relatedRefs": [
+        "6.42"
+      ],
+      "relatedVerseOrders": [
+        275
+      ],
+      "showRefs": [
+        "6.42",
+        "10.42"
+      ],
+      "showVerseOrders": [
+        275,
+        414
+      ],
+      "mergedGroupId": "c69"
+    },
+    "11.7": {
+      "anchorRef": "11.7",
+      "anchorVerseOrder": 421,
+      "relatedRefs": [
+        "11.13"
+      ],
+      "relatedVerseOrders": [
+        427
+      ],
+      "showRefs": [
+        "11.7",
+        "11.13"
+      ],
+      "showVerseOrders": [
+        421,
+        427
+      ],
+      "mergedGroupId": "c112"
+    },
+    "11.8": {
+      "anchorRef": "11.8",
+      "anchorVerseOrder": 422,
+      "relatedRefs": [
+        "9.5"
+      ],
+      "relatedVerseOrders": [
+        343
+      ],
+      "showRefs": [
+        "9.5",
+        "11.8"
+      ],
+      "showVerseOrders": [
+        343,
+        422
+      ],
+      "mergedGroupId": "c95"
+    },
+    "11.9": {
+      "anchorRef": "11.9",
+      "anchorVerseOrder": 423,
+      "relatedRefs": [
+        "1.24",
+        "1.47",
+        "2.9"
+      ],
+      "relatedVerseOrders": [
+        24,
+        47,
+        56
+      ],
+      "showRefs": [
+        "1.24",
+        "1.47",
+        "2.9",
+        "11.9"
+      ],
+      "showVerseOrders": [
+        24,
+        47,
+        56,
+        423
+      ],
+      "mergedGroupId": "c3+c6"
+    },
+    "11.13": {
+      "anchorRef": "11.13",
+      "anchorVerseOrder": 427,
+      "relatedRefs": [
+        "11.7"
+      ],
+      "relatedVerseOrders": [
+        421
+      ],
+      "showRefs": [
+        "11.7",
+        "11.13"
+      ],
+      "showVerseOrders": [
+        421,
+        427
+      ],
+      "mergedGroupId": "c112"
+    },
+    "11.16": {
+      "anchorRef": "11.16",
+      "anchorVerseOrder": 430,
+      "relatedRefs": [
+        "11.17",
+        "11.19"
+      ],
+      "relatedVerseOrders": [
+        431,
+        433
+      ],
+      "showRefs": [
+        "11.16",
+        "11.17",
+        "11.19"
+      ],
+      "showVerseOrders": [
+        430,
+        431,
+        433
+      ],
+      "mergedGroupId": "c113"
+    },
+    "11.17": {
+      "anchorRef": "11.17",
+      "anchorVerseOrder": 431,
+      "relatedRefs": [
+        "11.16",
+        "11.19",
+        "11.46"
+      ],
+      "relatedVerseOrders": [
+        430,
+        433,
+        460
+      ],
+      "showRefs": [
+        "11.16",
+        "11.17",
+        "11.19",
+        "11.46"
+      ],
+      "showVerseOrders": [
+        430,
+        431,
+        433,
+        460
+      ],
+      "mergedGroupId": "c113+c114"
+    },
+    "11.18": {
+      "anchorRef": "11.18",
+      "anchorVerseOrder": 432,
+      "relatedRefs": [
+        "11.38"
+      ],
+      "relatedVerseOrders": [
+        452
+      ],
+      "showRefs": [
+        "11.18",
+        "11.38"
+      ],
+      "showVerseOrders": [
+        432,
+        452
+      ],
+      "mergedGroupId": "c115"
+    },
+    "11.19": {
+      "anchorRef": "11.19",
+      "anchorVerseOrder": 433,
+      "relatedRefs": [
+        "11.16",
+        "11.17"
+      ],
+      "relatedVerseOrders": [
+        430,
+        431
+      ],
+      "showRefs": [
+        "11.16",
+        "11.17",
+        "11.19"
+      ],
+      "showVerseOrders": [
+        430,
+        431,
+        433
+      ],
+      "mergedGroupId": "c113"
+    },
+    "11.21": {
+      "anchorRef": "11.21",
+      "anchorVerseOrder": 435,
+      "relatedRefs": [
+        "11.26"
+      ],
+      "relatedVerseOrders": [
+        440
+      ],
+      "showRefs": [
+        "11.21",
+        "11.26"
+      ],
+      "showVerseOrders": [
+        435,
+        440
+      ],
+      "mergedGroupId": "c116"
+    },
+    "11.25": {
+      "anchorRef": "11.25",
+      "anchorVerseOrder": 439,
+      "relatedRefs": [
+        "11.45"
+      ],
+      "relatedVerseOrders": [
+        459
+      ],
+      "showRefs": [
+        "11.25",
+        "11.45"
+      ],
+      "showVerseOrders": [
+        439,
+        459
+      ],
+      "mergedGroupId": "c117"
+    },
+    "11.26": {
+      "anchorRef": "11.26",
+      "anchorVerseOrder": 440,
+      "relatedRefs": [
+        "11.21"
+      ],
+      "relatedVerseOrders": [
+        435
+      ],
+      "showRefs": [
+        "11.21",
+        "11.26"
+      ],
+      "showVerseOrders": [
+        435,
+        440
+      ],
+      "mergedGroupId": "c116"
+    },
+    "11.28": {
+      "anchorRef": "11.28",
+      "anchorVerseOrder": 442,
+      "relatedRefs": [
+        "11.29"
+      ],
+      "relatedVerseOrders": [
+        443
+      ],
+      "showRefs": [
+        "11.28",
+        "11.29"
+      ],
+      "showVerseOrders": [
+        442,
+        443
+      ],
+      "mergedGroupId": "c118"
+    },
+    "11.29": {
+      "anchorRef": "11.29",
+      "anchorVerseOrder": 443,
+      "relatedRefs": [
+        "11.28"
+      ],
+      "relatedVerseOrders": [
+        442
+      ],
+      "showRefs": [
+        "11.28",
+        "11.29"
+      ],
+      "showVerseOrders": [
+        442,
+        443
+      ],
+      "mergedGroupId": "c118"
+    },
+    "11.31": {
+      "anchorRef": "11.31",
+      "anchorVerseOrder": 445,
+      "relatedRefs": [
+        "11.40"
+      ],
+      "relatedVerseOrders": [
+        454
+      ],
+      "showRefs": [
+        "11.31",
+        "11.40"
+      ],
+      "showVerseOrders": [
+        445,
+        454
+      ],
+      "mergedGroupId": "c119"
+    },
+    "11.32": {
+      "anchorRef": "11.32",
+      "anchorVerseOrder": 446,
+      "relatedRefs": [
+        "2.6"
+      ],
+      "relatedVerseOrders": [
+        53
+      ],
+      "showRefs": [
+        "2.6",
+        "11.32"
+      ],
+      "showVerseOrders": [
+        53,
+        446
+      ],
+      "mergedGroupId": "c8"
+    },
+    "11.38": {
+      "anchorRef": "11.38",
+      "anchorVerseOrder": 452,
+      "relatedRefs": [
+        "11.18"
+      ],
+      "relatedVerseOrders": [
+        432
+      ],
+      "showRefs": [
+        "11.18",
+        "11.38"
+      ],
+      "showVerseOrders": [
+        432,
+        452
+      ],
+      "mergedGroupId": "c115"
+    },
+    "11.40": {
+      "anchorRef": "11.40",
+      "anchorVerseOrder": 454,
+      "relatedRefs": [
+        "11.31"
+      ],
+      "relatedVerseOrders": [
+        445
+      ],
+      "showRefs": [
+        "11.31",
+        "11.40"
+      ],
+      "showVerseOrders": [
+        445,
+        454
+      ],
+      "mergedGroupId": "c119"
+    },
+    "11.45": {
+      "anchorRef": "11.45",
+      "anchorVerseOrder": 459,
+      "relatedRefs": [
+        "11.25",
+        "11.49"
+      ],
+      "relatedVerseOrders": [
+        439,
+        463
+      ],
+      "showRefs": [
+        "11.25",
+        "11.45",
+        "11.49"
+      ],
+      "showVerseOrders": [
+        439,
+        459,
+        463
+      ],
+      "mergedGroupId": "c117+c120"
+    },
+    "11.46": {
+      "anchorRef": "11.46",
+      "anchorVerseOrder": 460,
+      "relatedRefs": [
+        "11.17"
+      ],
+      "relatedVerseOrders": [
+        431
+      ],
+      "showRefs": [
+        "11.17",
+        "11.46"
+      ],
+      "showVerseOrders": [
+        431,
+        460
+      ],
+      "mergedGroupId": "c114"
+    },
+    "11.49": {
+      "anchorRef": "11.49",
+      "anchorVerseOrder": 463,
+      "relatedRefs": [
+        "11.45"
+      ],
+      "relatedVerseOrders": [
+        459
+      ],
+      "showRefs": [
+        "11.45",
+        "11.49"
+      ],
+      "showVerseOrders": [
+        459,
+        463
+      ],
+      "mergedGroupId": "c120"
+    },
+    "11.51": {
+      "anchorRef": "11.51",
+      "anchorVerseOrder": 465,
+      "relatedRefs": [
+        "1.28"
+      ],
+      "relatedVerseOrders": [
+        28
+      ],
+      "showRefs": [
+        "1.28",
+        "11.51"
+      ],
+      "showVerseOrders": [
+        28,
+        465
+      ],
+      "mergedGroupId": "c4"
+    },
+    "11.52": {
+      "anchorRef": "11.52",
+      "anchorVerseOrder": 466,
+      "relatedRefs": [
+        "11.53"
+      ],
+      "relatedVerseOrders": [
+        467
+      ],
+      "showRefs": [
+        "11.52",
+        "11.53"
+      ],
+      "showVerseOrders": [
+        466,
+        467
+      ],
+      "mergedGroupId": "c121"
+    },
+    "11.53": {
+      "anchorRef": "11.53",
+      "anchorVerseOrder": 467,
+      "relatedRefs": [
+        "11.52"
+      ],
+      "relatedVerseOrders": [
+        466
+      ],
+      "showRefs": [
+        "11.52",
+        "11.53"
+      ],
+      "showVerseOrders": [
+        466,
+        467
+      ],
+      "mergedGroupId": "c121"
+    },
+    "12.2": {
+      "anchorRef": "12.2",
+      "anchorVerseOrder": 471,
+      "relatedRefs": [
+        "9.14"
+      ],
+      "relatedVerseOrders": [
+        352
+      ],
+      "showRefs": [
+        "9.14",
+        "12.2"
+      ],
+      "showVerseOrders": [
+        352,
+        471
+      ],
+      "mergedGroupId": "c99"
+    },
+    "12.4": {
+      "anchorRef": "12.4",
+      "anchorVerseOrder": 473,
+      "relatedRefs": [
+        "5.25",
+        "6.29"
+      ],
+      "relatedVerseOrders": [
+        229,
+        262
+      ],
+      "showRefs": [
+        "5.25",
+        "6.29",
+        "12.4"
+      ],
+      "showVerseOrders": [
+        229,
+        262,
+        473
+      ],
+      "mergedGroupId": "c56+c65"
+    },
+    "12.6": {
+      "anchorRef": "12.6",
+      "anchorVerseOrder": 475,
+      "relatedRefs": [
+        "18.57"
+      ],
+      "relatedVerseOrders": [
+        680
+      ],
+      "showRefs": [
+        "12.6",
+        "18.57"
+      ],
+      "showVerseOrders": [
+        475,
+        680
+      ],
+      "mergedGroupId": "c122"
+    },
+    "12.9": {
+      "anchorRef": "12.9",
+      "anchorVerseOrder": 478,
+      "relatedRefs": [
+        "8.8"
+      ],
+      "relatedVerseOrders": [
+        318
+      ],
+      "showRefs": [
+        "8.8",
+        "12.9"
+      ],
+      "showVerseOrders": [
+        318,
+        478
+      ],
+      "mergedGroupId": "c87"
+    },
+    "12.11": {
+      "anchorRef": "12.11",
+      "anchorVerseOrder": 480,
+      "relatedRefs": [
+        "18.2"
+      ],
+      "relatedVerseOrders": [
+        625
+      ],
+      "showRefs": [
+        "12.11",
+        "18.2"
+      ],
+      "showVerseOrders": [
+        480,
+        625
+      ],
+      "mergedGroupId": "c123"
+    },
+    "12.13": {
+      "anchorRef": "12.13",
+      "anchorVerseOrder": 482,
+      "relatedRefs": [
+        "2.15",
+        "2.71",
+        "14.24"
+      ],
+      "relatedVerseOrders": [
+        62,
+        118,
+        548
+      ],
+      "showRefs": [
+        "2.15",
+        "2.71",
+        "12.13",
+        "14.24"
+      ],
+      "showVerseOrders": [
+        62,
+        118,
+        482,
+        548
+      ],
+      "mergedGroupId": "c10+c27"
+    },
+    "12.14": {
+      "anchorRef": "12.14",
+      "anchorVerseOrder": 483,
+      "relatedRefs": [
+        "8.7"
+      ],
+      "relatedVerseOrders": [
+        317
+      ],
+      "showRefs": [
+        "8.7",
+        "12.14"
+      ],
+      "showVerseOrders": [
+        317,
+        483
+      ],
+      "mergedGroupId": "c85"
+    },
+    "12.16": {
+      "anchorRef": "12.16",
+      "anchorVerseOrder": 485,
+      "relatedRefs": [
+        "14.25"
+      ],
+      "relatedVerseOrders": [
+        549
+      ],
+      "showRefs": [
+        "12.16",
+        "14.25"
+      ],
+      "showVerseOrders": [
+        485,
+        549
+      ],
+      "mergedGroupId": "c124"
+    },
+    "12.17": {
+      "anchorRef": "12.17",
+      "anchorVerseOrder": 486,
+      "relatedRefs": [
+        "9.28",
+        "13.27",
+        "18.54"
+      ],
+      "relatedVerseOrders": [
+        366,
+        516,
+        677
+      ],
+      "showRefs": [
+        "9.28",
+        "12.17",
+        "13.27",
+        "18.54"
+      ],
+      "showVerseOrders": [
+        366,
+        486,
+        516,
+        677
+      ],
+      "mergedGroupId": "c102+c125"
+    },
+    "12.18": {
+      "anchorRef": "12.18",
+      "anchorVerseOrder": 487,
+      "relatedRefs": [
+        "2.14",
+        "6.7"
+      ],
+      "relatedVerseOrders": [
+        61,
+        240
+      ],
+      "showRefs": [
+        "2.14",
+        "6.7",
+        "12.18"
+      ],
+      "showVerseOrders": [
+        61,
+        240,
+        487
+      ],
+      "mergedGroupId": "c9"
+    },
+    "13.1": {
+      "anchorRef": "13.1",
+      "anchorVerseOrder": 490,
+      "relatedRefs": [
+        "7.6"
+      ],
+      "relatedVerseOrders": [
+        286
+      ],
+      "showRefs": [
+        "7.6",
+        "13.1"
+      ],
+      "showVerseOrders": [
+        286,
+        490
+      ],
+      "mergedGroupId": "c73"
+    },
+    "13.2": {
+      "anchorRef": "13.2",
+      "anchorVerseOrder": 491,
+      "relatedRefs": [
+        "13.34"
+      ],
+      "relatedVerseOrders": [
+        523
+      ],
+      "showRefs": [
+        "13.2",
+        "13.34"
+      ],
+      "showVerseOrders": [
+        491,
+        523
+      ],
+      "mergedGroupId": "c128"
+    },
+    "13.6": {
+      "anchorRef": "13.6",
+      "anchorVerseOrder": 495,
+      "relatedRefs": [
+        "7.27"
+      ],
+      "relatedVerseOrders": [
+        307
+      ],
+      "showRefs": [
+        "7.27",
+        "13.6"
+      ],
+      "showVerseOrders": [
+        307,
+        495
+      ],
+      "mergedGroupId": "c80"
+    },
+    "13.8": {
+      "anchorRef": "13.8",
+      "anchorVerseOrder": 497,
+      "relatedRefs": [
+        "14.20"
+      ],
+      "relatedVerseOrders": [
+        544
+      ],
+      "showRefs": [
+        "13.8",
+        "14.20"
+      ],
+      "showVerseOrders": [
+        497,
+        544
+      ],
+      "mergedGroupId": "c129"
+    },
+    "13.16": {
+      "anchorRef": "13.16",
+      "anchorVerseOrder": 505,
+      "relatedRefs": [
+        "18.20"
+      ],
+      "relatedVerseOrders": [
+        643
+      ],
+      "showRefs": [
+        "13.16",
+        "18.20"
+      ],
+      "showVerseOrders": [
+        505,
+        643
+      ],
+      "mergedGroupId": "c130"
+    },
+    "13.17": {
+      "anchorRef": "13.17",
+      "anchorVerseOrder": 506,
+      "relatedRefs": [
+        "13.0",
+        "18.18"
+      ],
+      "relatedVerseOrders": [
+        641
+      ],
+      "showRefs": [
+        "13.0",
+        "13.17",
+        "18.18"
+      ],
+      "showVerseOrders": [
+        506,
+        641
+      ],
+      "mergedGroupId": "c127"
+    },
+    "13.19": {
+      "anchorRef": "13.19",
+      "anchorVerseOrder": 508,
+      "relatedRefs": [
+        "13.0"
+      ],
+      "relatedVerseOrders": [],
+      "showRefs": [
+        "13.0",
+        "13.19"
+      ],
+      "showVerseOrders": [
+        508
+      ],
+      "mergedGroupId": "c126"
+    },
+    "13.20": {
+      "anchorRef": "13.20",
+      "anchorVerseOrder": 509,
+      "relatedRefs": [
+        "13.21"
+      ],
+      "relatedVerseOrders": [
+        510
+      ],
+      "showRefs": [
+        "13.20",
+        "13.21"
+      ],
+      "showVerseOrders": [
+        509,
+        510
+      ],
+      "mergedGroupId": "c131"
+    },
+    "13.21": {
+      "anchorRef": "13.21",
+      "anchorVerseOrder": 510,
+      "relatedRefs": [
+        "13.20"
+      ],
+      "relatedVerseOrders": [
+        509
+      ],
+      "showRefs": [
+        "13.20",
+        "13.21"
+      ],
+      "showVerseOrders": [
+        509,
+        510
+      ],
+      "mergedGroupId": "c131"
+    },
+    "13.23": {
+      "anchorRef": "13.23",
+      "anchorVerseOrder": 512,
+      "relatedRefs": [
+        "2.19",
+        "6.31"
+      ],
+      "relatedVerseOrders": [
+        66,
+        264
+      ],
+      "showRefs": [
+        "2.19",
+        "6.31",
+        "13.23"
+      ],
+      "showVerseOrders": [
+        66,
+        264,
+        512
+      ],
+      "mergedGroupId": "c132+c67"
+    },
+    "13.27": {
+      "anchorRef": "13.27",
+      "anchorVerseOrder": 516,
+      "relatedRefs": [
+        "5.5",
+        "12.17",
+        "18.54"
+      ],
+      "relatedVerseOrders": [
+        209,
+        486,
+        677
+      ],
+      "showRefs": [
+        "5.5",
+        "12.17",
+        "13.27",
+        "18.54"
+      ],
+      "showVerseOrders": [
+        209,
+        486,
+        516,
+        677
+      ],
+      "mergedGroupId": "c125+c51"
+    },
+    "13.28": {
+      "anchorRef": "13.28",
+      "anchorVerseOrder": 517,
+      "relatedRefs": [
+        "6.45",
+        "9.32",
+        "16.22"
+      ],
+      "relatedVerseOrders": [
+        278,
+        370,
+        593
+      ],
+      "showRefs": [
+        "6.45",
+        "9.32",
+        "13.28",
+        "16.22"
+      ],
+      "showVerseOrders": [
+        278,
+        370,
+        517,
+        593
+      ],
+      "mergedGroupId": "c70"
+    },
+    "13.29": {
+      "anchorRef": "13.29",
+      "anchorVerseOrder": 518,
+      "relatedRefs": [
+        "3.27"
+      ],
+      "relatedVerseOrders": [
+        146
+      ],
+      "showRefs": [
+        "3.27",
+        "13.29"
+      ],
+      "showVerseOrders": [
+        146,
+        518
+      ],
+      "mergedGroupId": "c35"
+    },
+    "13.32": {
+      "anchorRef": "13.32",
+      "anchorVerseOrder": 521,
+      "relatedRefs": [
+        "13.33"
+      ],
+      "relatedVerseOrders": [
+        522
+      ],
+      "showRefs": [
+        "13.32",
+        "13.33"
+      ],
+      "showVerseOrders": [
+        521,
+        522
+      ],
+      "mergedGroupId": "c133"
+    },
+    "13.33": {
+      "anchorRef": "13.33",
+      "anchorVerseOrder": 522,
+      "relatedRefs": [
+        "13.32"
+      ],
+      "relatedVerseOrders": [
+        521
+      ],
+      "showRefs": [
+        "13.32",
+        "13.33"
+      ],
+      "showVerseOrders": [
+        521,
+        522
+      ],
+      "mergedGroupId": "c133"
+    },
+    "13.34": {
+      "anchorRef": "13.34",
+      "anchorVerseOrder": 523,
+      "relatedRefs": [
+        "13.2"
+      ],
+      "relatedVerseOrders": [
+        491
+      ],
+      "showRefs": [
+        "13.2",
+        "13.34"
+      ],
+      "showVerseOrders": [
+        491,
+        523
+      ],
+      "mergedGroupId": "c128"
+    },
+    "14.12": {
+      "anchorRef": "14.12",
+      "anchorVerseOrder": 536,
+      "relatedRefs": [
+        "14.13"
+      ],
+      "relatedVerseOrders": [
+        537
+      ],
+      "showRefs": [
+        "14.12",
+        "14.13"
+      ],
+      "showVerseOrders": [
+        536,
+        537
+      ],
+      "mergedGroupId": "c134"
+    },
+    "14.13": {
+      "anchorRef": "14.13",
+      "anchorVerseOrder": 537,
+      "relatedRefs": [
+        "14.12"
+      ],
+      "relatedVerseOrders": [
+        536
+      ],
+      "showRefs": [
+        "14.12",
+        "14.13"
+      ],
+      "showVerseOrders": [
+        536,
+        537
+      ],
+      "mergedGroupId": "c134"
+    },
+    "14.20": {
+      "anchorRef": "14.20",
+      "anchorVerseOrder": 544,
+      "relatedRefs": [
+        "13.8"
+      ],
+      "relatedVerseOrders": [
+        497
+      ],
+      "showRefs": [
+        "13.8",
+        "14.20"
+      ],
+      "showVerseOrders": [
+        497,
+        544
+      ],
+      "mergedGroupId": "c129"
+    },
+    "14.23": {
+      "anchorRef": "14.23",
+      "anchorVerseOrder": 547,
+      "relatedRefs": [
+        "9.9"
+      ],
+      "relatedVerseOrders": [
+        347
+      ],
+      "showRefs": [
+        "9.9",
+        "14.23"
+      ],
+      "showVerseOrders": [
+        347,
+        547
+      ],
+      "mergedGroupId": "c97"
+    },
+    "14.24": {
+      "anchorRef": "14.24",
+      "anchorVerseOrder": 548,
+      "relatedRefs": [
+        "2.15",
+        "6.8",
+        "12.13"
+      ],
+      "relatedVerseOrders": [
+        62,
+        241,
+        482
+      ],
+      "showRefs": [
+        "2.15",
+        "6.8",
+        "12.13",
+        "14.24"
+      ],
+      "showVerseOrders": [
+        62,
+        241,
+        482,
+        548
+      ],
+      "mergedGroupId": "c10+c60"
+    },
+    "14.25": {
+      "anchorRef": "14.25",
+      "anchorVerseOrder": 549,
+      "relatedRefs": [
+        "12.16"
+      ],
+      "relatedVerseOrders": [
+        485
+      ],
+      "showRefs": [
+        "12.16",
+        "14.25"
+      ],
+      "showVerseOrders": [
+        485,
+        549
+      ],
+      "mergedGroupId": "c124"
+    },
+    "14.26": {
+      "anchorRef": "14.26",
+      "anchorVerseOrder": 550,
+      "relatedRefs": [
+        "18.53"
+      ],
+      "relatedVerseOrders": [
+        676
+      ],
+      "showRefs": [
+        "14.26",
+        "18.53"
+      ],
+      "showVerseOrders": [
+        550,
+        676
+      ],
+      "mergedGroupId": "c135"
+    },
+    "15.6": {
+      "anchorRef": "15.6",
+      "anchorVerseOrder": 557,
+      "relatedRefs": [
+        "8.21"
+      ],
+      "relatedVerseOrders": [
+        331
+      ],
+      "showRefs": [
+        "8.21",
+        "15.6"
+      ],
+      "showVerseOrders": [
+        331,
+        557
+      ],
+      "mergedGroupId": "c91"
+    },
+    "15.14": {
+      "anchorRef": "15.14",
+      "anchorVerseOrder": 565,
+      "relatedRefs": [
+        "5.27"
+      ],
+      "relatedVerseOrders": [
+        231
+      ],
+      "showRefs": [
+        "5.27",
+        "15.14"
+      ],
+      "showVerseOrders": [
+        231,
+        565
+      ],
+      "mergedGroupId": "c57"
+    },
+    "15.19": {
+      "anchorRef": "15.19",
+      "anchorVerseOrder": 570,
+      "relatedRefs": [
+        "10.3",
+        "18.62"
+      ],
+      "relatedVerseOrders": [
+        375,
+        685
+      ],
+      "showRefs": [
+        "10.3",
+        "15.19",
+        "18.62"
+      ],
+      "showVerseOrders": [
+        375,
+        570,
+        685
+      ],
+      "mergedGroupId": "c106+c136"
+    },
+    "15.20": {
+      "anchorRef": "15.20",
+      "anchorVerseOrder": 571,
+      "relatedRefs": [
+        "9.1",
+        "18.64",
+        "18.75"
+      ],
+      "relatedVerseOrders": [
+        339,
+        687,
+        698
+      ],
+      "showRefs": [
+        "15.20",
+        "9.1",
+        "18.64",
+        "18.75"
+      ],
+      "showVerseOrders": [
+        571,
+        339,
+        687,
+        698
+      ],
+      "mergedGroupId": "c137"
+    },
+    "16.2": {
+      "anchorRef": "16.2",
+      "anchorVerseOrder": 573,
+      "relatedRefs": [
+        "10.5"
+      ],
+      "relatedVerseOrders": [
+        377
+      ],
+      "showRefs": [
+        "10.5",
+        "16.2"
+      ],
+      "showVerseOrders": [
+        377,
+        573
+      ],
+      "mergedGroupId": "c107"
+    },
+    "16.3": {
+      "anchorRef": "16.3",
+      "anchorVerseOrder": 574,
+      "relatedRefs": [
+        "16.5"
+      ],
+      "relatedVerseOrders": [
+        576
+      ],
+      "showRefs": [
+        "16.3",
+        "16.5"
+      ],
+      "showVerseOrders": [
+        574,
+        576
+      ],
+      "mergedGroupId": "c138"
+    },
+    "16.5": {
+      "anchorRef": "16.5",
+      "anchorVerseOrder": 576,
+      "relatedRefs": [
+        "16.3"
+      ],
+      "relatedVerseOrders": [
+        574
+      ],
+      "showRefs": [
+        "16.3",
+        "16.5"
+      ],
+      "showVerseOrders": [
+        574,
+        576
+      ],
+      "mergedGroupId": "c138"
+    },
+    "16.7": {
+      "anchorRef": "16.7",
+      "anchorVerseOrder": 578,
+      "relatedRefs": [
+        "18.30"
+      ],
+      "relatedVerseOrders": [
+        653
+      ],
+      "showRefs": [
+        "16.7",
+        "18.30"
+      ],
+      "showVerseOrders": [
+        578,
+        653
+      ],
+      "mergedGroupId": "c139"
+    },
+    "16.10": {
+      "anchorRef": "16.10",
+      "anchorVerseOrder": 581,
+      "relatedRefs": [
+        "16.17"
+      ],
+      "relatedVerseOrders": [
+        588
+      ],
+      "showRefs": [
+        "16.10",
+        "16.17"
+      ],
+      "showVerseOrders": [
+        581,
+        588
+      ],
+      "mergedGroupId": "c140"
+    },
+    "16.17": {
+      "anchorRef": "16.17",
+      "anchorVerseOrder": 588,
+      "relatedRefs": [
+        "16.10"
+      ],
+      "relatedVerseOrders": [
+        581
+      ],
+      "showRefs": [
+        "16.10",
+        "16.17"
+      ],
+      "showVerseOrders": [
+        581,
+        588
+      ],
+      "mergedGroupId": "c140"
+    },
+    "16.18": {
+      "anchorRef": "16.18",
+      "anchorVerseOrder": 589,
+      "relatedRefs": [
+        "18.53"
+      ],
+      "relatedVerseOrders": [
+        676
+      ],
+      "showRefs": [
+        "16.18",
+        "18.53"
+      ],
+      "showVerseOrders": [
+        589,
+        676
+      ],
+      "mergedGroupId": "c141"
+    },
+    "16.22": {
+      "anchorRef": "16.22",
+      "anchorVerseOrder": 593,
+      "relatedRefs": [
+        "3.40",
+        "6.45",
+        "9.32",
+        "13.28"
+      ],
+      "relatedVerseOrders": [
+        159,
+        278,
+        370,
+        517
+      ],
+      "showRefs": [
+        "3.40",
+        "6.45",
+        "9.32",
+        "13.28",
+        "16.22"
+      ],
+      "showVerseOrders": [
+        159,
+        278,
+        370,
+        517,
+        593
+      ],
+      "mergedGroupId": "c40+c70"
+    },
+    "16.23": {
+      "anchorRef": "16.23",
+      "anchorVerseOrder": 594,
+      "relatedRefs": [
+        "17.1"
+      ],
+      "relatedVerseOrders": [
+        596
+      ],
+      "showRefs": [
+        "16.23",
+        "17.1"
+      ],
+      "showVerseOrders": [
+        594,
+        596
+      ],
+      "mergedGroupId": "c142"
+    },
+    "17.1": {
+      "anchorRef": "17.1",
+      "anchorVerseOrder": 596,
+      "relatedRefs": [
+        "9.23",
+        "16.23"
+      ],
+      "relatedVerseOrders": [
+        361,
+        594
+      ],
+      "showRefs": [
+        "9.23",
+        "16.23",
+        "17.1"
+      ],
+      "showVerseOrders": [
+        361,
+        594,
+        596
+      ],
+      "mergedGroupId": "c101+c142"
+    },
+    "17.17": {
+      "anchorRef": "17.17",
+      "anchorVerseOrder": 612,
+      "relatedRefs": [
+        "17.28"
+      ],
+      "relatedVerseOrders": [
+        623
+      ],
+      "showRefs": [
+        "17.17",
+        "17.28"
+      ],
+      "showVerseOrders": [
+        612,
+        623
+      ],
+      "mergedGroupId": "c143"
+    },
+    "17.19": {
+      "anchorRef": "17.19",
+      "anchorVerseOrder": 614,
+      "relatedRefs": [
+        "17.22",
+        "18.22",
+        "18.39"
+      ],
+      "relatedVerseOrders": [
+        617,
+        645,
+        662
+      ],
+      "showRefs": [
+        "17.19",
+        "17.22",
+        "18.22",
+        "18.39"
+      ],
+      "showVerseOrders": [
+        614,
+        617,
+        645,
+        662
+      ],
+      "mergedGroupId": "c144"
+    },
+    "17.22": {
+      "anchorRef": "17.22",
+      "anchorVerseOrder": 617,
+      "relatedRefs": [
+        "17.19",
+        "18.22",
+        "18.39"
+      ],
+      "relatedVerseOrders": [
+        614,
+        645,
+        662
+      ],
+      "showRefs": [
+        "17.19",
+        "17.22",
+        "18.22",
+        "18.39"
+      ],
+      "showVerseOrders": [
+        614,
+        617,
+        645,
+        662
+      ],
+      "mergedGroupId": "c144"
+    },
+    "17.24": {
+      "anchorRef": "17.24",
+      "anchorVerseOrder": 619,
+      "relatedRefs": [
+        "17.25"
+      ],
+      "relatedVerseOrders": [
+        620
+      ],
+      "showRefs": [
+        "17.24",
+        "17.25"
+      ],
+      "showVerseOrders": [
+        619,
+        620
+      ],
+      "mergedGroupId": "c145"
+    },
+    "17.25": {
+      "anchorRef": "17.25",
+      "anchorVerseOrder": 620,
+      "relatedRefs": [
+        "17.24"
+      ],
+      "relatedVerseOrders": [
+        619
+      ],
+      "showRefs": [
+        "17.24",
+        "17.25"
+      ],
+      "showVerseOrders": [
+        619,
+        620
+      ],
+      "mergedGroupId": "c145"
+    },
+    "17.26": {
+      "anchorRef": "17.26",
+      "anchorVerseOrder": 621,
+      "relatedRefs": [
+        "17.27"
+      ],
+      "relatedVerseOrders": [
+        622
+      ],
+      "showRefs": [
+        "17.26",
+        "17.27"
+      ],
+      "showVerseOrders": [
+        621,
+        622
+      ],
+      "mergedGroupId": "c146"
+    },
+    "17.27": {
+      "anchorRef": "17.27",
+      "anchorVerseOrder": 622,
+      "relatedRefs": [
+        "17.26"
+      ],
+      "relatedVerseOrders": [
+        621
+      ],
+      "showRefs": [
+        "17.26",
+        "17.27"
+      ],
+      "showVerseOrders": [
+        621,
+        622
+      ],
+      "mergedGroupId": "c146"
+    },
+    "17.28": {
+      "anchorRef": "17.28",
+      "anchorVerseOrder": 623,
+      "relatedRefs": [
+        "17.17"
+      ],
+      "relatedVerseOrders": [
+        612
+      ],
+      "showRefs": [
+        "17.17",
+        "17.28"
+      ],
+      "showVerseOrders": [
+        612,
+        623
+      ],
+      "mergedGroupId": "c143"
+    },
+    "18.1": {
+      "anchorRef": "18.1",
+      "anchorVerseOrder": 624,
+      "relatedRefs": [
+        "5.6"
+      ],
+      "relatedVerseOrders": [
+        210
+      ],
+      "showRefs": [
+        "5.6",
+        "18.1"
+      ],
+      "showVerseOrders": [
+        210,
+        624
+      ],
+      "mergedGroupId": "c53"
+    },
+    "18.2": {
+      "anchorRef": "18.2",
+      "anchorVerseOrder": 625,
+      "relatedRefs": [
+        "6.1",
+        "12.11"
+      ],
+      "relatedVerseOrders": [
+        234,
+        480
+      ],
+      "showRefs": [
+        "6.1",
+        "12.11",
+        "18.2"
+      ],
+      "showVerseOrders": [
+        234,
+        480,
+        625
+      ],
+      "mergedGroupId": "c123+c58"
+    },
+    "18.3": {
+      "anchorRef": "18.3",
+      "anchorVerseOrder": 626,
+      "relatedRefs": [
+        "18.5"
+      ],
+      "relatedVerseOrders": [
+        628
+      ],
+      "showRefs": [
+        "18.3",
+        "18.5"
+      ],
+      "showVerseOrders": [
+        626,
+        628
+      ],
+      "mergedGroupId": "c147"
+    },
+    "18.5": {
+      "anchorRef": "18.5",
+      "anchorVerseOrder": 628,
+      "relatedRefs": [
+        "18.3"
+      ],
+      "relatedVerseOrders": [
+        626
+      ],
+      "showRefs": [
+        "18.3",
+        "18.5"
+      ],
+      "showVerseOrders": [
+        626,
+        628
+      ],
+      "mergedGroupId": "c147"
+    },
+    "18.6": {
+      "anchorRef": "18.6",
+      "anchorVerseOrder": 629,
+      "relatedRefs": [
+        "2.48",
+        "5.10"
+      ],
+      "relatedVerseOrders": [
+        95,
+        214
+      ],
+      "showRefs": [
+        "2.48",
+        "5.10",
+        "18.6"
+      ],
+      "showVerseOrders": [
+        95,
+        214,
+        629
+      ],
+      "mergedGroupId": "c20"
+    },
+    "18.18": {
+      "anchorRef": "18.18",
+      "anchorVerseOrder": 641,
+      "relatedRefs": [
+        "13.17",
+        "18.19",
+        "13.0"
+      ],
+      "relatedVerseOrders": [
+        506,
+        642
+      ],
+      "showRefs": [
+        "13.17",
+        "18.18",
+        "18.19",
+        "13.0"
+      ],
+      "showVerseOrders": [
+        506,
+        641,
+        642
+      ],
+      "mergedGroupId": "c127+c148"
+    },
+    "18.19": {
+      "anchorRef": "18.19",
+      "anchorVerseOrder": 642,
+      "relatedRefs": [
+        "18.18"
+      ],
+      "relatedVerseOrders": [
+        641
+      ],
+      "showRefs": [
+        "18.18",
+        "18.19"
+      ],
+      "showVerseOrders": [
+        641,
+        642
+      ],
+      "mergedGroupId": "c148"
+    },
+    "18.20": {
+      "anchorRef": "18.20",
+      "anchorVerseOrder": 643,
+      "relatedRefs": [
+        "13.16",
+        "18.21"
+      ],
+      "relatedVerseOrders": [
+        505,
+        644
+      ],
+      "showRefs": [
+        "13.16",
+        "18.20",
+        "18.21"
+      ],
+      "showVerseOrders": [
+        505,
+        643,
+        644
+      ],
+      "mergedGroupId": "c130+c149"
+    },
+    "18.21": {
+      "anchorRef": "18.21",
+      "anchorVerseOrder": 644,
+      "relatedRefs": [
+        "18.20"
+      ],
+      "relatedVerseOrders": [
+        643
+      ],
+      "showRefs": [
+        "18.20",
+        "18.21"
+      ],
+      "showVerseOrders": [
+        643,
+        644
+      ],
+      "mergedGroupId": "c149"
+    },
+    "18.22": {
+      "anchorRef": "18.22",
+      "anchorVerseOrder": 645,
+      "relatedRefs": [
+        "17.19",
+        "17.22",
+        "18.39"
+      ],
+      "relatedVerseOrders": [
+        614,
+        617,
+        662
+      ],
+      "showRefs": [
+        "17.19",
+        "17.22",
+        "18.22",
+        "18.39"
+      ],
+      "showVerseOrders": [
+        614,
+        617,
+        645,
+        662
+      ],
+      "mergedGroupId": "c144"
+    },
+    "18.23": {
+      "anchorRef": "18.23",
+      "anchorVerseOrder": 646,
+      "relatedRefs": [
+        "3.8",
+        "18.25"
+      ],
+      "relatedVerseOrders": [
+        127,
+        648
+      ],
+      "showRefs": [
+        "3.8",
+        "18.23",
+        "18.25"
+      ],
+      "showVerseOrders": [
+        127,
+        646,
+        648
+      ],
+      "mergedGroupId": "c150+c30"
+    },
+    "18.25": {
+      "anchorRef": "18.25",
+      "anchorVerseOrder": 648,
+      "relatedRefs": [
+        "18.23"
+      ],
+      "relatedVerseOrders": [
+        646
+      ],
+      "showRefs": [
+        "18.23",
+        "18.25"
+      ],
+      "showVerseOrders": [
+        646,
+        648
+      ],
+      "mergedGroupId": "c150"
+    },
+    "18.26": {
+      "anchorRef": "18.26",
+      "anchorVerseOrder": 649,
+      "relatedRefs": [
+        "2.48",
+        "18.28"
+      ],
+      "relatedVerseOrders": [
+        95,
+        651
+      ],
+      "showRefs": [
+        "2.48",
+        "18.26",
+        "18.28"
+      ],
+      "showVerseOrders": [
+        95,
+        649,
+        651
+      ],
+      "mergedGroupId": "c151+c21"
+    },
+    "18.28": {
+      "anchorRef": "18.28",
+      "anchorVerseOrder": 651,
+      "relatedRefs": [
+        "18.26"
+      ],
+      "relatedVerseOrders": [
+        649
+      ],
+      "showRefs": [
+        "18.26",
+        "18.28"
+      ],
+      "showVerseOrders": [
+        649,
+        651
+      ],
+      "mergedGroupId": "c151"
+    },
+    "18.30": {
+      "anchorRef": "18.30",
+      "anchorVerseOrder": 653,
+      "relatedRefs": [
+        "16.7",
+        "18.31",
+        "18.32"
+      ],
+      "relatedVerseOrders": [
+        578,
+        654,
+        655
+      ],
+      "showRefs": [
+        "16.7",
+        "18.30",
+        "18.31",
+        "18.32"
+      ],
+      "showVerseOrders": [
+        578,
+        653,
+        654,
+        655
+      ],
+      "mergedGroupId": "c139+c152"
+    },
+    "18.31": {
+      "anchorRef": "18.31",
+      "anchorVerseOrder": 654,
+      "relatedRefs": [
+        "18.30",
+        "18.32"
+      ],
+      "relatedVerseOrders": [
+        653,
+        655
+      ],
+      "showRefs": [
+        "18.30",
+        "18.31",
+        "18.32"
+      ],
+      "showVerseOrders": [
+        653,
+        654,
+        655
+      ],
+      "mergedGroupId": "c152"
+    },
+    "18.32": {
+      "anchorRef": "18.32",
+      "anchorVerseOrder": 655,
+      "relatedRefs": [
+        "6.22",
+        "18.30",
+        "18.31"
+      ],
+      "relatedVerseOrders": [
+        255,
+        653,
+        654
+      ],
+      "showRefs": [
+        "6.22",
+        "18.30",
+        "18.31",
+        "18.32"
+      ],
+      "showVerseOrders": [
+        255,
+        653,
+        654,
+        655
+      ],
+      "mergedGroupId": "c152+c63"
+    },
+    "18.33": {
+      "anchorRef": "18.33",
+      "anchorVerseOrder": 656,
+      "relatedRefs": [
+        "18.34",
+        "18.35"
+      ],
+      "relatedVerseOrders": [
+        657,
+        658
+      ],
+      "showRefs": [
+        "18.33",
+        "18.34",
+        "18.35"
+      ],
+      "showVerseOrders": [
+        656,
+        657,
+        658
+      ],
+      "mergedGroupId": "c153"
+    },
+    "18.34": {
+      "anchorRef": "18.34",
+      "anchorVerseOrder": 657,
+      "relatedRefs": [
+        "18.33",
+        "18.35"
+      ],
+      "relatedVerseOrders": [
+        656,
+        658
+      ],
+      "showRefs": [
+        "18.33",
+        "18.34",
+        "18.35"
+      ],
+      "showVerseOrders": [
+        656,
+        657,
+        658
+      ],
+      "mergedGroupId": "c153"
+    },
+    "18.35": {
+      "anchorRef": "18.35",
+      "anchorVerseOrder": 658,
+      "relatedRefs": [
+        "18.33",
+        "18.34"
+      ],
+      "relatedVerseOrders": [
+        656,
+        657
+      ],
+      "showRefs": [
+        "18.33",
+        "18.34",
+        "18.35"
+      ],
+      "showVerseOrders": [
+        656,
+        657,
+        658
+      ],
+      "mergedGroupId": "c153"
+    },
+    "18.37": {
+      "anchorRef": "18.37",
+      "anchorVerseOrder": 660,
+      "relatedRefs": [
+        "18.38",
+        "18.39"
+      ],
+      "relatedVerseOrders": [
+        661,
+        662
+      ],
+      "showRefs": [
+        "18.37",
+        "18.38",
+        "18.39"
+      ],
+      "showVerseOrders": [
+        660,
+        661,
+        662
+      ],
+      "mergedGroupId": "c154"
+    },
+    "18.38": {
+      "anchorRef": "18.38",
+      "anchorVerseOrder": 661,
+      "relatedRefs": [
+        "18.37",
+        "18.39"
+      ],
+      "relatedVerseOrders": [
+        660,
+        662
+      ],
+      "showRefs": [
+        "18.37",
+        "18.38",
+        "18.39"
+      ],
+      "showVerseOrders": [
+        660,
+        661,
+        662
+      ],
+      "mergedGroupId": "c154"
+    },
+    "18.39": {
+      "anchorRef": "18.39",
+      "anchorVerseOrder": 662,
+      "relatedRefs": [
+        "17.19",
+        "17.22",
+        "18.22",
+        "18.37",
+        "18.38"
+      ],
+      "relatedVerseOrders": [
+        614,
+        617,
+        645,
+        660,
+        661
+      ],
+      "showRefs": [
+        "17.19",
+        "17.22",
+        "18.22",
+        "18.37",
+        "18.38",
+        "18.39"
+      ],
+      "showVerseOrders": [
+        614,
+        617,
+        645,
+        660,
+        661,
+        662
+      ],
+      "mergedGroupId": "c144+c154"
+    },
+    "18.40": {
+      "anchorRef": "18.40",
+      "anchorVerseOrder": 663,
+      "relatedRefs": [
+        "10.39"
+      ],
+      "relatedVerseOrders": [
+        411
+      ],
+      "showRefs": [
+        "10.39",
+        "18.40"
+      ],
+      "showVerseOrders": [
+        411,
+        663
+      ],
+      "mergedGroupId": "c111"
+    },
+    "18.42": {
+      "anchorRef": "18.42",
+      "anchorVerseOrder": 665,
+      "relatedRefs": [
+        "18.43",
+        "18.44"
+      ],
+      "relatedVerseOrders": [
+        666,
+        667
+      ],
+      "showRefs": [
+        "18.42",
+        "18.43",
+        "18.44"
+      ],
+      "showVerseOrders": [
+        665,
+        666,
+        667
+      ],
+      "mergedGroupId": "c155"
+    },
+    "18.43": {
+      "anchorRef": "18.43",
+      "anchorVerseOrder": 666,
+      "relatedRefs": [
+        "18.42",
+        "18.44"
+      ],
+      "relatedVerseOrders": [
+        665,
+        667
+      ],
+      "showRefs": [
+        "18.42",
+        "18.43",
+        "18.44"
+      ],
+      "showVerseOrders": [
+        665,
+        666,
+        667
+      ],
+      "mergedGroupId": "c155"
+    },
+    "18.44": {
+      "anchorRef": "18.44",
+      "anchorVerseOrder": 667,
+      "relatedRefs": [
+        "18.42",
+        "18.43"
+      ],
+      "relatedVerseOrders": [
+        665,
+        666
+      ],
+      "showRefs": [
+        "18.42",
+        "18.43",
+        "18.44"
+      ],
+      "showVerseOrders": [
+        665,
+        666,
+        667
+      ],
+      "mergedGroupId": "c155"
+    },
+    "18.46": {
+      "anchorRef": "18.46",
+      "anchorVerseOrder": 669,
+      "relatedRefs": [
+        "2.17",
+        "8.22"
+      ],
+      "relatedVerseOrders": [
+        64,
+        332
+      ],
+      "showRefs": [
+        "2.17",
+        "8.22",
+        "18.46"
+      ],
+      "showVerseOrders": [
+        64,
+        332,
+        669
+      ],
+      "mergedGroupId": "c11"
+    },
+    "18.47": {
+      "anchorRef": "18.47",
+      "anchorVerseOrder": 670,
+      "relatedRefs": [
+        "3.35",
+        "4.21"
+      ],
+      "relatedVerseOrders": [
+        154,
+        183
+      ],
+      "showRefs": [
+        "3.35",
+        "4.21",
+        "18.47"
+      ],
+      "showVerseOrders": [
+        154,
+        183,
+        670
+      ],
+      "mergedGroupId": "c38+c45"
+    },
+    "18.51": {
+      "anchorRef": "18.51",
+      "anchorVerseOrder": 674,
+      "relatedRefs": [
+        "3.34"
+      ],
+      "relatedVerseOrders": [
+        153
+      ],
+      "showRefs": [
+        "3.34",
+        "18.51"
+      ],
+      "showVerseOrders": [
+        153,
+        674
+      ],
+      "mergedGroupId": "c37"
+    },
+    "18.53": {
+      "anchorRef": "18.53",
+      "anchorVerseOrder": 676,
+      "relatedRefs": [
+        "14.26",
+        "16.18"
+      ],
+      "relatedVerseOrders": [
+        550,
+        589
+      ],
+      "showRefs": [
+        "14.26",
+        "16.18",
+        "18.53"
+      ],
+      "showVerseOrders": [
+        550,
+        589,
+        676
+      ],
+      "mergedGroupId": "c135+c141"
+    },
+    "18.54": {
+      "anchorRef": "18.54",
+      "anchorVerseOrder": 677,
+      "relatedRefs": [
+        "12.17",
+        "13.27"
+      ],
+      "relatedVerseOrders": [
+        486,
+        516
+      ],
+      "showRefs": [
+        "12.17",
+        "13.27",
+        "18.54"
+      ],
+      "showVerseOrders": [
+        486,
+        516,
+        677
+      ],
+      "mergedGroupId": "c125"
+    },
+    "18.57": {
+      "anchorRef": "18.57",
+      "anchorVerseOrder": 680,
+      "relatedRefs": [
+        "12.6"
+      ],
+      "relatedVerseOrders": [
+        475
+      ],
+      "showRefs": [
+        "12.6",
+        "18.57"
+      ],
+      "showVerseOrders": [
+        475,
+        680
+      ],
+      "mergedGroupId": "c122"
+    },
+    "18.58": {
+      "anchorRef": "18.58",
+      "anchorVerseOrder": 681,
+      "relatedRefs": [
+        "10.9"
+      ],
+      "relatedVerseOrders": [
+        381
+      ],
+      "showRefs": [
+        "10.9",
+        "18.58"
+      ],
+      "showVerseOrders": [
+        381,
+        681
+      ],
+      "mergedGroupId": "c108"
+    },
+    "18.61": {
+      "anchorRef": "18.61",
+      "anchorVerseOrder": 684,
+      "relatedRefs": [
+        "9.7"
+      ],
+      "relatedVerseOrders": [
+        345
+      ],
+      "showRefs": [
+        "9.7",
+        "18.61"
+      ],
+      "showVerseOrders": [
+        345,
+        684
+      ],
+      "mergedGroupId": "c96"
+    },
+    "18.62": {
+      "anchorRef": "18.62",
+      "anchorVerseOrder": 685,
+      "relatedRefs": [
+        "15.19",
+        "18.73"
+      ],
+      "relatedVerseOrders": [
+        570,
+        696
+      ],
+      "showRefs": [
+        "15.19",
+        "18.62",
+        "18.73"
+      ],
+      "showVerseOrders": [
+        570,
+        685,
+        696
+      ],
+      "mergedGroupId": "c136+c156"
+    },
+    "18.64": {
+      "anchorRef": "18.64",
+      "anchorVerseOrder": 687,
+      "relatedRefs": [
+        "9.1",
+        "10.1",
+        "15.20",
+        "18.75"
+      ],
+      "relatedVerseOrders": [
+        339,
+        373,
+        571,
+        698
+      ],
+      "showRefs": [
+        "9.1",
+        "10.1",
+        "15.20",
+        "18.64",
+        "18.75"
+      ],
+      "showVerseOrders": [
+        339,
+        373,
+        571,
+        687,
+        698
+      ],
+      "mergedGroupId": "c104+c137"
+    },
+    "18.65": {
+      "anchorRef": "18.65",
+      "anchorVerseOrder": 688,
+      "relatedRefs": [
+        "9.34"
+      ],
+      "relatedVerseOrders": [
+        372
+      ],
+      "showRefs": [
+        "9.34",
+        "18.65"
+      ],
+      "showVerseOrders": [
+        372,
+        688
+      ],
+      "mergedGroupId": "c103"
+    },
+    "18.68": {
+      "anchorRef": "18.68",
+      "anchorVerseOrder": 691,
+      "relatedRefs": [
+        "8.7"
+      ],
+      "relatedVerseOrders": [
+        317
+      ],
+      "showRefs": [
+        "8.7",
+        "18.68"
+      ],
+      "showVerseOrders": [
+        317,
+        691
+      ],
+      "mergedGroupId": "c86"
+    },
+    "18.71": {
+      "anchorRef": "18.71",
+      "anchorVerseOrder": 694,
+      "relatedRefs": [
+        "4.39",
+        "6.47"
+      ],
+      "relatedVerseOrders": [
+        201,
+        280
+      ],
+      "showRefs": [
+        "4.39",
+        "6.47",
+        "18.71"
+      ],
+      "showVerseOrders": [
+        201,
+        280,
+        694
+      ],
+      "mergedGroupId": "c49"
+    },
+    "18.73": {
+      "anchorRef": "18.73",
+      "anchorVerseOrder": 696,
+      "relatedRefs": [
+        "18.62"
+      ],
+      "relatedVerseOrders": [
+        685
+      ],
+      "showRefs": [
+        "18.62",
+        "18.73"
+      ],
+      "showVerseOrders": [
+        685,
+        696
+      ],
+      "mergedGroupId": "c156"
+    },
+    "18.75": {
+      "anchorRef": "18.75",
+      "anchorVerseOrder": 698,
+      "relatedRefs": [
+        "15.20",
+        "9.1",
+        "18.64"
+      ],
+      "relatedVerseOrders": [
+        571,
+        339,
+        687
+      ],
+      "showRefs": [
+        "15.20",
+        "9.1",
+        "18.64",
+        "18.75"
+      ],
+      "showVerseOrders": [
+        571,
+        339,
+        687,
+        698
+      ],
+      "mergedGroupId": "c137"
+    },
+    "18.76": {
+      "anchorRef": "18.76",
+      "anchorVerseOrder": 699,
+      "relatedRefs": [
+        "18.77"
+      ],
+      "relatedVerseOrders": [
+        700
+      ],
+      "showRefs": [
+        "18.76",
+        "18.77"
+      ],
+      "showVerseOrders": [
+        699,
+        700
+      ],
+      "mergedGroupId": "c157"
+    },
+    "18.77": {
+      "anchorRef": "18.77",
+      "anchorVerseOrder": 700,
+      "relatedRefs": [
+        "18.76"
+      ],
+      "relatedVerseOrders": [
+        699
+      ],
+      "showRefs": [
+        "18.76",
+        "18.77"
+      ],
+      "showVerseOrders": [
+        699,
+        700
+      ],
+      "mergedGroupId": "c157"
+    }
+  }
+}

@@ -22,3 +22,8 @@ def _resolve_data_dir() -> Path:
 DATA_DIR = _resolve_data_dir()
 VERSE_JSON_PATH = DATA_DIR / "verse.json"
 CONFUSION_LIST_MD_PATH = DATA_DIR / "bg-confusing-shlokas-list.md"
+
+# Curated confusion groups: backend-only (never frontend/public or repo data/ verse bundle).
+PACKAGED_GITA_DATA = BACKEND_ROOT / "gita_data"
+CONFUSION_GROUPS_JSON_PATH = PACKAGED_GITA_DATA / "confusion-groups.json"
+CONFUSION_ANCHOR_MAP_JSON_PATH = PACKAGED_GITA_DATA / "confusion-anchor-map.json"

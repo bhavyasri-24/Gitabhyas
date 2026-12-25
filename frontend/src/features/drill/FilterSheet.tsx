@@ -2,11 +2,19 @@ import { useCallback, useEffect, useState } from 'react'
 import type { Entitlements } from '../../lib/entitlements'
 import { hasFeature } from '../../lib/entitlements'
 import {
+  chaptersLockedHint,
+  filterIncludedBanner,
+  filterLockState,
+  hasLockedFilters,
+  lockedPlanBadge,
+} from '../../lib/filterPlanUi'
+import {
   ALL_CHAPTER_NUMBERS,
   allChaptersSelected,
   allowedChapterNumbers,
   defaultPracticeFilters,
   FILTER_DESCRIPTIONS,
+  FILTER_MODE_LABELS,
   type UpgradeReason,
 } from '../../lib/practiceFilters'
 import { HARD_SLOKAS_UPCOMING } from '../../lib/featureFlags'
@@ -39,10 +47,20 @@ export function FilterSheet({
     if (open) setDraft(applied)
   }, [open, applied])
 
+  const locks = filterLockState(entitlements)
+  const showUpgradeSection = hasLockedFilters(entitlements)
+  const chaptersHint = chaptersLockedHint(entitlements)
+
   const canUvacha = hasFeature(entitlements, 'UVACHA')
   const canNumber = hasFeature(entitlements, 'NUMBERING')
   const canConfusion = !HARD_SLOKAS_UPCOMING && hasFeature(entitlements, 'CONFUSION')
   const maxCh = entitlements.maxChapter
+
+  const uvachaBadge = lockedPlanBadge('uvacha', entitlements)
+  const numberBadge = lockedPlanBadge('numbering', entitlements)
+  const confusionBadge = HARD_SLOKAS_UPCOMING
+    ? 'Soon'
+    : lockedPlanBadge('confusion', entitlements)
 
   const chaptersAllActive = allChaptersSelected(draft.chapters, maxCh)
 
@@ -136,6 +154,10 @@ export function FilterSheet({
     onClose()
   }
 
+  const upgradeSectionClass = showUpgradeSection
+    ? 'filter-section filter-section--upgrade'
+    : 'filter-section filter-section--primary'
+
   if (!open) return null
 
   return (
@@ -155,12 +177,14 @@ export function FilterSheet({
         </header>
 
         <div className="sheet-scroll">
-          <p className="filter-included-banner">Included in your practice</p>
+          <p className="filter-included-banner">{filterIncludedBanner(entitlements)}</p>
 
           <section className="filter-section filter-section--primary">
             <h3 className="control-label control-label--lg">Chapters</h3>
             <p className="filter-hint">{FILTER_DESCRIPTIONS.chapters}</p>
-            <p className="filter-hint filter-hint--sub">{FILTER_DESCRIPTIONS.chaptersLocked}</p>
+            {chaptersHint ? (
+              <p className="filter-hint filter-hint--sub">{chaptersHint}</p>
+            ) : null}
             <div className="chapters chapters-grid chapters-grid--comfort">
               <FilterChip active={chaptersAllActive} onClick={selectAllChapters} wide>
                 All
@@ -202,20 +226,22 @@ export function FilterSheet({
             </div>
           </section>
 
-          <div className="filter-upgrade-divider" role="separator">
-            <span>Upgrade to unlock</span>
-          </div>
+          {showUpgradeSection ? (
+            <div className="filter-upgrade-divider" role="separator">
+              <span>Upgrade to unlock</span>
+            </div>
+          ) : null}
 
-          <section className="filter-section filter-section--upgrade">
+          <section className={upgradeSectionClass}>
             <h3 className="control-label">
               Uvachas
-              {!canUvacha ? <span className="label-lock">Pro</span> : null}
+              {uvachaBadge ? <span className="label-lock">{uvachaBadge}</span> : null}
             </h3>
             <p className="filter-hint">{FILTER_DESCRIPTIONS.uvachas}</p>
             <div className="uvacha-speaker-grid">
               <FilterChip
                 wide
-                locked={!canUvacha}
+                locked={locks.uvacha}
                 active={canUvacha && uvachaAllActive}
                 onClick={selectAllUvachas}
               >
@@ -225,7 +251,7 @@ export function FilterSheet({
                 <FilterChip
                   key={opt.id}
                   wide
-                  locked={!canUvacha}
+                  locked={locks.uvacha}
                   active={canUvacha && uvachaActive(opt.id)}
                   onClick={() => toggleUvacha(opt.id)}
                 >
@@ -235,23 +261,23 @@ export function FilterSheet({
             </div>
           </section>
 
-          <section className="filter-section filter-section--upgrade filter-onoff-list">
-            <h3 className="control-label">More options</h3>
+          <section className={`${upgradeSectionClass} filter-onoff-list`}>
+            <h3 className="control-label">Practice modes</h3>
             <OnOffPills
-              label="Number"
+              label={FILTER_MODE_LABELS.askByNumber}
               description={FILTER_DESCRIPTIONS.askByNumber}
-              badge={!canNumber ? 'Pro' : undefined}
+              badge={numberBadge}
               value={draft.askByNumber}
-              locked={!canNumber}
+              locked={locks.numbering}
               onChange={(on) => setAskByNumber(on)}
               onLocked={() => onRequestUpgrade('numbering')}
             />
             <OnOffPills
-              label="Confusion ślokas"
+              label={FILTER_MODE_LABELS.confusionShow}
               description={FILTER_DESCRIPTIONS.confusionOnly}
-              badge={HARD_SLOKAS_UPCOMING ? 'Soon' : !canConfusion ? 'Pro' : undefined}
+              badge={confusionBadge}
               value={draft.confusionOnly}
-              locked={HARD_SLOKAS_UPCOMING || !canConfusion}
+              locked={HARD_SLOKAS_UPCOMING || locks.confusion}
               onChange={(on) => setConfusionShow(on)}
               onLocked={() => {
                 if (!HARD_SLOKAS_UPCOMING) onRequestUpgrade('confusion')

@@ -17,12 +17,12 @@ export function OnOffPills({
   onChange,
   onLocked,
 }: Props) {
-  const trySet = (on: boolean) => {
+  const toggle = () => {
     if (locked) {
-      if (on) onLocked?.()
+      onLocked?.()
       return
     }
-    onChange(on)
+    onChange(!value)
   }
 
   return (
@@ -33,24 +33,22 @@ export function OnOffPills({
           {badge ? <span className="label-lock">{badge}</span> : null}
           {locked ? <span className="onoff-row-lock" aria-hidden>🔒</span> : null}
         </span>
-        <div className="onoff-pair" role="group" aria-label={`${label} on or off`}>
-          <button
-            type="button"
-            className={!value ? 'onoff-pill onoff-pill--selected' : 'onoff-pill'}
-            aria-pressed={!value}
-            onClick={() => trySet(false)}
-          >
-            Off
-          </button>
-          <button
-            type="button"
-            className={value ? 'onoff-pill onoff-pill--selected' : 'onoff-pill'}
-            aria-pressed={value}
-            onClick={() => trySet(true)}
-          >
-            On
-          </button>
-        </div>
+        <button
+          type="button"
+          className={
+            'onoff-switch' +
+            (value ? ' onoff-switch--on' : '') +
+            (locked ? ' onoff-switch--locked' : '')
+          }
+          role="switch"
+          aria-checked={value}
+          aria-label={`${label}, ${value ? 'enabled' : 'disabled'}`}
+          onClick={toggle}
+        >
+          <span className="onoff-switch-slider" aria-hidden />
+          <span className="onoff-switch-opt">Off</span>
+          <span className="onoff-switch-opt">On</span>
+        </button>
       </div>
       {description ? <p className="filter-hint filter-hint--onoff">{description}</p> : null}
     </div>

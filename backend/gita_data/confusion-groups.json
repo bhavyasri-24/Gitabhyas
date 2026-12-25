@@ -1,0 +1,1586 @@
+{
+  "schemaVersion": 1,
+  "source": "bg-confusing-shlokas-list.md",
+  "generatedAt": "2026-12-25T12:12:26+00:00",
+  "groupCount": 158,
+  "refCount": 283,
+  "groups": [
+    {
+      "id": "c0",
+      "refs": [
+        "1.1",
+        "1.14"
+      ],
+      "hint": "*māmakāḥ pāṇḍavāś caiva* / *mādhavaḥ pāṇḍavaś caiva*"
+    },
+    {
+      "id": "c1",
+      "refs": [
+        "1.20",
+        "1.37"
+      ],
+      "hint": "*dhārtarāṣṭrān* (*atha vyavasthitān dṛṣṭvā…* / *tasmān nārhā vayaṁ hantuṁ…*)"
+    },
+    {
+      "id": "c2",
+      "refs": [
+        "1.21",
+        "1.24",
+        "2.10"
+      ],
+      "hint": "*senayor ubhayor madhye*"
+    },
+    {
+      "id": "c3",
+      "refs": [
+        "1.24",
+        "2.9",
+        "11.9"
+      ],
+      "hint": "*evam ukto hṛṣīkeśaḥ* / *evam uktvā hṛṣīkeśaṁ* / *evam uktvā tato rājan*"
+    },
+    {
+      "id": "c4",
+      "refs": [
+        "1.28",
+        "11.51"
+      ],
+      "hint": "*dṛṣṭvemaṁ svajanaṁ kṛṣṇa* / *dṛṣṭvedaṁ mānuṣaṁ rūpam*"
+    },
+    {
+      "id": "c5",
+      "refs": [
+        "1.38",
+        "1.39"
+      ],
+      "hint": "*kulakṣayakṛtaṁ doṣam*"
+    },
+    {
+      "id": "c6",
+      "refs": [
+        "1.47",
+        "11.9"
+      ],
+      "hint": "*evam uktvārjunaḥ saṅkhye* / *evam uktvā tato rājan*"
+    },
+    {
+      "id": "c7",
+      "refs": [
+        "2.1",
+        "2.10"
+      ],
+      "hint": "*viṣīdantam idaṁ vākyam* / *viṣīdantam idaṁ vacaḥ*"
+    },
+    {
+      "id": "c8",
+      "refs": [
+        "2.6",
+        "11.32"
+      ],
+      "hint": "*te ’vasthitāḥ pramukhe dhārtarāṣṭrāḥ* / *ye ’vasthitāḥ pratyanīkeṣu yodhāḥ*"
+    },
+    {
+      "id": "c9",
+      "refs": [
+        "2.14",
+        "6.7",
+        "12.18"
+      ],
+      "hint": "*śītoṣṇasukhaduḥkheṣu* (*tathā mānāpamānayoḥ*)"
+    },
+    {
+      "id": "c10",
+      "refs": [
+        "2.15",
+        "12.13",
+        "14.24"
+      ],
+      "hint": "*samaduḥkhasukhaṁ dhīram* / *samaduḥkhasukhaḥ kṣamī* / *samaduḥkhasukhaḥ svasthaḥ*"
+    },
+    {
+      "id": "c11",
+      "refs": [
+        "2.17",
+        "8.22",
+        "18.46"
+      ],
+      "hint": "*yena sarvam idaṁ tatam*"
+    },
+    {
+      "id": "c12",
+      "refs": [
+        "2.25",
+        "2.26",
+        "2.27",
+        "2.30"
+      ],
+      "hint": "*nānuśocitum arhasi* / *na tvaṁ śocitum arhasi*"
+    },
+    {
+      "id": "c13",
+      "refs": [
+        "2.26",
+        "2.33"
+      ],
+      "hint": "*atha cainaṁ nityajātam* / *atha cet tvam imaṁ dharmyam*"
+    },
+    {
+      "id": "c14",
+      "refs": [
+        "2.32",
+        "4.22"
+      ],
+      "hint": "*yadṛcchayā copapannam* / *yadṛcchālābhasantuṣṭaḥ*"
+    },
+    {
+      "id": "c15",
+      "refs": [
+        "2.33",
+        "2.38"
+      ],
+      "hint": "*hitvā pāpam avāpsyasi* / *naivaṁ pāpam avāpsyasi*"
+    },
+    {
+      "id": "c16",
+      "refs": [
+        "2.38",
+        "2.50"
+      ],
+      "hint": "*tato yuddhāya yujyasva* / *tasmād yogāya yujyasva*"
+    },
+    {
+      "id": "c17",
+      "refs": [
+        "2.41",
+        "2.44"
+      ],
+      "hint": "*vyavasāyātmikā buddhiḥ*"
+    },
+    {
+      "id": "c18",
+      "refs": [
+        "2.42",
+        "2.60"
+      ],
+      "hint": "*pravadanti vipaścitaḥ* / *puruṣasya vipaścitaḥ*"
+    },
+    {
+      "id": "c19",
+      "refs": [
+        "2.45",
+        "5.3"
+      ],
+      "hint": "*nirdvandvo nityasattvasthaḥ* / *nirdvandvo hi mahābāho*"
+    },
+    {
+      "id": "c20",
+      "refs": [
+        "2.48",
+        "5.10",
+        "18.6"
+      ],
+      "hint": "*saṅgaṁ tyaktvā*"
+    },
+    {
+      "id": "c21",
+      "refs": [
+        "2.48",
+        "18.26"
+      ],
+      "hint": "*siddhyasiddhyoḥ samo bhūtvā* / *siddhyasiddhyor nirvikāraḥ*"
+    },
+    {
+      "id": "c22",
+      "refs": [
+        "2.55",
+        "3.17"
+      ],
+      "hint": "*ātmany evātmanā tuṣṭaḥ* / *ātmany eva ca santuṣṭaḥ*"
+    },
+    {
+      "id": "c23",
+      "refs": [
+        "2.56",
+        "4.10"
+      ],
+      "hint": "*vītarāgabhayakrodhaḥ* / *vītarāgabhayakrodhāḥ*"
+    },
+    {
+      "id": "c24",
+      "refs": [
+        "2.57",
+        "2.58",
+        "2.61",
+        "2.68"
+      ],
+      "hint": "*tasya prajñā pratiṣṭhitā*"
+    },
+    {
+      "id": "c25",
+      "refs": [
+        "2.58",
+        "2.68",
+        "5.9"
+      ],
+      "hint": "*indriyāṇīndriyārthebhyaḥ* / *indriyāṇīndriyārtheṣu*"
+    },
+    {
+      "id": "c26",
+      "refs": [
+        "2.61",
+        "6.14"
+      ],
+      "hint": "*yukta āsīta matparaḥ*"
+    },
+    {
+      "id": "c27",
+      "refs": [
+        "2.71",
+        "12.13"
+      ],
+      "hint": "*nirmamo nirahaṅkāraḥ*"
+    },
+    {
+      "id": "c28",
+      "refs": [
+        "3.6",
+        "3.27"
+      ],
+      "hint": "*indriyārthān vimūḍhātmā* / *ahaṅkāravimūḍhātmā*"
+    },
+    {
+      "id": "c29",
+      "refs": [
+        "3.6",
+        "8.12"
+      ],
+      "hint": "*karmendriyāṇi saṁyamya* / *sarvadvārāṇi saṁyamya*"
+    },
+    {
+      "id": "c30",
+      "refs": [
+        "3.8",
+        "18.23"
+      ],
+      "hint": "*niyataṁ kuru karma tvam* / *niyataṁ saṅgarahitam*"
+    },
+    {
+      "id": "c31",
+      "refs": [
+        "3.13",
+        "3.31"
+      ],
+      "hint": "*mucyante sarvakilbiṣaiḥ* / *mucyante te ’pi karmabhiḥ*"
+    },
+    {
+      "id": "c32",
+      "refs": [
+        "3.13",
+        "4.31"
+      ],
+      "hint": "*yajñaśiṣṭāśinaḥ santaḥ* / *yajñaśiṣṭāmṛtabhujaḥ*"
+    },
+    {
+      "id": "c33",
+      "refs": [
+        "3.19",
+        "6.1"
+      ],
+      "hint": "*kāryaṁ karma samācara* / *kāryaṁ karma karoti yaḥ*"
+    },
+    {
+      "id": "c34",
+      "refs": [
+        "3.23",
+        "4.11"
+      ],
+      "hint": "*mama vartmānuvartante manuṣyāḥ pārtha sarvaśaḥ*"
+    },
+    {
+      "id": "c35",
+      "refs": [
+        "3.27",
+        "13.29"
+      ],
+      "hint": "*prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ* / *prakṛtyaiva ca karmāṇi…*"
+    },
+    {
+      "id": "c36",
+      "refs": [
+        "3.28",
+        "4.13"
+      ],
+      "hint": "*guṇakarmavibhāgayoḥ* / *guṇakarmavibhāgaśaḥ*"
+    },
+    {
+      "id": "c37",
+      "refs": [
+        "3.34",
+        "18.51"
+      ],
+      "hint": "*rāgadveṣau vyavasthitau* / *rāgadveṣau vyudasya ca*"
+    },
+    {
+      "id": "c38",
+      "refs": [
+        "3.35",
+        "18.47"
+      ],
+      "hint": "*śreyān svadharmo viguṇaḥ paradharmāt svanuṣṭhitāt*"
+    },
+    {
+      "id": "c39",
+      "refs": [
+        "3.40",
+        "3.42"
+      ],
+      "hint": "*indriyāṇi mano buddhiḥ* / *indriyāṇi parāṇy āhuḥ*"
+    },
+    {
+      "id": "c40",
+      "refs": [
+        "3.40",
+        "16.22"
+      ],
+      "hint": "*etair vimohayaty eṣaḥ* / *etair vimuktaḥ kaunteya*"
+    },
+    {
+      "id": "c41",
+      "refs": [
+        "4.6",
+        "9.8"
+      ],
+      "hint": "*prakṛtiṁ svām adhiṣṭhāya* / *prakṛtiṁ svām avaṣṭabhya*"
+    },
+    {
+      "id": "c42",
+      "refs": [
+        "4.12",
+        "9.31"
+      ],
+      "hint": "*kṣipraṁ hi mānuṣe loke* / *kṣipraṁ bhavati dharmātmā*"
+    },
+    {
+      "id": "c43",
+      "refs": [
+        "4.16",
+        "9.1"
+      ],
+      "hint": "*yaj jñātvā mokṣyase ’śubhāt*"
+    },
+    {
+      "id": "c44",
+      "refs": [
+        "4.19",
+        "4.37"
+      ],
+      "hint": "*jñānāgnidagdhakarmāṇam* / *jñānāgniḥ sarvakarmāṇi*"
+    },
+    {
+      "id": "c45",
+      "refs": [
+        "4.21",
+        "18.47"
+      ],
+      "hint": "*kurvan nāpnoti kilbiṣam*"
+    },
+    {
+      "id": "c46",
+      "refs": [
+        "4.31",
+        "4.40"
+      ],
+      "hint": "*nāyaṁ loko ’sty ayajñasya* / *nāyaṁ loko ’sti na paraḥ*"
+    },
+    {
+      "id": "c47",
+      "refs": [
+        "4.35",
+        "7.2"
+      ],
+      "hint": "*yaj jñātvā na punar moham* / *yaj jñātvā neha bhūyo ’nyat*"
+    },
+    {
+      "id": "c48",
+      "refs": [
+        "4.39",
+        "5.6"
+      ],
+      "hint": "*acireṇādhigacchati* / *nacireṇādhigacchati*"
+    },
+    {
+      "id": "c49",
+      "refs": [
+        "4.39",
+        "6.47",
+        "18.71"
+      ],
+      "hint": "*śraddhāvān labhate jñānam* / *śraddhāvān bhajate yo mām* / *śraddhāvān anasūyaś ca*"
+    },
+    {
+      "id": "c50",
+      "refs": [
+        "4.41",
+        "9.9"
+      ],
+      "hint": "*nibadhnanti dhanañjaya*"
+    },
+    {
+      "id": "c51",
+      "refs": [
+        "5.5",
+        "13.27"
+      ],
+      "hint": "*yaḥ paśyati sa paśyati*"
+    },
+    {
+      "id": "c52",
+      "refs": [
+        "5.6",
+        "5.7"
+      ],
+      "hint": "*yogayukto munir brahma* / *yogayukto viśuddhātmā*"
+    },
+    {
+      "id": "c53",
+      "refs": [
+        "5.6",
+        "18.1"
+      ],
+      "hint": "*sannyāsas tu mahābāho* / *sannyāsasya mahābāho*"
+    },
+    {
+      "id": "c54",
+      "refs": [
+        "5.21",
+        "9.28"
+      ],
+      "hint": "*sa brahmayogayuktātmā* / *sannyāsayogayuktātmā*"
+    },
+    {
+      "id": "c55",
+      "refs": [
+        "5.24",
+        "5.25",
+        "5.26"
+      ],
+      "hint": "*brahmanirvāṇam*"
+    },
+    {
+      "id": "c56",
+      "refs": [
+        "5.25",
+        "12.4"
+      ],
+      "hint": "*sarvabhūtahite ratāḥ*"
+    },
+    {
+      "id": "c57",
+      "refs": [
+        "5.27",
+        "15.14"
+      ],
+      "hint": "*prāṇāpānau samau kṛtvā* / *prāṇāpānasamāyuktaḥ*"
+    },
+    {
+      "id": "c58",
+      "refs": [
+        "6.1",
+        "18.2"
+      ],
+      "hint": "*sannyāsaṁ karmaṇām* / *kāmyānāṁ karmaṇāṁ nyāsam*"
+    },
+    {
+      "id": "c59",
+      "refs": [
+        "6.2",
+        "6.17"
+      ],
+      "hint": "*yogo bhavati kaścana* / *yogo bhavati duḥkhahā*"
+    },
+    {
+      "id": "c60",
+      "refs": [
+        "6.8",
+        "14.24"
+      ],
+      "hint": "*samaloṣṭāśmakāñcanaḥ*"
+    },
+    {
+      "id": "c61",
+      "refs": [
+        "6.14",
+        "6.27"
+      ],
+      "hint": "*praśāntātmā vigatabhīḥ* / *praśāntamanasaṁ hy enam*"
+    },
+    {
+      "id": "c62",
+      "refs": [
+        "6.15",
+        "6.28"
+      ],
+      "hint": "*yuñjann evaṁ sadātmānam*"
+    },
+    {
+      "id": "c63",
+      "refs": [
+        "6.22",
+        "18.32"
+      ],
+      "hint": "paired in *BG Confusing Shlokas.pdf* (18.32 text blank in PDF)"
+    },
+    {
+      "id": "c64",
+      "refs": [
+        "6.29",
+        "6.32"
+      ],
+      "hint": "*sarvatra samadarśanaḥ* / *sarvatra samaṁ paśyati*"
+    },
+    {
+      "id": "c65",
+      "refs": [
+        "6.29",
+        "12.4"
+      ],
+      "hint": "*sarvatra samadarśanaḥ* / *sarvatra samabuddhayaḥ*"
+    },
+    {
+      "id": "c66",
+      "refs": [
+        "6.30",
+        "6.34",
+        "8.14"
+      ],
+      "hint": "*tasyāhaṁ na praṇaśyāmi* / *tasyāhaṁ nigrahaṁ manye* / *tasyāhaṁ sulabhaḥ pārtha*"
+    },
+    {
+      "id": "c67",
+      "refs": [
+        "6.31",
+        "13.23"
+      ],
+      "hint": "*sarvathā vartamāno ’pi*"
+    },
+    {
+      "id": "c68",
+      "refs": [
+        "6.37",
+        "6.40"
+      ],
+      "hint": "*kāṁ gatiṁ kṛṣṇa gacchati* / *durgatiṁ tāta gacchati*"
+    },
+    {
+      "id": "c69",
+      "refs": [
+        "6.42",
+        "10.42"
+      ],
+      "hint": "*athavā yoginām eva* / *athavā bahunaitena*"
+    },
+    {
+      "id": "c70",
+      "refs": [
+        "6.45",
+        "9.32",
+        "13.28",
+        "16.22"
+      ],
+      "hint": "*tato yāti parāṁ gatim* / *te ’pi yānti parāṁ gatim*"
+    },
+    {
+      "id": "c71",
+      "refs": [
+        "7.6",
+        "9.6"
+      ],
+      "hint": "*sarvāṇīty upadhāraya* / *matsthānīty upadhāraya*"
+    },
+    {
+      "id": "c72",
+      "refs": [
+        "7.6",
+        "10.8"
+      ],
+      "hint": "*ahaṁ kṛtsnasya jagataḥ prabhavaḥ* / *ahaṁ sarvasya prabhavaḥ*"
+    },
+    {
+      "id": "c73",
+      "refs": [
+        "7.6",
+        "13.1"
+      ],
+      "hint": "*etadyonīni bhūtāni* / *etad yo vetti taṁ prāhuḥ*"
+    },
+    {
+      "id": "c74",
+      "refs": [
+        "7.10",
+        "10.24"
+      ],
+      "hint": "*viddhi pārtha sanātanam* / *viddhi pārtha bṛhaspatim*"
+    },
+    {
+      "id": "c75",
+      "refs": [
+        "7.10",
+        "10.36"
+      ],
+      "hint": "*tejas tejasvinām aham*"
+    },
+    {
+      "id": "c76",
+      "refs": [
+        "7.11",
+        "7.16"
+      ],
+      "hint": "*kāmo ’smi bharatarṣabha* / *jñānī ca bharatarṣabha*"
+    },
+    {
+      "id": "c77",
+      "refs": [
+        "7.13",
+        "7.25"
+      ],
+      "hint": "*mohitaṁ nābhijānāti* / *mūḍho ’yaṁ nābhijānāti*"
+    },
+    {
+      "id": "c78",
+      "refs": [
+        "7.15",
+        "7.20"
+      ],
+      "hint": "*prapadyante narādhamāḥ* / *prapadyante ’nyadevatāḥ*"
+    },
+    {
+      "id": "c79",
+      "refs": [
+        "7.24",
+        "9.11"
+      ],
+      "hint": "*paraṁ bhāvam ajānantaḥ*"
+    },
+    {
+      "id": "c80",
+      "refs": [
+        "7.27",
+        "13.6"
+      ],
+      "hint": "*icchādveṣasamutthena* / *icchā dveṣaḥ sukhaṁ duḥkham*"
+    },
+    {
+      "id": "c81",
+      "refs": [
+        "7.30",
+        "8.2",
+        "8.10"
+      ],
+      "hint": "*prayāṇakāle ’pi ca mām* / *prayāṇakāle ca katham* / *prayāṇakāle manasācalena*"
+    },
+    {
+      "id": "c82",
+      "refs": [
+        "8.1",
+        "8.2",
+        "8.4"
+      ],
+      "hint": "*adhibhūtam / adhidaivam / adhiyajñaḥ*"
+    },
+    {
+      "id": "c83",
+      "refs": [
+        "8.5",
+        "8.13"
+      ],
+      "hint": "*yaḥ prayāti sa madbhāvam* / *yaḥ prayāti tyajan deham*"
+    },
+    {
+      "id": "c84",
+      "refs": [
+        "8.7",
+        "8.27"
+      ],
+      "hint": "*tasmāt sarveṣu kāleṣu*"
+    },
+    {
+      "id": "c85",
+      "refs": [
+        "8.7",
+        "12.14"
+      ],
+      "hint": "*mayyarpitamanobuddhiḥ*"
+    },
+    {
+      "id": "c86",
+      "refs": [
+        "8.7",
+        "18.68"
+      ],
+      "hint": "*mām evaiṣyasy asaṁśayam* / *mām evaiṣyaty asaṁśayaḥ*"
+    },
+    {
+      "id": "c87",
+      "refs": [
+        "8.8",
+        "12.9"
+      ],
+      "hint": "*abhyāsayogayuktena* / *abhyāsayogena tataḥ*"
+    },
+    {
+      "id": "c88",
+      "refs": [
+        "8.13",
+        "9.32"
+      ],
+      "hint": "*parāṁ gatim* / *paramāṁ gatim*"
+    },
+    {
+      "id": "c89",
+      "refs": [
+        "8.15",
+        "8.16"
+      ],
+      "hint": "*mām upetya*"
+    },
+    {
+      "id": "c90",
+      "refs": [
+        "8.18",
+        "8.19"
+      ],
+      "hint": "*rātryāgame pralīyante* / *prabhavaty aharāgame*"
+    },
+    {
+      "id": "c91",
+      "refs": [
+        "8.21",
+        "15.6"
+      ],
+      "hint": "*taddhāma paramaṁ mama*"
+    },
+    {
+      "id": "c92",
+      "refs": [
+        "8.23",
+        "10.1"
+      ],
+      "hint": "*bharatarṣabha* / *mahābāho śṛṇu me paramaṁ vacaḥ*"
+    },
+    {
+      "id": "c93",
+      "refs": [
+        "8.24",
+        "8.25"
+      ],
+      "hint": "*ṣaṇmāsā uttarāyaṇam* / *ṣaṇmāsā dakṣiṇāyanam*"
+    },
+    {
+      "id": "c94",
+      "refs": [
+        "9.4",
+        "9.6"
+      ],
+      "hint": "*matsthāni sarvabhūtāni* / *matsthānīty upadhāraya*"
+    },
+    {
+      "id": "c95",
+      "refs": [
+        "9.5",
+        "11.8"
+      ],
+      "hint": "*paśya me yogam aiśvaram*"
+    },
+    {
+      "id": "c96",
+      "refs": [
+        "9.7",
+        "18.61"
+      ],
+      "hint": "*sarvabhūtāni kaunteya* / *īśvaraḥ sarvabhūtānām*"
+    },
+    {
+      "id": "c97",
+      "refs": [
+        "9.9",
+        "14.23"
+      ]
+    },
+    {
+      "id": "c98",
+      "refs": [
+        "9.10",
+        "9.23"
+      ],
+      "hint": "*hetunānena kaunteya* / *te ’pi mām eva kaunteya*"
+    },
+    {
+      "id": "c99",
+      "refs": [
+        "9.14",
+        "12.2"
+      ],
+      "hint": "*nityayuktā upāsate*"
+    },
+    {
+      "id": "c100",
+      "refs": [
+        "9.16",
+        "9.24"
+      ],
+      "hint": "*ahaṁ kratur ahaṁ yajñaḥ* / *ahaṁ hi sarvayajñānām*"
+    },
+    {
+      "id": "c101",
+      "refs": [
+        "9.23",
+        "17.1"
+      ],
+      "hint": "*yajante śraddhayānvitāḥ*"
+    },
+    {
+      "id": "c102",
+      "refs": [
+        "9.28",
+        "12.17"
+      ],
+      "hint": "*śubhāśubhaphalair evam* / *śubhāśubhaparityāgī*"
+    },
+    {
+      "id": "c103",
+      "refs": [
+        "9.34",
+        "18.65"
+      ],
+      "hint": "*manmanā bhava madbhakto madyājī māṁ namaskuru*"
+    },
+    {
+      "id": "c104",
+      "refs": [
+        "10.1",
+        "18.64"
+      ],
+      "hint": "*śṛṇu me paramaṁ vacaḥ*"
+    },
+    {
+      "id": "c105",
+      "refs": [
+        "10.3",
+        "5.29"
+      ],
+      "hint": "*lokamaheśvaram* / *sarvalokamaheśvaram*"
+    },
+    {
+      "id": "c106",
+      "refs": [
+        "10.3",
+        "15.19"
+      ],
+      "hint": "*yo mām ajam anādiṁ ca* / *yo mām evam asammūḍhaḥ*"
+    },
+    {
+      "id": "c107",
+      "refs": [
+        "10.5",
+        "16.2"
+      ],
+      "hint": "*ahiṁsā samatā tuṣṭiḥ* / *ahiṁsā satyam akrodhaḥ*"
+    },
+    {
+      "id": "c108",
+      "refs": [
+        "10.9",
+        "18.58"
+      ],
+      "hint": "*maccittā madgataprāṇāḥ* / *maccittaḥ sarvadurgāṇi*"
+    },
+    {
+      "id": "c109",
+      "refs": [
+        "10.16",
+        "10.19"
+      ],
+      "hint": "*divyā hy ātmavibhūtayaḥ*"
+    },
+    {
+      "id": "c110",
+      "refs": [
+        "10.32",
+        "10.39"
+      ],
+      "hint": "*ahaṁ arjuna* / *tad aham arjuna*"
+    },
+    {
+      "id": "c111",
+      "refs": [
+        "10.39",
+        "18.40"
+      ],
+      "hint": "*na tad asti vinā yat syāt* / *na tad asti pṛthivyāṁ vā*"
+    },
+    {
+      "id": "c112",
+      "refs": [
+        "11.7",
+        "11.13"
+      ],
+      "hint": "*ihaikasthaṁ jagat kṛtsnam* / *tatraikasthaṁ jagat kṛtsnam*"
+    },
+    {
+      "id": "c113",
+      "refs": [
+        "11.16",
+        "11.17",
+        "11.19"
+      ],
+      "hint": "*paśyāmi tvām*"
+    },
+    {
+      "id": "c114",
+      "refs": [
+        "11.17",
+        "11.46"
+      ],
+      "hint": "*kirīṭinaṁ gadinaṁ cakriṇaṁ ca* / *kirīṭinaṁ gadinaṁ cakrahastam*"
+    },
+    {
+      "id": "c115",
+      "refs": [
+        "11.18",
+        "11.38"
+      ],
+      "hint": "*tvam asya viśvasya paraṁ nidhānam*"
+    },
+    {
+      "id": "c116",
+      "refs": [
+        "11.21",
+        "11.26"
+      ],
+      "hint": "*amī hi tvā* / *amī ca tvām*"
+    },
+    {
+      "id": "c117",
+      "refs": [
+        "11.25",
+        "11.45"
+      ],
+      "hint": "*prasīda deveśa jagannivāsa*"
+    },
+    {
+      "id": "c118",
+      "refs": [
+        "11.28",
+        "11.29"
+      ],
+      "hint": "*yathā nadīnām* / *yathā pradīptam*"
+    },
+    {
+      "id": "c119",
+      "refs": [
+        "11.31",
+        "11.40"
+      ],
+      "hint": "*namo ’stu te devavara prasīda* / *namo ’stu te sarvata eva sarva*"
+    },
+    {
+      "id": "c120",
+      "refs": [
+        "11.45",
+        "11.49"
+      ],
+      "hint": "*tadeva me darśaya deva rūpam* / *tadeva me rūpam idaṁ prapaśya*"
+    },
+    {
+      "id": "c121",
+      "refs": [
+        "11.52",
+        "11.53"
+      ],
+      "hint": "*dṛṣṭavān asi*"
+    },
+    {
+      "id": "c122",
+      "refs": [
+        "12.6",
+        "18.57"
+      ],
+      "hint": "*mayi sannyasya matparāḥ* / *mayi sannyasya matparaḥ*"
+    },
+    {
+      "id": "c123",
+      "refs": [
+        "12.11",
+        "18.2"
+      ],
+      "hint": "*sarvakarmaphalatyāgam*"
+    },
+    {
+      "id": "c124",
+      "refs": [
+        "12.16",
+        "14.25"
+      ],
+      "hint": "*sarvārambhaparityāgī*"
+    },
+    {
+      "id": "c125",
+      "refs": [
+        "12.17",
+        "13.27",
+        "18.54"
+      ],
+      "hint": "*samaḥ sarveṣu bhūteṣu* / *samaṁ sarveṣu bhūteṣu*"
+    },
+    {
+      "id": "c126",
+      "refs": [
+        "13.0",
+        "13.19"
+      ],
+      "hint": "*prakṛtiṁ puruṣaṁ caiva*"
+    },
+    {
+      "id": "c127",
+      "refs": [
+        "13.0",
+        "13.17",
+        "18.18"
+      ],
+      "hint": "*jñānaṁ jñeyam*"
+    },
+    {
+      "id": "c128",
+      "refs": [
+        "13.2",
+        "13.34"
+      ],
+      "hint": "*kṣetrakṣetrajñayoḥ*"
+    },
+    {
+      "id": "c129",
+      "refs": [
+        "13.8",
+        "14.20"
+      ],
+      "hint": "*janmamṛtyujarāvyādhi* / *janmamṛtyujarāduḥkhaiḥ*"
+    },
+    {
+      "id": "c130",
+      "refs": [
+        "13.16",
+        "18.20"
+      ],
+      "hint": "*avibhaktaṁ ca bhūteṣu* / *avibhaktaṁ vibhakteṣu*"
+    },
+    {
+      "id": "c131",
+      "refs": [
+        "13.20",
+        "13.21"
+      ],
+      "hint": "*kāryakāraṇakartṛtve* / *puruṣaḥ prakṛtistho hi*"
+    },
+    {
+      "id": "c132",
+      "refs": [
+        "13.23",
+        "2.19"
+      ],
+      "hint": "*ya evaṁ vetti* / *ya enaṁ vetti*"
+    },
+    {
+      "id": "c133",
+      "refs": [
+        "13.32",
+        "13.33"
+      ],
+      "hint": "*yathā sarvagataṁ saukṣmyāt* / *yathā prakāśayaty ekaḥ*"
+    },
+    {
+      "id": "c134",
+      "refs": [
+        "14.12",
+        "14.13"
+      ],
+      "hint": "*rajasy etāni jāyante* / *tamasy etāni jāyante*"
+    },
+    {
+      "id": "c135",
+      "refs": [
+        "14.26",
+        "18.53"
+      ],
+      "hint": "*brahmabhūyāya kalpate*"
+    },
+    {
+      "id": "c136",
+      "refs": [
+        "15.19",
+        "18.62"
+      ],
+      "hint": "*sarvabhāvena bhārata*"
+    },
+    {
+      "id": "c137",
+      "refs": [
+        "15.20",
+        "9.1",
+        "18.64",
+        "18.75"
+      ],
+      "hint": "*guhyatamam*"
+    },
+    {
+      "id": "c138",
+      "refs": [
+        "16.3",
+        "16.5"
+      ],
+      "hint": "*abhijātasya bhārata* / *abhijāto ’si pāṇḍava*"
+    },
+    {
+      "id": "c139",
+      "refs": [
+        "16.7",
+        "18.30"
+      ],
+      "hint": "*pravṛttiṁ ca nivṛttiṁ ca*"
+    },
+    {
+      "id": "c140",
+      "refs": [
+        "16.10",
+        "16.17"
+      ],
+      "hint": "*dambhamānamadānvitāḥ* / *dhanamānamadānvitāḥ*"
+    },
+    {
+      "id": "c141",
+      "refs": [
+        "16.18",
+        "18.53"
+      ],
+      "hint": "*ahaṅkāraṁ balaṁ darpaṁ kāmaṁ krodham*"
+    },
+    {
+      "id": "c142",
+      "refs": [
+        "16.23",
+        "17.1"
+      ],
+      "hint": "*yaḥ śāstravidhim utsṛjya* / *ye śāstravidhim utsṛjya*"
+    },
+    {
+      "id": "c143",
+      "refs": [
+        "17.17",
+        "17.28"
+      ],
+      "hint": "*tapas tat trividhaṁ naraiḥ* / *tapas taptaṁ kṛtaṁ ca yat*"
+    },
+    {
+      "id": "c144",
+      "refs": [
+        "17.19",
+        "17.22",
+        "18.22",
+        "18.39"
+      ],
+      "hint": "*tat tāmasam udāhṛtam*"
+    },
+    {
+      "id": "c145",
+      "refs": [
+        "17.24",
+        "17.25"
+      ],
+      "hint": "*yajñadānatapaḥkriyāḥ* / *yajñatapaḥkriyāḥ*"
+    },
+    {
+      "id": "c146",
+      "refs": [
+        "17.26",
+        "17.27"
+      ],
+      "hint": "*sad ity etat prayujyate* / *sad iti cocyate*"
+    },
+    {
+      "id": "c147",
+      "refs": [
+        "18.3",
+        "18.5"
+      ],
+      "hint": "*yajñadānatapaḥkarma*"
+    },
+    {
+      "id": "c148",
+      "refs": [
+        "18.18",
+        "18.19"
+      ],
+      "hint": "*jñānaṁ jñeyaṁ parijñātā* / *jñānaṁ karma ca kartā ca*"
+    },
+    {
+      "id": "c149",
+      "refs": [
+        "18.20",
+        "18.21"
+      ],
+      "hint": "*taj jñānaṁ viddhi sāttvikam* / *taj jñānaṁ viddhi rājasam*"
+    },
+    {
+      "id": "c150",
+      "refs": [
+        "18.23",
+        "18.25"
+      ],
+      "hint": "*yat tat sāttvikam ucyate* / *yat tat tāmasam ucyate*"
+    },
+    {
+      "id": "c151",
+      "refs": [
+        "18.26",
+        "18.28"
+      ],
+      "hint": "*kartā sāttvika ucyate* / *kartā tāmasa ucyate*"
+    },
+    {
+      "id": "c152",
+      "refs": [
+        "18.30",
+        "18.31",
+        "18.32"
+      ],
+      "hint": "*buddhiḥ sā pārtha sāttvikī / rājasī / tāmasī*"
+    },
+    {
+      "id": "c153",
+      "refs": [
+        "18.33",
+        "18.34",
+        "18.35"
+      ],
+      "hint": "*dhṛtiḥ sā pārtha sāttvikī / rājasī / tāmasī matā*"
+    },
+    {
+      "id": "c154",
+      "refs": [
+        "18.37",
+        "18.38",
+        "18.39"
+      ],
+      "hint": "*tat sukhaṁ sāttvikam / rājasam / tāmasam*"
+    },
+    {
+      "id": "c155",
+      "refs": [
+        "18.42",
+        "18.43",
+        "18.44"
+      ],
+      "hint": "*karma svabhāvajam* (*brāhmaṇa / kṣātra / vaiśya-śūdra*)"
+    },
+    {
+      "id": "c156",
+      "refs": [
+        "18.62",
+        "18.73"
+      ],
+      "hint": "*tatprasādāt* / *tvatprasādāt*"
+    },
+    {
+      "id": "c157",
+      "refs": [
+        "18.76",
+        "18.77"
+      ],
+      "hint": "*saṁsmṛtya saṁsmṛtya*"
+    }
+  ],
+  "refToGroupId": {
+    "1.1": "c0",
+    "1.14": "c0",
+    "1.20": "c1",
+    "1.37": "c1",
+    "1.21": "c2",
+    "1.24": "c3",
+    "2.10": "c7",
+    "2.9": "c3",
+    "11.9": "c6",
+    "1.28": "c4",
+    "11.51": "c4",
+    "1.38": "c5",
+    "1.39": "c5",
+    "1.47": "c6",
+    "2.1": "c7",
+    "2.6": "c8",
+    "11.32": "c8",
+    "2.14": "c9",
+    "6.7": "c9",
+    "12.18": "c9",
+    "2.15": "c10",
+    "12.13": "c27",
+    "14.24": "c60",
+    "2.17": "c11",
+    "8.22": "c11",
+    "18.46": "c11",
+    "2.25": "c12",
+    "2.26": "c13",
+    "2.27": "c12",
+    "2.30": "c12",
+    "2.33": "c15",
+    "2.32": "c14",
+    "4.22": "c14",
+    "2.38": "c16",
+    "2.50": "c16",
+    "2.41": "c17",
+    "2.44": "c17",
+    "2.42": "c18",
+    "2.60": "c18",
+    "2.45": "c19",
+    "5.3": "c19",
+    "2.48": "c21",
+    "5.10": "c20",
+    "18.6": "c20",
+    "18.26": "c151",
+    "2.55": "c22",
+    "3.17": "c22",
+    "2.56": "c23",
+    "4.10": "c23",
+    "2.57": "c24",
+    "2.58": "c25",
+    "2.61": "c26",
+    "2.68": "c25",
+    "5.9": "c25",
+    "6.14": "c61",
+    "2.71": "c27",
+    "3.6": "c29",
+    "3.27": "c35",
+    "8.12": "c29",
+    "3.8": "c30",
+    "18.23": "c150",
+    "3.13": "c32",
+    "3.31": "c31",
+    "4.31": "c46",
+    "3.19": "c33",
+    "6.1": "c58",
+    "3.23": "c34",
+    "4.11": "c34",
+    "13.29": "c35",
+    "3.28": "c36",
+    "4.13": "c36",
+    "3.34": "c37",
+    "18.51": "c37",
+    "3.35": "c38",
+    "18.47": "c45",
+    "3.40": "c40",
+    "3.42": "c39",
+    "16.22": "c70",
+    "4.6": "c41",
+    "9.8": "c41",
+    "4.12": "c42",
+    "9.31": "c42",
+    "4.16": "c43",
+    "9.1": "c137",
+    "4.19": "c44",
+    "4.37": "c44",
+    "4.21": "c45",
+    "4.40": "c46",
+    "4.35": "c47",
+    "7.2": "c47",
+    "4.39": "c49",
+    "5.6": "c53",
+    "6.47": "c49",
+    "18.71": "c49",
+    "4.41": "c50",
+    "9.9": "c97",
+    "5.5": "c51",
+    "13.27": "c125",
+    "5.7": "c52",
+    "18.1": "c53",
+    "5.21": "c54",
+    "9.28": "c102",
+    "5.24": "c55",
+    "5.25": "c56",
+    "5.26": "c55",
+    "12.4": "c65",
+    "5.27": "c57",
+    "15.14": "c57",
+    "18.2": "c123",
+    "6.2": "c59",
+    "6.17": "c59",
+    "6.8": "c60",
+    "6.27": "c61",
+    "6.15": "c62",
+    "6.28": "c62",
+    "6.22": "c63",
+    "18.32": "c152",
+    "6.29": "c65",
+    "6.32": "c64",
+    "6.30": "c66",
+    "6.34": "c66",
+    "8.14": "c66",
+    "6.31": "c67",
+    "13.23": "c132",
+    "6.37": "c68",
+    "6.40": "c68",
+    "6.42": "c69",
+    "10.42": "c69",
+    "6.45": "c70",
+    "9.32": "c88",
+    "13.28": "c70",
+    "7.6": "c73",
+    "9.6": "c94",
+    "10.8": "c72",
+    "13.1": "c73",
+    "7.10": "c75",
+    "10.24": "c74",
+    "10.36": "c75",
+    "7.11": "c76",
+    "7.16": "c76",
+    "7.13": "c77",
+    "7.25": "c77",
+    "7.15": "c78",
+    "7.20": "c78",
+    "7.24": "c79",
+    "9.11": "c79",
+    "7.27": "c80",
+    "13.6": "c80",
+    "7.30": "c81",
+    "8.2": "c82",
+    "8.10": "c81",
+    "8.1": "c82",
+    "8.4": "c82",
+    "8.5": "c83",
+    "8.13": "c88",
+    "8.7": "c86",
+    "8.27": "c84",
+    "12.14": "c85",
+    "18.68": "c86",
+    "8.8": "c87",
+    "12.9": "c87",
+    "8.15": "c89",
+    "8.16": "c89",
+    "8.18": "c90",
+    "8.19": "c90",
+    "8.21": "c91",
+    "15.6": "c91",
+    "8.23": "c92",
+    "10.1": "c104",
+    "8.24": "c93",
+    "8.25": "c93",
+    "9.4": "c94",
+    "9.5": "c95",
+    "11.8": "c95",
+    "9.7": "c96",
+    "18.61": "c96",
+    "14.23": "c97",
+    "9.10": "c98",
+    "9.23": "c101",
+    "9.14": "c99",
+    "12.2": "c99",
+    "9.16": "c100",
+    "9.24": "c100",
+    "17.1": "c142",
+    "12.17": "c125",
+    "9.34": "c103",
+    "18.65": "c103",
+    "18.64": "c137",
+    "10.3": "c106",
+    "5.29": "c105",
+    "15.19": "c136",
+    "10.5": "c107",
+    "16.2": "c107",
+    "10.9": "c108",
+    "18.58": "c108",
+    "10.16": "c109",
+    "10.19": "c109",
+    "10.32": "c110",
+    "10.39": "c111",
+    "18.40": "c111",
+    "11.7": "c112",
+    "11.13": "c112",
+    "11.16": "c113",
+    "11.17": "c114",
+    "11.19": "c113",
+    "11.46": "c114",
+    "11.18": "c115",
+    "11.38": "c115",
+    "11.21": "c116",
+    "11.26": "c116",
+    "11.25": "c117",
+    "11.45": "c120",
+    "11.28": "c118",
+    "11.29": "c118",
+    "11.31": "c119",
+    "11.40": "c119",
+    "11.49": "c120",
+    "11.52": "c121",
+    "11.53": "c121",
+    "12.6": "c122",
+    "18.57": "c122",
+    "12.11": "c123",
+    "12.16": "c124",
+    "14.25": "c124",
+    "18.54": "c125",
+    "13.0": "c127",
+    "13.19": "c126",
+    "13.17": "c127",
+    "18.18": "c148",
+    "13.2": "c128",
+    "13.34": "c128",
+    "13.8": "c129",
+    "14.20": "c129",
+    "13.16": "c130",
+    "18.20": "c149",
+    "13.20": "c131",
+    "13.21": "c131",
+    "2.19": "c132",
+    "13.32": "c133",
+    "13.33": "c133",
+    "14.12": "c134",
+    "14.13": "c134",
+    "14.26": "c135",
+    "18.53": "c141",
+    "18.62": "c156",
+    "15.20": "c137",
+    "18.75": "c137",
+    "16.3": "c138",
+    "16.5": "c138",
+    "16.7": "c139",
+    "18.30": "c152",
+    "16.10": "c140",
+    "16.17": "c140",
+    "16.18": "c141",
+    "16.23": "c142",
+    "17.17": "c143",
+    "17.28": "c143",
+    "17.19": "c144",
+    "17.22": "c144",
+    "18.22": "c144",
+    "18.39": "c154",
+    "17.24": "c145",
+    "17.25": "c145",
+    "17.26": "c146",
+    "17.27": "c146",
+    "18.3": "c147",
+    "18.5": "c147",
+    "18.19": "c148",
+    "18.21": "c149",
+    "18.25": "c150",
+    "18.28": "c151",
+    "18.31": "c152",
+    "18.33": "c153",
+    "18.34": "c153",
+    "18.35": "c153",
+    "18.37": "c154",
+    "18.38": "c154",
+    "18.42": "c155",
+    "18.43": "c155",
+    "18.44": "c155",
+    "18.73": "c156",
+    "18.76": "c157",
+    "18.77": "c157"
+  }
+}
