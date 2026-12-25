@@ -29,6 +29,11 @@ Thumbs.db
 # Logs
 *.log
 
+# Confusion list — backend gita_data only (never static web / repo data bundle)
+data/confusion-groups.json
+frontend/public/data/confusion-groups.json
+frontend/public/data/bg-confusing-shlokas-list.md
+
 # Local PDF extraction experiments
 data/_bg_*
 data/_sample_*.png

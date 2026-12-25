@@ -6,8 +6,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/check-public-data.mjs && tsc -b && vite build",
     "check:prod-env": "node --test scripts/check-prod-env.test.mjs",
+    "check:public-data": "node --test scripts/check-public-data.test.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

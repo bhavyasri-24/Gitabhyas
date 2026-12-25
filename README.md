@@ -197,6 +197,7 @@ data/         # verse.json + source PDFs (never public confusion.json)
 ## Rules
 
 - Never commit `.env` (use `.env.example` as template).
-- Never put the hard-śloka list in `frontend/public/` (no `confusion.json`).
-- Gita text: `data/verse.json` → `frontend/public/data/verse.json`.
+- Never put the hard-śloka list in `frontend/public/` (no `confusion.json` / `confusion-groups.json`).
+- Confusion groups: `backend/gita_data/confusion-groups.json` only — build via `python scripts/build_confusion_groups.py`.
+- Gita text: `data/verse.json` → `frontend/public/data/verse.json` (verse corpus only).
 - Payment upgrades: **webhook + reconcile only** — not browser return URL alone.

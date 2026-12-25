@@ -39,11 +39,18 @@ def ref_to_verse() -> dict[str, VerseRef]:
     return {_normalize_ref_key(v.chapter, v.verse): v for v in load_corpus()}
 
 
+@lru_cache(maxsize=1)
+def order_to_verse() -> dict[int, VerseRef]:
+    return {v.verse_order: v for v in load_corpus()}
+
+
+@lru_cache(maxsize=1)
+def order_to_index() -> dict[int, int]:
+    return {v.verse_order: i for i, v in enumerate(load_corpus())}
+
+
 def verse_by_order(verse_order: int) -> VerseRef | None:
-    for v in load_corpus():
-        if v.verse_order == verse_order:
-            return v
-    return None
+    return order_to_verse().get(verse_order)
 
 
 def show_window_verse_orders(
@@ -53,7 +60,7 @@ def show_window_verse_orders(
     limit: int = 5,
 ) -> list[int]:
     corpus = load_corpus()
-    start_idx = next((i for i, v in enumerate(corpus) if v.verse_order == anchor_verse_order), -1)
+    start_idx = order_to_index().get(anchor_verse_order, -1)
     if start_idx < 0:
         return []
 

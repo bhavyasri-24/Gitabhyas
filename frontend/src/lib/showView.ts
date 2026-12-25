@@ -1,10 +1,16 @@
-import type { ConfusionShowResponse } from '../api/confusion'
+import type { ConfusionGroupBlock, ConfusionShowResponse } from '../api/confusion'
 import type { ParsedVerse } from './types'
 import { SHOW_WINDOW, showWindow } from './verseOrder'
 
+export type ConfusionGroupView = {
+  groupId: string
+  verses: ParsedVerse[]
+  inWindowOrders: number[]
+}
+
 export type ShowView = {
   window: ParsedVerse[]
-  confusionGroup: ParsedVerse[]
+  confusionGroups: ConfusionGroupView[]
   showConfusionPanel: boolean
   confusionInWindowOrders: number[]
 }
@@ -23,6 +29,31 @@ function pickVerses(corpus: ParsedVerse[], orders: number[]): ParsedVerse[] {
   return out
 }
 
+function mapConfusionGroups(
+  corpus: ParsedVerse[],
+  blocks: ConfusionGroupBlock[] | undefined,
+  payload: ConfusionShowResponse,
+): ConfusionGroupView[] {
+  const raw =
+    blocks && blocks.length > 0
+      ? blocks
+      : payload.show_confusion_panel && payload.confusion_group_verse_orders.length > 0
+        ? [
+            {
+              group_id: 'anchor',
+              verse_orders: payload.confusion_group_verse_orders,
+              in_window_orders: payload.confusion_in_window_orders,
+            },
+          ]
+        : []
+
+  return raw.map((block) => ({
+    groupId: block.group_id,
+    verses: pickVerses(corpus, block.verse_orders),
+    inWindowOrders: block.in_window_orders,
+  })).filter((g) => g.verses.length >= 2)
+}
+
 /** Plain 5-śloka window when confusion API is unavailable or locked. */
 export function buildLocalShowView(
   corpus: ParsedVerse[],
@@ -31,7 +62,7 @@ export function buildLocalShowView(
 ): ShowView {
   return {
     window: showWindow(corpus, anchor.verseOrder, maxChapter, SHOW_WINDOW),
-    confusionGroup: [],
+    confusionGroups: [],
     showConfusionPanel: false,
     confusionInWindowOrders: [],
   }
@@ -41,10 +72,30 @@ export function buildShowViewFromApi(
   corpus: ParsedVerse[],
   payload: ConfusionShowResponse,
 ): ShowView {
+  const confusionGroups = mapConfusionGroups(corpus, payload.confusion_groups, payload)
   return {
     window: pickVerses(corpus, payload.window_verse_orders),
-    confusionGroup: pickVerses(corpus, payload.confusion_group_verse_orders),
-    showConfusionPanel: payload.show_confusion_panel,
+    confusionGroups,
+    showConfusionPanel: confusionGroups.length > 0,
     confusionInWindowOrders: payload.confusion_in_window_orders,
   }
+}
+
+/** Bold first in confusion block: practice if in group, else member in the 5-śloka window. */
+export function anchorOrderForConfusionGroup(
+  group: ConfusionGroupView,
+  practiceVerseOrder: number | undefined,
+): number {
+  const inWindowSet = new Set(group.inWindowOrders)
+  if (
+    practiceVerseOrder != null &&
+    group.verses.some((v) => v.verseOrder === practiceVerseOrder)
+  ) {
+    return practiceVerseOrder
+  }
+  const inBar = group.verses
+    .filter((v) => inWindowSet.has(v.verseOrder))
+    .sort((a, b) => a.verseOrder - b.verseOrder)
+  if (inBar.length > 0) return inBar[0]!.verseOrder
+  return group.verses[0]!.verseOrder
 }

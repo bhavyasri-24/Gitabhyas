@@ -1,25 +1,44 @@
 import { BookPanel } from './BookPanel'
 import type { ParsedVerse } from '../lib/types'
+import { verseRef } from '../lib/verseRef'
 
 type Props = {
   verses: ParsedVerse[]
-  anchorOrder: number
+  /** Bold first — usually the group member in the 5-śloka Show bar. */
+  focusOrder: number
 }
 
-export function ConfusionGroupPanel({ verses, anchorOrder }: Props) {
-  if (verses.length === 0) return null
+function orderedForDisplay(
+  verses: ParsedVerse[],
+  focusOrder: number,
+): ParsedVerse[] {
+  const focus = verses.find((v) => v.verseOrder === focusOrder)
+  if (!focus) {
+    return [...verses].sort((a, b) => a.verseOrder - b.verseOrder)
+  }
+  const rest = verses
+    .filter((v) => v.verseOrder !== focusOrder)
+    .sort((a, b) => a.verseOrder - b.verseOrder)
+  return [focus, ...rest]
+}
+
+export function ConfusionGroupPanel({ verses, focusOrder }: Props) {
+  if (verses.length < 2) return null
+
+  const ordered = orderedForDisplay(verses, focusOrder)
+  const focus = ordered[0]!
 
   return (
-    <section className="confusion-panel" aria-label="Similar-sounding ślokas in this group">
-      <p className="confusion-panel-title">Similar-sounding ślokas</p>
-      <p className="confusion-panel-hint">
-        Compare these together — they are often confused in recitation.
-      </p>
+    <section
+      className="confusion-panel"
+      aria-label={`Confusion group ${verseRef(focus.chapter, focus.verse)}`}
+    >
       <BookPanel
-        verses={verses}
+        verses={ordered}
         showVerseNumbers
         bookClassName="book--confusion-group"
-        anchorVerseOrder={anchorOrder}
+        anchorVerseOrder={focus.verseOrder}
+        confusionHighlightOrders={ordered.map((v) => v.verseOrder)}
       />
     </section>
   )

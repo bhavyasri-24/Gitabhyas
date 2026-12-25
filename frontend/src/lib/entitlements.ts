@@ -14,6 +14,8 @@ const KNOWN_FEATURES: ReadonlySet<GitaFeature> = new Set([
 ])
 
 export type Entitlements = {
+  planId: string
+  planName: string
   maxChapter: number
   features: ReadonlySet<GitaFeature>
   trial: {
@@ -27,6 +29,8 @@ export type Entitlements = {
 
 /** Local / no-API mode (`VITE_API_URL` unset or `VITE_SKIP_AUTH`). */
 export const FREE_ENTITLEMENTS: Entitlements = {
+  planId: 'FREE',
+  planName: 'Free',
   maxChapter: 5,
   features: new Set(),
   trial: {
@@ -46,6 +50,8 @@ export function entitlementsFromMe(me: MeResponse): Entitlements {
     }
   }
   return {
+    planId: me.plan.id,
+    planName: me.plan.name,
     maxChapter: me.max_chapter,
     features,
     trial: {
