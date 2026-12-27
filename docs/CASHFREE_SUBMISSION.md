@@ -26,7 +26,7 @@ Optional but helpful in the notes field:
 | **About us** | Home → About (`/#about`) | ✓ |
 | **Product / service** | Home + Pricing | ✓ |
 | **Pricing** | `/plans` (cards + compare table) | ✓ |
-| **Contact us** | `/contact` — email (and **phone** — add in `siteBusiness.ts`) | ⚠ add phone |
+| **Contact us** | `/contact` — email (phone optional; Cashfree may ask later) | ✓ email |
 | **Terms** | `/terms` | ✓ |
 | **Privacy** | `/privacy` | ✓ |
 | **Refund / cancellation** | `/terms#refunds` | ✓ |
@@ -40,10 +40,10 @@ Before submit: open all URLs in **incognito** and confirm they load.
 > Gitabhyas is a subscription web application for Bhagavad Gita recitation practice (digital service, India).  
 > **Pricing (INR/month):** Free ₹0 (ch. 1–5); Plus ₹20; Pro ₹50; Premium ₹80.  
 > **URLs:** https://YOUR-DOMAIN/ and https://YOUR-DOMAIN/plans  
-> **Contact:** gitabhyas@gmail.com [, your business phone]  
+> **Contact:** gitabhyas@gmail.com (email support; no phone line on website at this time)  
 > OTP login is only for using the app and checkout; marketing and pricing pages are public.
 
-Replace `YOUR-DOMAIN` and add phone when you set `PUBLIC_BUSINESS.phone` in `frontend/src/features/public/siteBusiness.ts`.
+Replace `YOUR-DOMAIN`. If Cashfree insists on a phone number, set `PUBLIC_BUSINESS.phone` in `siteBusiness.ts` and redeploy.
 
 ## 4. Documents (typical — varies by entity type)
 
@@ -68,11 +68,10 @@ Upload what matches your structure in the Cashfree dashboard:
 
 ## 6. After you deploy this repo
 
-1. Set `PUBLIC_BUSINESS.phone` to your **business mobile** (Cashfree wants email **and** phone on Contact).
-2. Redeploy frontend.
-3. Run checklist in `docs/PAYMENT_PROVIDER_WEBSITE.md`.
-4. Submit URLs + notes above; attach documents in dashboard.
-5. Expect ~**24 working hours** review after complete submission.
+1. Redeploy frontend so `/contact` shows email + support hours.
+2. Run checklist in `docs/PAYMENT_PROVIDER_WEBSITE.md`.
+3. Submit URLs + notes above; attach documents in dashboard.
+4. Expect ~**24 working hours** review after complete submission.
 
 ## 7. If rejected again
 

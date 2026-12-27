@@ -2,7 +2,7 @@
 export const PUBLIC_BUSINESS = {
   name: 'Gitabhyas',
   email: 'gitabhyas@gmail.com',
-  /** Cashfree expects a phone on Contact — set your business mobile (E.164 or +91…). */
+  /** Optional. Leave empty for email-only support; add +91… before Cashfree if they require phone on site. */
   phone: '' as string,
   country: 'India',
   currency: 'INR',
