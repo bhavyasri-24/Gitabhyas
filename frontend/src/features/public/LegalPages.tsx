@@ -4,9 +4,19 @@ import './PublicPages.css'
 
 const SUPPORT_EMAIL = 'gitabhyas@gmail.com'
 
-function LegalShell({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
+function LegalShell({
+  title,
+  updated,
+  active,
+  children,
+}: {
+  title: string
+  updated: string
+  active: 'terms' | 'privacy'
+  children: ReactNode
+}) {
   return (
-    <PublicChrome>
+    <PublicChrome active={active}>
       <article className="legal">
         <p className="legal-back">
           <a href="/" onClick={onNav('/')}>
@@ -23,7 +33,7 @@ function LegalShell({ title, updated, children }: { title: string; updated: stri
 
 export function PrivacyPage() {
   return (
-    <LegalShell title="Privacy policy" updated="24 December 2026">
+    <LegalShell title="Privacy policy" updated="24 December 2026" active="privacy">
       <p>
         Gitabhyas (&ldquo;we&rdquo;) runs a Bhagavad Gita recitation-practice website and app. This
         policy describes the personal information we collect, how we use it, and how you can contact
@@ -121,7 +131,7 @@ export function PrivacyPage() {
 
 export function TermsPage() {
   return (
-    <LegalShell title="Terms of use" updated="24 December 2026">
+    <LegalShell title="Terms of use" updated="24 December 2026" active="terms">
       <p>
         By using Gitabhyas you agree to these terms. If you do not agree, please do not create an
         account or pay for a plan. Our{' '}

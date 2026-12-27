@@ -7,6 +7,8 @@ import { AuthFlow } from './features/auth/AuthFlow'
 import { AuthProvider, useAuth } from './features/auth/AuthContext'
 import { LoadingScreen } from './components/LoadingScreen'
 import { PublicHome } from './features/public/PublicHome'
+import { PublicContactPage } from './features/public/PublicContactPage'
+import { PublicPlansPage } from './features/public/PublicPlansPage'
 import { PrivacyPage, TermsPage } from './features/public/LegalPages'
 import { navigate } from './lib/navigate'
 import './App.css'
@@ -33,6 +35,10 @@ function AppGate() {
   const path = useAppPathname()
   const isBillingReturn = path === '/billing/return' || path.startsWith('/billing/return')
 
+  if (path === '/pricing') {
+    return <Redirect to="/plans" />
+  }
+
   if (path === '/privacy') {
     return <PrivacyPage />
   }
@@ -48,6 +54,17 @@ function AppGate() {
     return <PublicHome />
   }
 
+  if (path === '/contact') {
+    return <PublicContactPage />
+  }
+
+  if (path === '/plans') {
+    if (authRequired && accessToken && isReady) {
+      return <PlansPage />
+    }
+    return <PublicPlansPage />
+  }
+
   if (path === '/login') {
     if (authRequired && !isReady) {
       return <LoadingScreen />
@@ -58,6 +75,7 @@ function AppGate() {
     if (authRequired && !accessToken) {
       return <AuthFlow key={authFlowEpoch} />
     }
+    return <Redirect to="/" />
   }
 
   if (path === '/practice') {
@@ -70,18 +88,13 @@ function AppGate() {
     return <Drill />
   }
 
-  if (authRequired && !accessToken) {
-    return <PublicHome />
-  }
-
-  if (authRequired && !isReady) {
-    return <LoadingScreen />
-  }
-
-  if (path === '/plans') {
-    return <PlansPage />
-  }
   if (path === '/profile') {
+    if (authRequired && !isReady) {
+      return <LoadingScreen />
+    }
+    if (authRequired && !accessToken) {
+      return <Redirect to="/login" />
+    }
     return <ProfilePage />
   }
 
@@ -89,7 +102,7 @@ function AppGate() {
     return <Drill />
   }
 
-  return <Drill />
+  return <PublicHome />
 }
 
 function App() {
