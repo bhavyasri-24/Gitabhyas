@@ -77,9 +77,25 @@
   }
 }
 
-.store-head-nav a {
+.store-nav-link {
   color: var(--ink);
   text-decoration: none;
+}
+
+.store-nav-link:hover {
+  text-decoration: underline;
+}
+
+.store-nav-link--active {
+  font-weight: 700;
+  color: var(--olive-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.store-head-nav a {
+  color: inherit;
+  text-decoration: inherit;
 }
 
 .store-head-nav a:hover {
@@ -215,6 +231,10 @@
   padding-top: 0;
 }
 
+.store-section--lead {
+  padding-top: 0;
+}
+
 .store-section h2 {
   margin: 0 0 0.35rem;
   font-size: 1.25rem;
@@ -290,9 +310,228 @@
   gap: 0.4rem;
 }
 
-.store-plan h3 {
+.store-plan h3,
+.store-plan-name {
   margin: 0;
   font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.store-page-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.55rem;
+  line-height: 1.25;
+}
+
+.store-business-overview {
+  padding: 0 0 var(--store-section-y);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.5rem;
+}
+
+.store-business-dl {
+  margin: 0.75rem 0 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.store-business-dl div {
+  margin: 0;
+}
+
+.store-business-dl dt {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--olive-deep);
+}
+
+.store-business-dl dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.store-business-dl a {
+  color: var(--olive-deep);
+}
+
+.store-pricing-note {
+  margin: 0 0 1rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.store-pricing-note a {
+  color: var(--olive-deep);
+}
+
+.store-table-period {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.store-pricing-hero {
+  padding: 0 0 0.5rem;
+  max-width: 40rem;
+}
+
+.store-plans--pricing-page {
+  margin-top: 0.25rem;
+}
+
+.store-plan {
+  position: relative;
+}
+
+.store-plan--featured {
+  border-color: var(--olive-deep);
+  box-shadow: 0 8px 28px rgba(42, 48, 24, 0.12);
+}
+
+.store-plan-ribbon {
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.store-plan-period {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.store-plan-features {
+  margin: 0 0 0.4rem;
+  padding: 0 0 0 1.1rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  flex: 1;
+}
+
+.store-btn-primary--featured {
+  background: var(--olive-deep);
+}
+
+.store-table--compare th,
+.store-table--compare td {
+  text-align: center;
+}
+
+.store-table--compare th:first-child,
+.store-table--compare td:first-child,
+.store-table--compare th[scope='row'] {
+  text-align: left;
+}
+
+.store-table-col-price {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.store-table-check {
+  font-weight: 700;
+  color: var(--olive-deep);
+}
+
+.store-table-wrap--compare {
+  margin-top: 1.25rem;
+}
+
+.store-pricing-faq {
+  padding-bottom: 1.5rem;
+}
+
+.store-contact-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.store-contact-list a {
+  color: var(--olive-deep);
+  font-weight: 600;
+}
+
+.store-contact-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}
+
+.store-contact-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+}
+
+.store-contact-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.store-contact-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.store-contact-card a {
+  color: var(--olive-deep);
+  font-weight: 600;
+}
+
+.store-contact-meta {
+  margin-top: 0.35rem !important;
+  font-size: 0.82rem !important;
+  color: var(--muted) !important;
+}
+
+.store-how--contact {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.store-contact-links {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.store-contact-links a {
+  color: var(--olive-deep);
+  font-weight: 600;
+}
+
+.store-contact-about {
+  padding-bottom: 2rem;
+}
+
+@media (max-width: 640px) {
+  .store-how--contact {
+    grid-template-columns: 1fr;
+  }
 }
 
 .store-plan-badge {
