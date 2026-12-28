@@ -602,6 +602,7 @@ export function Drill() {
       {upgradeReason ? (
         <UpgradeSheet
           reason={upgradeReason}
+          entitlements={effectiveEntitlements}
           onClose={() => setUpgradeReason(null)}
           trialEligible={me?.trial.eligible ?? false}
           onStartTrial={authApi && accessToken ? handleStartTrial : undefined}

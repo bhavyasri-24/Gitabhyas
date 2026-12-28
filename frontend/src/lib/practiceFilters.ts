@@ -1,5 +1,6 @@
 import type { Entitlements } from './entitlements'
 import { hasFeature } from './entitlements'
+import { PLAN_FOR_FEATURE } from './filterPlanUi'
 import { UVACHA_SPEAKER_OPTIONS } from './uvachaSpeaker'
 import type { ParsedVerse, PracticeFilters, UvachaSpeaker } from './types'
 import type { PadaSlot } from './practiceDeck'
@@ -212,40 +213,75 @@ export type UpgradeReason =
   | 'confusion'
   | 'plans'
 
-export function upgradeCopy(reason: UpgradeReason): {
+const UPGRADE_PLAN_BY_REASON: Partial<Record<UpgradeReason, keyof typeof PLAN_FOR_FEATURE>> = {
+  chapter: 'chapters',
+  uvacha: 'uvacha',
+  confusion: 'confusion',
+  numbering: 'numbering',
+}
+
+export function upgradeCopy(
+  reason: UpgradeReason,
+  ent?: Entitlements,
+): {
   title: string
   body: string
   cta: string
 } {
+  const featureKey = UPGRADE_PLAN_BY_REASON[reason]
+  const requiredPlan = featureKey ? PLAN_FOR_FEATURE[featureKey] : null
+  const planLabel = ent?.planName?.trim() || ent?.planId || 'Free'
+
   switch (reason) {
     case 'chapter':
       return {
         title: 'Chapters 6–18',
-        body: 'Free practice covers chapters 1–5. Unlock the full Gita with Plus (₹20/mo) or higher.',
-        cta: 'View plans',
+        body:
+          ent?.planId && ent.planId !== 'FREE'
+            ? `You're on ${planLabel}. All 18 chapters are on Plus (₹20/mo) or higher.`
+            : 'Free practice covers chapters 1–5. Unlock the full Gita with Plus (₹20/mo) or higher.',
+        cta: requiredPlan ? `View ${requiredPlan} plans` : 'View plans',
       }
     case 'uvacha':
       return {
         title: 'Practice by speaker',
-        body: 'Filter by Dhritarashtra, Sanjaya, Arjuna, or Bhagavan. Included in Pro (₹50/mo).',
-        cta: 'View plans',
+        body:
+          ent?.planId === 'PLUS'
+            ? `You're on Plus. Speaker filters are on Pro (₹50/mo).`
+            : ent?.planId && ent.planId !== 'FREE'
+              ? `You're on ${planLabel}. Speaker filters need Pro (₹50/mo) or higher.`
+              : 'Filter by Dhritarashtra, Sanjaya, Arjuna, or Bhagavan. Included in Pro (₹50/mo).',
+        cta: requiredPlan ? `Upgrade to ${requiredPlan}` : 'View plans',
       }
     case 'numbering':
       return {
         title: 'Ask by śloka number',
-        body: 'Get hints as chapter.verse numbers (exam style). Included in Premium (₹80/mo).',
-        cta: 'View plans',
+        body:
+          ent?.planId === 'PRO'
+            ? `You're on Pro. Exam-style numbering is on Premium (₹80/mo).`
+            : ent?.planId && ent.planId !== 'FREE' && ent.planId !== 'PREMIUM'
+              ? `You're on ${planLabel}. Numbering is on Premium (₹80/mo).`
+              : 'Get hints as chapter.verse numbers (exam style). Included in Premium (₹80/mo).',
+        cta: requiredPlan ? `Upgrade to ${requiredPlan}` : 'View plans',
       }
     case 'confusion':
       return {
         title: 'Confusion ślokas',
-        body: 'Similar-sounding groups in Show. Included in Pro (₹50/mo) and above.',
-        cta: 'View plans',
+        body:
+          ent?.planId === 'PLUS'
+            ? `You're on Plus. Confusion ślokas are on Pro (₹50/mo) or higher.`
+            : ent?.planId && ent.planId !== 'FREE'
+              ? `You're on ${planLabel}. This filter needs Pro (₹50/mo) or higher.`
+              : 'Similar-sounding groups in Show. Included in Pro (₹50/mo) and above.',
+        cta: requiredPlan ? `Upgrade to ${requiredPlan}` : 'View plans',
       }
     default:
       return {
         title: 'Upgrade practice',
-        body: 'Plus, Pro, and Premium — chapters, speakers, hard ślokas, and exam numbering.',
+        body:
+          ent?.planId && ent.planId !== 'FREE'
+            ? `You're on ${planLabel}. Move up for more chapters, speakers, śloka modes, and numbering.`
+            : 'Plus, Pro, and Premium — chapters, speakers, hard ślokas, and exam numbering.',
         cta: 'View plans',
       }
   }
