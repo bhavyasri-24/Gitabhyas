@@ -14,7 +14,7 @@ Step-by-step for **API + static web**, aligned with `DEPLOY_CI.md`. Use this bef
 | **Docker (API)** | `backend/Dockerfile` — optional; Render can also use native Python (below) |
 | **Web** | No Docker required — **Static Site** + `npm run build` → `dist/` |
 | **Secrets** | Never commit `.env`; use Render dashboard only |
-| **Billing V1** | `CASHFREE_ENABLED=false` — API **refuses** `APP_ENV=production` if billing is on |
+| **Billing** | Optional: `CASHFREE_ENABLED=true` only with **live** keys + https return/webhook URLs (see §4) |
 | **Confusion** | Not shipped (`HARD_SLOKAS_UPCOMING`) — OK for first deploy |
 
 **Local verify before push:**
@@ -39,12 +39,13 @@ Already in code (keep these in production env):
 | **Entitlements** | Practice uses **free gates** until `GET /api/me` succeeds (no cached paid UI) |
 | **Cookies** | `SameSite=None; Secure` when `AUTH_COOKIE_SECURE=true` (cross-origin web ↔ API) |
 | **CORS** | `allow_credentials=True` — set `CORS_ORIGINS` to **exact** web URL |
+| **HTTP security headers** | **API:** `SecurityHeadersMiddleware` on every route (`nosniff`, `DENY` frame, API CSP, `no-store`, HSTS when `APP_ENV=production`). **Web:** `frontend/public/_headers` copied into `dist/` — configure the same headers on Render **Static Site** if your host does not read `_headers` (Render dashboard → HTTP response headers). |
 
 **You must still:**
 
 - Generate strong `JWT_SECRET` and `OTP_HMAC_PEPPER` (`openssl rand -hex 32`).
 - Restrict Supabase/Redis credentials to production only.
-- Keep `CASHFREE_ENABLED=false` until you intentionally enable billing.
+- Enable Cashfree only after live KYC; production boot validates keys and URLs when `CASHFREE_ENABLED=true`.
 - **XSS** is the main token risk — don’t inject untrusted HTML; use HTTPS only.
 
 **Not server-enforced (known v1 limit):** chapter/mode practice uses local `verse.json` + client entitlements. Paid features are enforced on **API** (checkout, trial, profile), not per-śloka fetch.
@@ -88,7 +89,12 @@ Copy names from `backend/.env.production.example`.
 | `OTP_HMAC_PEPPER` | yes | ≥32 chars, not placeholder |
 | `CORS_ORIGINS` | yes | `https://<your-web>.onrender.com` |
 | `AUTH_COOKIE_SECURE` | yes | `true` |
-| `CASHFREE_ENABLED` | yes | `false` for V1 |
+| `CASHFREE_ENABLED` | yes | `false` until live billing; `true` when ready |
+| `CASHFREE_CLIENT_ID` | if billing on | Live app id (not `TEST…`) |
+| `CASHFREE_CLIENT_SECRET` | if billing on | Live secret (not `cfsk_ma_test…`) |
+| `CASHFREE_ENV` | if billing on | `production` |
+| `CASHFREE_RETURN_URL` | if billing on | `https://<web>/billing/return` |
+| `CASHFREE_NOTIFY_URL` | if billing on | `https://<api>/api/billing/webhook/cashfree` |
 | `TRIAL_DAYS` | yes | `3` |
 | `TRIAL_DURATION_MINUTES` | yes | `0` in production |
 | `LIVE_OTP` | yes | `true` for real SMS |

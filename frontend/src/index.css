@@ -70,3 +70,41 @@ button:focus-visible {
   outline: 2px solid var(--olive);
   outline-offset: 2px;
 }
+
+/* Vertical scroll: hide scrollbar; content still scrolls (touch / wheel) */
+.app-scroll-y {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.app-scroll-y::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* If a bar still appears, use thin gold (add .app-scroll-y--thin-bar on the node) */
+.app-scroll-y--thin-bar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+
+.app-scroll-y--thin-bar::-webkit-scrollbar {
+  display: block;
+  width: 4px;
+  height: 4px;
+}
+
+.app-scroll-y--thin-bar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-scroll-y--thin-bar::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 999px;
+}
+
+.app-scroll-y--thin-bar::-webkit-scrollbar-corner {
+  background: transparent;
+}

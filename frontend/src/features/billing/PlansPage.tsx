@@ -59,7 +59,7 @@ export function PlansPage() {
         </div>
       ) : null}
       <ScreenHeader title="Plans" />
-      <div className="drill-scroll">
+      <div className="drill-scroll app-scroll-y">
         {PLANS.map((p) => (
           <article key={p.id} className="hint-card" style={{ marginBottom: '1rem' }}>
             <h2 className="hint-kicker">{p.name}</h2>

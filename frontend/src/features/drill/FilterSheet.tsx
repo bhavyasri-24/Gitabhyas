@@ -176,7 +176,7 @@ export function FilterSheet({
           </button>
         </header>
 
-        <div className="sheet-scroll">
+        <div className="sheet-scroll app-scroll-y">
           <p className="filter-included-banner">{filterIncludedBanner(entitlements)}</p>
 
           <section className="filter-section filter-section--primary">

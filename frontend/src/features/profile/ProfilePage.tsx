@@ -8,6 +8,10 @@ import { useMe } from '../../hooks/useMe'
 import { LoadingScreen } from '../../components/LoadingScreen'
 import '../../components/LoadingScreen.css'
 import { ScreenHeader } from '../../components/ScreenHeader'
+import { navigate } from '../../lib/navigate'
+import { PlanStatusTag } from './PlanStatusTag'
+import { ProfileMetaRow } from './ProfileMetaRow'
+import { planExpiresOn, planTagTone } from './profilePlanStatus'
 import '../auth/Auth.css'
 import '../drill/Drill.css'
 
@@ -38,6 +42,8 @@ export function ProfilePage() {
     if (!me || editing) return
     fillFromMe(me.profile, me.display_locale)
   }, [me, editing])
+
+  const expiresLabel = me ? planExpiresOn(me) : null
 
   const onSubmit = async (ev: FormEvent) => {
     ev.preventDefault()
@@ -71,7 +77,7 @@ export function ProfilePage() {
   return (
     <div className="drill-shell">
       <ScreenHeader brand />
-      <div className="drill-scroll">
+      <div className="drill-scroll app-scroll-y">
         {!authApi ? (
           <p className="drill-muted">Sign-in is disabled in this build.</p>
         ) : !me && loading ? (
@@ -84,18 +90,22 @@ export function ProfilePage() {
             </button>
           </>
         ) : me ? (
-          <form className="auth-form profile-form profile-form--loadable" onSubmit={(ev) => void onSubmit(ev)}>
+          <form
+            className="auth-form profile-form profile-form--spaced profile-form--loadable"
+            onSubmit={(ev) => void onSubmit(ev)}
+          >
             {busy ? (
               <div className="loading-overlay" aria-hidden>
                 <LoadingScreen embedded message="Saving profile…" />
               </div>
             ) : null}
-            <p className="auth-subtitle" style={{ margin: 0 }}>
-              Phone <strong className="auth-phone">{me.phone}</strong>
-            </p>
-            <p className="auth-subtitle" style={{ margin: 0 }}>
-              Plan: {me.plan.name}
-            </p>
+            <div className="profile-meta-block profile-meta-block--top">
+              <ProfileMetaRow
+                label="Phone"
+                value={me.phone}
+                trailing={<PlanStatusTag tone={planTagTone(me.plan.id)} name={me.plan.name} />}
+              />
+            </div>
             <label className="auth-label">
               Name
               <input
@@ -193,6 +203,18 @@ export function ProfilePage() {
                 Edit
               </button>
             )}
+            <div className="profile-plan-section">
+              <p className="profile-plan-expires">
+                Plan expires on {expiresLabel ?? '—'}
+              </p>
+              <button
+                type="button"
+                className="profile-update-plan"
+                onClick={() => navigate('/plans')}
+              >
+                Update plan
+              </button>
+            </div>
             <div className="profile-footer">
               <button
                 type="button"

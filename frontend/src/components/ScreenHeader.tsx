@@ -12,7 +12,14 @@ type Props = {
   backLabel?: string
 }
 
-export function ScreenHeader({ title, brand = false, backHref = '/', backLabel = 'Go back' }: Props) {
+const APP_BACK_HREF = '/practice'
+
+export function ScreenHeader({
+  title,
+  brand = false,
+  backHref = APP_BACK_HREF,
+  backLabel = 'Back to practice',
+}: Props) {
   return (
     <header className="app-bar app-bar--nav">
       <a

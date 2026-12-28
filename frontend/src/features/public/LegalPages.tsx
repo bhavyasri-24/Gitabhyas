@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react'
+import { isAuthEnabled } from '../../api/config'
+import { useAuth } from '../auth/AuthContext'
+import { navigate } from '../../lib/navigate'
 import { PublicChrome, onNav } from './PublicChrome'
 import './PublicPages.css'
 
@@ -15,12 +18,23 @@ function LegalShell({
   active: 'terms' | 'privacy'
   children: ReactNode
 }) {
+  const { accessToken } = useAuth()
+  const backToPractice = isAuthEnabled() && Boolean(accessToken)
+  const backHref = backToPractice ? '/practice' : '/'
+  const backLabel = backToPractice ? '← Practice' : '← Home'
+
   return (
     <PublicChrome active={active}>
       <article className="legal">
         <p className="legal-back">
-          <a href="/" onClick={onNav('/')}>
-            ← Home
+          <a
+            href={backHref}
+            onClick={(ev) => {
+              ev.preventDefault()
+              navigate(backHref)
+            }}
+          >
+            {backLabel}
           </a>
         </p>
         <h1>{title}</h1>

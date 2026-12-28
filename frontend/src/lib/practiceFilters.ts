@@ -58,6 +58,27 @@ export function clampChaptersForEntitlements(
   return allowed.length ? allowed.sort((a, b) => a - b) : [...FREE_CHAPTER_NUMBERS]
 }
 
+/** Apply plan limits to stored/user filters before building the deck. */
+export function clampPracticeFilters(
+  filters: PracticeFilters,
+  ent: Entitlements,
+): PracticeFilters {
+  const chapters = clampChaptersForEntitlements(filters.chapters, ent)
+  let uvachas = filters.uvachas
+  if (uvachas.length > 0 && !hasFeature(ent, 'UVACHA')) {
+    uvachas = []
+  }
+  let askByNumber = filters.askByNumber
+  if (askByNumber && !hasFeature(ent, 'NUMBERING')) {
+    askByNumber = false
+  }
+  let confusionOnly = filters.confusionOnly
+  if (confusionOnly && !hasFeature(ent, 'CONFUSION')) {
+    confusionOnly = false
+  }
+  return { ...filters, chapters, uvachas, askByNumber, confusionOnly }
+}
+
 export function applyPracticeFilters(
   verses: ParsedVerse[],
   filters: PracticeFilters,
@@ -111,7 +132,10 @@ export function effectivePadaSlots(padas: PadaSlot[]): PadaSlot[] {
   return out.length ? out : ['pada1']
 }
 
-export function formatChapterSummary(chapters: number[], _maxChapter: number): string {
+export function formatChapterSummary(chapters: number[], maxChapter: number): string {
+  if (allChaptersSelected(chapters, maxChapter)) {
+    return 'Ch - All'
+  }
   const ch = [...chapters].sort((a, b) => a - b)
   if (ch.length === 0) return 'Ch - —'
   return `Ch - ${ch.join(', ')}`
@@ -136,6 +160,16 @@ export type FilterSummaryPill = {
   label: string
   /** Scope = chapters / pada / speakers; mode = optional practice toggles when enabled. */
   kind: 'scope' | 'mode'
+}
+
+/** Stable key for deck-changing filter fields (excludes confusion-only toggle). */
+export function deckFilterSettingsKey(filters: PracticeFilters): string {
+  return JSON.stringify({
+    chapters: [...filters.chapters].sort((a, b) => a - b),
+    uvachas: [...filters.uvachas].sort(),
+    padas: [...filters.padas].sort(),
+    askByNumber: filters.askByNumber,
+  })
 }
 
 export function filtersSummaryPills(

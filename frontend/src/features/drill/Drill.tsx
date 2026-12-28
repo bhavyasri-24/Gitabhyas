@@ -7,12 +7,21 @@ import { loadVerseCorpus } from '../../lib/loadVerses'
 import {
   applyPracticeFilters,
   clampChaptersForEntitlements,
-  defaultPracticeFilters,
+  clampPracticeFilters,
   effectivePadaSlots,
   filtersSummaryPills,
   isUvachaNumberingMode,
   type UpgradeReason,
 } from '../../lib/practiceFilters'
+import {
+  initialPracticeFilters,
+  loadStoredSession,
+  practiceDeckSettingsKey,
+  sanitizeSessionForDeck,
+  saveStoredFilters,
+  saveStoredSession,
+  type StoredPracticeSession,
+} from '../../lib/practicePersist'
 import {
   buildDeck,
   createQueue,
@@ -47,15 +56,6 @@ import { FilterSheet } from './FilterSheet'
 import { UpgradeSheet } from './UpgradeSheet'
 import './Drill.css'
 
-function filtersKey(f: PracticeFilters): string {
-  return JSON.stringify({
-    chapters: [...f.chapters].sort((a, b) => a - b),
-    uvachas: [...f.uvachas].sort(),
-    padas: [...f.padas].sort(),
-    askByNumber: f.askByNumber,
-  })
-}
-
 export function Drill() {
   const { accessToken } = useAuth()
   const authApi = isAuthEnabled()
@@ -71,7 +71,8 @@ export function Drill() {
   const [all, setAll] = useState<ParsedVerse[]>([])
   const [gitaScript, setGitaScript] = useState<GitaScript>('devanagari')
   const [loadError, setLoadError] = useState<string | null>(null)
-  const [filters, setFilters] = useState<PracticeFilters>(() => defaultPracticeFilters())
+  const [filters, setFilters] = useState<PracticeFilters>(() => initialPracticeFilters())
+  const pendingSessionRef = useRef<StoredPracticeSession | null>(loadStoredSession())
   const [filterSheetOpen, setFilterSheetOpen] = useState(false)
   const [upgradeReason, setUpgradeReason] = useState<UpgradeReason | null>(null)
   const [practiceQueue, setPracticeQueue] = useState<PracticeQueue | null>(null)
@@ -135,17 +136,24 @@ export function Drill() {
     }
   }, [])
 
-  const pool = useMemo(
-    () => applyPracticeFilters(all, filters, effectiveEntitlements),
-    [all, filters, effectiveEntitlements],
+  const filtersForDeck = useMemo(
+    () => clampPracticeFilters(filters, effectiveEntitlements),
+    [filters, effectiveEntitlements],
   )
 
-  const padas = useMemo(() => effectivePadaSlots(filters.padas), [filters.padas])
+  const pool = useMemo(
+    () => applyPracticeFilters(all, filtersForDeck, effectiveEntitlements),
+    [all, filtersForDeck, effectiveEntitlements],
+  )
+
+  const padas = useMemo(() => effectivePadaSlots(filtersForDeck.padas), [filtersForDeck.padas])
   const allCards = useMemo(() => buildDeck(pool, padas), [pool, padas])
 
+  const practiceEntitlementsReady = !authApi || !meLoading
+
   const deckSettingsKey = useMemo(
-    () => `${filtersKey(filters)}|${pool.length}`,
-    [filters, pool.length],
+    () => practiceDeckSettingsKey(filtersForDeck, pool.length),
+    [filtersForDeck, pool.length],
   )
 
   const uvachaNumbering = isUvachaNumberingMode(filters, effectiveEntitlements)
@@ -166,20 +174,64 @@ export function Drill() {
   )
 
   useEffect(() => {
+    if (!practiceEntitlementsReady) return
     if (allCards.length === 0) {
       setPracticeQueue(null)
       setCurrentCard(null)
       setRound(null)
       setShown(null)
+      saveStoredSession(null)
       return
     }
+    const key = deckSettingsKey
+    const pending = pendingSessionRef.current
+    if (pending?.deckKey === key) {
+      pendingSessionRef.current = null
+      const session = sanitizeSessionForDeck(pending, allCards)
+      setPracticeQueue({ queue: session.queue, total: session.total })
+      if (session.currentCard) {
+        const verse = findVerse(all, session.currentCard.verseOrder)
+        if (verse) {
+          setCurrentCard(session.currentCard)
+          setRound(buildRound(verse, session.currentCard.pada))
+        } else {
+          setCurrentCard(null)
+          setRound(null)
+        }
+      } else {
+        setCurrentCard(null)
+        setRound(null)
+      }
+      setShown(null)
+      return
+    }
+    pendingSessionRef.current = null
     setPracticeQueue(createQueue(allCards))
     setCurrentCard(null)
     setRound(null)
     setShown(null)
-    // Reset practice only when filters/deck size change — not on background /api/me.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- allCards is derived from deckSettingsKey
-  }, [deckSettingsKey])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- deck resets only when deckSettingsKey changes
+  }, [deckSettingsKey, practiceEntitlementsReady])
+
+  useEffect(() => {
+    saveStoredFilters(filters)
+  }, [filters])
+
+  useEffect(() => {
+    if (!practiceEntitlementsReady || !practiceQueue || allCards.length === 0) return
+    saveStoredSession({
+      deckKey: deckSettingsKey,
+      queue: practiceQueue.queue,
+      total: practiceQueue.total,
+      currentCard,
+    })
+  }, [
+    practiceQueue,
+    currentCard,
+    deckSettingsKey,
+    practiceEntitlementsReady,
+    allCards.length,
+  ])
 
   const applyCard = useCallback(
     (card: PracticeCard) => {
@@ -320,8 +372,8 @@ export function Drill() {
   }, [authApi, effectiveEntitlements.trial.active, refetchMe])
 
   const summaryPills = useMemo(
-    () => filtersSummaryPills(filters, effectiveEntitlements),
-    [filters, effectiveEntitlements],
+    () => filtersSummaryPills(filtersForDeck, effectiveEntitlements),
+    [filtersForDeck, effectiveEntitlements],
   )
   const showPassageNumbers = true
   const inRound = Boolean(currentCard && round)
@@ -356,7 +408,7 @@ export function Drill() {
                 navigate('/profile')
               }}
             >
-              <ProfileUserIcon />
+              <ProfileUserIcon size={16} />
             </a>
           </div>
         ) : null}
@@ -382,7 +434,7 @@ export function Drill() {
         </p>
       ) : null}
 
-      <div className="drill-scroll">
+      <div className="drill-scroll app-scroll-y">
         <section className="hint-card" aria-live="polite" aria-label="Ask hint">
           {round ? (
             <>

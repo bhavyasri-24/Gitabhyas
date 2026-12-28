@@ -1,7 +1,9 @@
 .store {
   min-height: 100svh;
+  min-height: 100dvh;
   background: var(--page);
   color: var(--ink);
+  overflow-x: clip;
   --store-max: 72rem;
   --store-pad-x: 1.25rem;
   --store-section-y: 2.5rem;
@@ -16,11 +18,14 @@
 .store-promo {
   margin: 0;
   padding: 0.45rem var(--store-pad-x);
+  padding-left: max(var(--store-pad-x), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--store-pad-x), env(safe-area-inset-right, 0px));
   text-align: center;
   font-size: 0.8rem;
   line-height: 1.4;
   background: var(--olive-deep);
   color: #f7f3e4;
+  text-wrap: balance;
 }
 
 .store-head {
@@ -29,6 +34,7 @@
   position: sticky;
   top: 0;
   z-index: 5;
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 .store-head-inner {
@@ -66,14 +72,32 @@
   .store-head-inner {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.65rem;
   }
 
   .store-head-nav--main {
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem 0.5rem;
+    justify-content: stretch;
+    width: 100%;
+  }
+
+  .store-head-nav--main .store-nav-link,
+  .store-head-nav--main .store-head-signin {
+    justify-content: center;
+    text-align: center;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.4rem;
+    font-size: 0.85rem;
   }
 
   .store-head-signin {
-    margin-left: auto;
+    margin-left: 0;
+    grid-column: span 3;
+    width: 100%;
   }
 }
 
@@ -807,6 +831,13 @@
     --store-section-y: 2rem;
   }
 
+  .store-promo {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
   .store-how,
   .store-plans,
   .store-foot-grid {
@@ -819,5 +850,31 @@
 
   .store-hero-aside {
     max-width: 100%;
+  }
+
+  .store-hero-hint {
+    min-height: auto;
+  }
+
+  .store-page-title {
+    font-size: 1.35rem;
+  }
+
+  .store-table {
+    font-size: 0.8rem;
+  }
+
+  .store-table th,
+  .store-table td {
+    padding: 0.45rem 0.55rem;
+  }
+
+  .store-foot {
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .store-btn,
+  .store-head-signin {
+    min-height: 2.75rem;
   }
 }

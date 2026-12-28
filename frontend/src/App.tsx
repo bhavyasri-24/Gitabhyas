@@ -50,7 +50,16 @@ function AppGate() {
     return <BillingReturn />
   }
 
+  const signedIn = authRequired && Boolean(accessToken) && isReady
+  const sessionLoading = authRequired && Boolean(accessToken) && !isReady
+
   if (path === '/') {
+    if (sessionLoading) {
+      return <LoadingScreen />
+    }
+    if (signedIn) {
+      return <Redirect to="/practice" />
+    }
     return <PublicHome />
   }
 
@@ -100,6 +109,10 @@ function AppGate() {
 
   if (!authRequired) {
     return <Drill />
+  }
+
+  if (signedIn) {
+    return <Redirect to="/practice" />
   }
 
   return <PublicHome />
