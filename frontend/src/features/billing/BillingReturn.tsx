@@ -4,6 +4,7 @@ import { isAuthEnabled } from '../../api/config'
 import { useMe } from '../../hooks/useMe'
 import { useAuth } from '../auth/AuthContext'
 import { ScreenHeader } from '../../components/ScreenHeader'
+import { navigate } from '../../lib/navigate'
 import '../drill/Drill.css'
 import './Billing.css'
 
@@ -71,7 +72,7 @@ export function BillingReturn() {
       try {
         const st = await poll()
         if (cancelled) return
-        if (st === 'succeeded') return
+        if (st === 'succeeded' || st === 'failed' || st === 'expired') return
         if (Date.now() - started.current > UX_MAX_MS) {
           setSoftWait(true)
           return
@@ -94,6 +95,48 @@ export function BillingReturn() {
           <BillingSuccessIcon />
           <p className="hint-kicker billing-return-title">Payment confirmed</p>
           <p className="hint-empty billing-return-body">Your plan is updated. Happy practice!</p>
+          <div className="billing-return-actions">
+            <button type="button" className="btn primary" onClick={() => navigate('/practice')}>
+              Back to practice
+            </button>
+          </div>
+        </div>
+      </BillingReturnLayout>
+    )
+  }
+
+  if (status === 'failed') {
+    return (
+      <BillingReturnLayout>
+        <div className="billing-return-card">
+          <p className="hint-kicker billing-return-title">Payment failed</p>
+          <p className="hint-empty billing-return-body">
+            The bank or wallet did not complete this payment. You were not charged for this attempt. Try again
+            from Plans when ready.
+          </p>
+          <div className="billing-return-actions">
+            <button type="button" className="btn primary" onClick={() => navigate('/plans')}>
+              View plans
+            </button>
+          </div>
+        </div>
+      </BillingReturnLayout>
+    )
+  }
+
+  if (status === 'expired') {
+    return (
+      <BillingReturnLayout>
+        <div className="billing-return-card">
+          <p className="hint-kicker billing-return-title">Payment window expired</p>
+          <p className="hint-empty billing-return-body">
+            This checkout was not completed in time. Start a new payment from Plans.
+          </p>
+          <div className="billing-return-actions">
+            <button type="button" className="btn primary" onClick={() => navigate('/plans')}>
+              View plans
+            </button>
+          </div>
         </div>
       </BillingReturnLayout>
     )
@@ -108,9 +151,9 @@ export function BillingReturn() {
             This return link is missing an order. Start checkout again from Plans.
           </p>
           <div className="billing-return-actions">
-            <a href="/plans" className="btn primary">
+            <button type="button" className="btn primary" onClick={() => navigate('/plans')}>
               View plans
-            </a>
+            </button>
           </div>
         </div>
       </BillingReturnLayout>
@@ -124,14 +167,19 @@ export function BillingReturn() {
         <p className="hint-kicker billing-return-title">Confirming payment</p>
         <p className="hint-empty billing-return-body">
           {softWait
-            ? 'This is taking longer than usual. Your plan will update once the bank confirms — tap Refresh or open Plans later.'
-            : 'Please wait while we confirm with the bank…'}
+            ? 'Still pending with the bank or webhook. Tap Check again, or open Practice later — your plan updates once payment is confirmed.'
+            : 'Please wait while we check with Cashfree…'}
         </p>
-        <div className="billing-return-actions">
-          <button type="button" className="btn primary" onClick={() => void poll()}>
-            Refresh
-          </button>
-        </div>
+        {softWait ? (
+          <div className="billing-return-actions">
+            <button type="button" className="btn primary" onClick={() => void poll()}>
+              Check again
+            </button>
+            <button type="button" className="btn ghost" onClick={() => navigate('/practice')}>
+              Back to practice
+            </button>
+          </div>
+        ) : null}
       </div>
     </BillingReturnLayout>
   )

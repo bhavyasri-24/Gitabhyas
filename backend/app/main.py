@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.router import api_router
 from app.config import get_settings
+from app.middleware.security_headers import SecurityHeadersMiddleware
 from app.core.prod_env import require_production_env
 from app.core.sms_readiness import require_production_sms
 from app.telemetry.otel import init_telemetry
@@ -38,6 +39,11 @@ require_production_env(
     cors_origins=settings.cors_origins,
     auth_cookie_secure=settings.auth_cookie_secure,
     cashfree_enabled=settings.cashfree_enabled,
+    cashfree_client_id=settings.cashfree_client_id,
+    cashfree_client_secret=settings.cashfree_client_secret,
+    cashfree_env=settings.cashfree_env,
+    cashfree_notify_url=settings.cashfree_notify_url,
+    cashfree_return_url=settings.cashfree_return_url,
     trial_duration_minutes=settings.trial_duration_minutes,
     msg91_otp_enabled=settings.msg91_otp_enabled,
 )
@@ -52,6 +58,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(SecurityHeadersMiddleware)
 
 app.include_router(api_router)
 
