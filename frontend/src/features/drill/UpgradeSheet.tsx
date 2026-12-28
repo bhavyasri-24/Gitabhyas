@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { navigate } from '../../lib/navigate'
+import type { Entitlements } from '../../lib/entitlements'
 import { upgradeCopy, type UpgradeReason } from '../../lib/practiceFilters'
 import { HARD_SLOKAS_UPCOMING } from '../../lib/featureFlags'
 
 type Props = {
   reason: UpgradeReason
+  entitlements: Entitlements
   onClose: () => void
   trialEligible?: boolean
   onStartTrial?: () => Promise<void>
@@ -12,11 +14,12 @@ type Props = {
 
 export function UpgradeSheet({
   reason,
+  entitlements,
   onClose,
   trialEligible = false,
   onStartTrial,
 }: Props) {
-  const copy = upgradeCopy(reason)
+  const copy = upgradeCopy(reason, entitlements)
   const [starting, setStarting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 

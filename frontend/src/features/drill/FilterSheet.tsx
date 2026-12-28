@@ -7,6 +7,7 @@ import {
   filterLockState,
   hasLockedFilters,
   lockedPlanBadge,
+  upgradeDividerLabel,
 } from '../../lib/filterPlanUi'
 import {
   ALL_CHAPTER_NUMBERS,
@@ -228,7 +229,7 @@ export function FilterSheet({
 
           {showUpgradeSection ? (
             <div className="filter-upgrade-divider" role="separator">
-              <span>Upgrade to unlock</span>
+              <span>{upgradeDividerLabel(entitlements)}</span>
             </div>
           ) : null}
 
@@ -264,15 +265,6 @@ export function FilterSheet({
           <section className={`${upgradeSectionClass} filter-onoff-list`}>
             <h3 className="control-label">Practice modes</h3>
             <OnOffPills
-              label={FILTER_MODE_LABELS.askByNumber}
-              description={FILTER_DESCRIPTIONS.askByNumber}
-              badge={numberBadge}
-              value={draft.askByNumber}
-              locked={locks.numbering}
-              onChange={(on) => setAskByNumber(on)}
-              onLocked={() => onRequestUpgrade('numbering')}
-            />
-            <OnOffPills
               label={FILTER_MODE_LABELS.confusionShow}
               description={FILTER_DESCRIPTIONS.confusionOnly}
               badge={confusionBadge}
@@ -282,6 +274,15 @@ export function FilterSheet({
               onLocked={() => {
                 if (!HARD_SLOKAS_UPCOMING) onRequestUpgrade('confusion')
               }}
+            />
+            <OnOffPills
+              label={FILTER_MODE_LABELS.askByNumber}
+              description={FILTER_DESCRIPTIONS.askByNumber}
+              badge={numberBadge}
+              value={draft.askByNumber}
+              locked={locks.numbering}
+              onChange={(on) => setAskByNumber(on)}
+              onLocked={() => onRequestUpgrade('numbering')}
             />
           </section>
         </div>
