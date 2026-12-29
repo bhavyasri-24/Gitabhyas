@@ -48,6 +48,7 @@ function fromPadas(
     pada1: toTelugu(pada1),
     pada2: toTelugu(pada2),
     displayLines,
+    transliteration: raw.transliteration?.trim() || undefined,
   }
 }
 

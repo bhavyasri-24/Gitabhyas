@@ -6,6 +6,7 @@ export type ConfusionGroupView = {
   groupId: string
   verses: ParsedVerse[]
   inWindowOrders: number[]
+  hint: string | null
 }
 
 export type ShowView = {
@@ -47,11 +48,14 @@ function mapConfusionGroups(
           ]
         : []
 
-  return raw.map((block) => ({
-    groupId: block.group_id,
-    verses: pickVerses(corpus, block.verse_orders),
-    inWindowOrders: block.in_window_orders,
-  })).filter((g) => g.verses.length >= 2)
+  return raw
+    .map((block) => ({
+      groupId: block.group_id,
+      verses: pickVerses(corpus, block.verse_orders),
+      inWindowOrders: block.in_window_orders,
+      hint: block.hint?.trim() ? block.hint.trim() : null,
+    }))
+    .filter((g) => g.verses.length >= 2)
 }
 
 /** Plain 5-śloka window when confusion API is unavailable or locked. */

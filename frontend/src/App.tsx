@@ -5,6 +5,7 @@ import { ProfilePage } from './features/profile/ProfilePage'
 import { Drill } from './features/drill/Drill'
 import { AuthFlow } from './features/auth/AuthFlow'
 import { AuthProvider, useAuth } from './features/auth/AuthContext'
+import { MeProvider } from './hooks/useMe'
 import { LoadingScreen } from './components/LoadingScreen'
 import { PublicHome } from './features/public/PublicHome'
 import { PublicContactPage } from './features/public/PublicContactPage'
@@ -121,9 +122,11 @@ function AppGate() {
 function App() {
   return (
     <AuthProvider>
-      <main className="app">
-        <AppGate />
-      </main>
+      <MeProvider>
+        <main className="app">
+          <AppGate />
+        </main>
+      </MeProvider>
     </AuthProvider>
   )
 }

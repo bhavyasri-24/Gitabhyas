@@ -9,6 +9,7 @@ class ConfusionGroupBlock(BaseModel):
     group_id: str
     verse_orders: list[int]
     in_window_orders: list[int]
+    hint: str | None = None
 
 
 class ConfusionShowResponse(BaseModel):

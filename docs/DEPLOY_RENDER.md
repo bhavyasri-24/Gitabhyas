@@ -158,6 +158,12 @@ Web **must** come after API so `VITE_API_URL` and CORS match.
 5. **Environment** — add **build** variables from §4 (`VITE_*`).
 6. Set `VITE_API_URL` to the **live** API URL from step A.
 7. Deploy → open `https://<web>.onrender.com`.
+8. **SPA routing (required):** Gitabhyas uses client-side paths (`/practice`, `/profile`, `/plans`, …). A full page reload asks the host for a real file at that path; without a rewrite you get a plain **Not Found**.  
+   On the static site → **Redirects / Rewrites** → add:
+   - **Source:** `/*`
+   - **Destination:** `/index.html`
+   - **Action:** **Rewrite** (not Redirect)  
+   `frontend/public/_redirects` is for Netlify-style hosts; **Render does not use it.**
 
 ### C. Wire CORS and cookies
 
@@ -183,6 +189,7 @@ Enable **Auto-Deploy** on `main` for both services after first successful manual
 
 | Symptom | Fix |
 |---------|-----|
+| Reload on `/practice` (or any in-app URL) shows **Not Found** | Add Render **Rewrite** `/*` → `/index.html` on the **static site** (see §6 B step 8). In-app navigation works without this because the browser never requests `/practice` from the server until you refresh. |
 | API won’t start | Read Render logs — `ProdEnvError` / `SmsConfigError` lists missing vars |
 | Web build fails | `VITE_APP_ENV=production` checks — fix `VITE_API_URL`, `VITE_LIVE_OTP`, MSG91 widget vars |
 | Login works locally, not prod | CORS origin; `AUTH_COOKIE_SECURE`; cookie `SameSite` + cross-origin |

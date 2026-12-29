@@ -47,7 +47,7 @@ export function BillingReturn() {
   const { accessToken } = useAuth()
   const authApi = isAuthEnabled()
   const orderId = orderIdFromQuery()
-  const { refetch: refetchMe } = useMe(accessToken, authApi)
+  const { refetch: refetchMe } = useMe()
   const [status, setStatus] = useState<string>('confirming')
   const [softWait, setSoftWait] = useState(false)
   const started = useRef(Date.now())
