@@ -1,7 +1,10 @@
+import { loadVerseCorpusCached, prefetchVerseCorpus } from './verseCorpusCache'
 import { parseAllVerses } from './parseVerse'
 import { withEffectiveSpeakers } from './uvachaSpeaker'
 import { sortByOrder } from './verseOrder'
 import type { GitaScript, ParsedVerse, TeluguVerseRow, VerseRaw } from './types'
+
+export { getVerseCorpusSync } from './verseCorpusCache'
 
 const TELUGU_URL = '/data/verse_telugu.json'
 
@@ -51,7 +54,7 @@ function mergeTeluguOverlay(
   return { verses: merged, script }
 }
 
-export async function loadVerseCorpus(): Promise<{
+async function fetchVerseCorpus(): Promise<{
   verses: ParsedVerse[]
   script: GitaScript
 }> {
@@ -79,4 +82,16 @@ export async function loadVerseCorpus(): Promise<{
   }
 
   return { verses: parsed, script: 'telugu' }
+}
+
+/** Kick off corpus load at app boot (safe to call multiple times). */
+export function prefetchVerseCorpusNow(): void {
+  prefetchVerseCorpus(fetchVerseCorpus)
+}
+
+export async function loadVerseCorpus(): Promise<{
+  verses: ParsedVerse[]
+  script: GitaScript
+}> {
+  return loadVerseCorpusCached(fetchVerseCorpus)
 }

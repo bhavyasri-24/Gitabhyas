@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BookPanel } from '../../components/BookPanel'
 import { ConfusionGroupPanel } from '../../components/ConfusionGroupPanel'
-import { FREE_ENTITLEMENTS, hasFeature } from '../../lib/entitlements'
+import { hasFeature } from '../../lib/entitlements'
 import { useMe } from '../../hooks/useMe'
-import { loadVerseCorpus } from '../../lib/loadVerses'
+import { getVerseCorpusSync, loadVerseCorpus } from '../../lib/loadVerses'
 import {
   applyPracticeFilters,
   clampChaptersForEntitlements,
@@ -59,17 +59,17 @@ import './Drill.css'
 export function Drill() {
   const { accessToken } = useAuth()
   const authApi = isAuthEnabled()
-  const { me, entitlements, loading: meLoading, error: meError, refetch: refetchMe } = useMe(
-    accessToken,
-    authApi,
-  )
+  const {
+    me,
+    entitlements: effectiveEntitlements,
+    loading: meLoading,
+    error: meError,
+    refetch: refetchMe,
+  } = useMe()
 
-  /** Free tier only on first load; background /api/me must not reset practice. */
-  const effectiveEntitlements =
-    authApi && meLoading && !me ? FREE_ENTITLEMENTS : entitlements
-
-  const [all, setAll] = useState<ParsedVerse[]>([])
-  const [gitaScript, setGitaScript] = useState<GitaScript>('devanagari')
+  const corpusBoot = getVerseCorpusSync()
+  const [all, setAll] = useState<ParsedVerse[]>(() => corpusBoot?.verses ?? [])
+  const [gitaScript, setGitaScript] = useState<GitaScript>(() => corpusBoot?.script ?? 'telugu')
   const [loadError, setLoadError] = useState<string | null>(null)
   const [filters, setFilters] = useState<PracticeFilters>(() => initialPracticeFilters())
   const pendingSessionRef = useRef<StoredPracticeSession | null>(loadStoredSession())
@@ -542,6 +542,8 @@ export function Drill() {
                           <ConfusionGroupPanel
                             key={group.groupId}
                             verses={group.verses}
+                            script={gitaScript}
+                            hint={group.hint}
                             focusOrder={anchorOrderForConfusionGroup(
                               group,
                               round.verse.verseOrder,

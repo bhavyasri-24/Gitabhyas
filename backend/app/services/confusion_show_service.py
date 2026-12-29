@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from app.services import confusion_anchor_map, gita_corpus_service
+from app.services.confusion_hints import hint_text_for_group_id
 
 
 class AnchorChapterBeyondAccessError(Exception):
@@ -33,11 +34,12 @@ def _block_for_ref(
     )
     if len(orders) < 2:
         return None
-    group_id = entry.get("mergedGroupId") or entry.get("anchorRef") or "anchor"
+    group_id = str(entry.get("mergedGroupId") or entry.get("anchorRef") or "anchor")
     return {
         "group_id": group_id,
         "verse_orders": orders,
         "in_window_orders": [o for o in orders if o in window_set],
+        "hint": hint_text_for_group_id(group_id),
     }
 
 

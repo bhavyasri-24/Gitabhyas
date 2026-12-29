@@ -25,6 +25,7 @@ export type VerseRaw = {
   verse_order: number
   text: string
   title?: string
+  transliteration?: string
 }
 
 /** Curated Telugu from BG-Telugu (or similar). Keyed by `verse_order`. */
@@ -48,6 +49,8 @@ export type ParsedVerse = {
   sectionUvacha?: string | null
   /** Four-line metre (two lines per pada); Show uses these instead of collapsing to first/last. */
   displayLines?: string[]
+  /** IAST from corpus; used to map confusion hints to Telugu pada words. */
+  transliteration?: string
 }
 
 export type AskStyle = 'default' | 'uvacha' | 'number'

@@ -20,7 +20,7 @@ const LOCALE_OPTIONS = [{ code: 'te', label: 'Telugu' }] as const
 export function ProfilePage() {
   const { accessToken, signOut } = useAuth()
   const authApi = isAuthEnabled()
-  const { me, loading, error: loadError, refetch } = useMe(accessToken, authApi)
+  const { me, loading, error: loadError, refetch } = useMe()
 
   const [name, setName] = useState('')
   const [dob, setDob] = useState('')

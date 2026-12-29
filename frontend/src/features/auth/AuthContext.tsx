@@ -9,6 +9,8 @@ import {
 import { checkSession, logout as apiLogout, refreshSession } from '../../api/auth'
 import { registerAuthRefreshBridge } from '../../api/authRefreshCoordinator'
 import { isAuthEnabled } from '../../api/config'
+import { prefetchVerseCorpusNow } from '../../lib/loadVerses'
+import { clearMeSnapshot } from '../../lib/meSnapshotCache'
 import { clearLegacyBrowserAuthStorage } from './authSession'
 
 type AuthContextValue = {
@@ -36,6 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     clearLegacyBrowserAuthStorage()
+    prefetchVerseCorpusNow()
   }, [])
 
   useEffect(() => {
@@ -77,6 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       /* still clear local session */
     }
     setAccessToken(null)
+    clearMeSnapshot()
     bumpAuthFlow()
   }, [bumpAuthFlow])
 

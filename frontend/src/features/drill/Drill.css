@@ -828,8 +828,38 @@
   margin: 0 0 0.65rem;
   font-size: 0.82rem;
   color: var(--muted);
-  line-height: 1.4;
-  text-align: center;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.confusion-panel-hint-label {
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+  color: var(--olive-deep);
+}
+
+.confusion-panel-hint-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.confusion-panel-hint-lines li {
+  margin: 0;
+  padding: 0;
+}
+
+.confusion-panel-hint--telugu {
+  font-family: var(--font-telugu);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.confusion-panel-hint--telugu .confusion-panel-hint-label {
+  font-family: var(--font-display);
 }
 
 @keyframes sheet-up {
