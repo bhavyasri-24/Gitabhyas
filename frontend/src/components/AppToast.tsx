@@ -30,19 +30,27 @@ export function AppToast({
   }, [durationMs, onDismiss, message])
 
   return (
-    <div
-      className={`app-toast-host app-toast-host--${placement}`}
-      role="status"
-      aria-live="polite"
-    >
-      <div className={`app-toast app-toast--${variant}`}>
-        <span className="app-toast-icon" aria-hidden>
-          {VARIANT_ICON[variant]}
-        </span>
-        <p className="app-toast-text">{message}</p>
-        <button type="button" className="app-toast-dismiss" onClick={onDismiss} aria-label="Dismiss">
-          ×
-        </button>
+    <div className="app-toast-layer">
+      <button
+        type="button"
+        className="app-toast-scrim"
+        aria-label="Dismiss notification"
+        onClick={onDismiss}
+      />
+      <div
+        className={`app-toast-host app-toast-host--${placement}`}
+        role="status"
+        aria-live="polite"
+      >
+        <div className={`app-toast app-toast--${variant}`}>
+          <span className="app-toast-icon" aria-hidden>
+            {VARIANT_ICON[variant]}
+          </span>
+          <p className="app-toast-text">{message}</p>
+          <button type="button" className="app-toast-dismiss" onClick={onDismiss} aria-label="Dismiss">
+            ×
+          </button>
+        </div>
       </div>
     </div>
   )
