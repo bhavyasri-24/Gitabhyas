@@ -167,19 +167,19 @@ export function BillingReturn() {
         <p className="hint-kicker billing-return-title">Confirming payment</p>
         <p className="hint-empty billing-return-body">
           {softWait
-            ? 'Still pending with the bank or webhook. Tap Check again, or open Practice later — your plan updates once payment is confirmed.'
-            : 'Please wait while we check with Cashfree…'}
+            ? 'Still pending with the bank or webhook. If you went back without paying, return to practice. If you paid, tap Check again — your plan updates once payment is confirmed.'
+            : 'Checking Cashfree. If you cancelled or used Back without paying, you can return to practice now.'}
         </p>
-        {softWait ? (
-          <div className="billing-return-actions">
+        <div className="billing-return-actions">
+          <button type="button" className="btn primary" onClick={() => navigate('/practice')}>
+            Back to practice
+          </button>
+          {softWait ? (
             <button type="button" className="btn primary" onClick={() => void poll()}>
               Check again
             </button>
-            <button type="button" className="btn ghost" onClick={() => navigate('/practice')}>
-              Back to practice
-            </button>
-          </div>
-        ) : null}
+          ) : null}
+        </div>
       </div>
     </BillingReturnLayout>
   )

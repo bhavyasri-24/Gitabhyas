@@ -79,6 +79,11 @@ def verify_webhook_signature(
         raise WebhookSignatureError()
 
 
+def _cashfree_customer_id(user_id: str) -> str:
+    compact = "".join(ch for ch in user_id if ch.isalnum())
+    return f"u{compact}"[:50]
+
+
 def create_order(
     *,
     order_id: str,
@@ -96,33 +101,48 @@ def create_order(
     phone_digits = "".join(ch for ch in customer_phone if ch.isdigit())
     if len(phone_digits) > 10:
         phone_digits = phone_digits[-10:]
+    if len(phone_digits) < 10:
+        raise CashfreeError("A valid 10-digit mobile number is required for checkout.")
 
+    cf_customer_id = _cashfree_customer_id(customer_id)
     body: dict[str, Any] = {
         "order_id": order_id,
         "order_amount": float(amount_inr),
         "order_currency": "INR",
         "customer_details": {
-            "customer_id": customer_id,
+            "customer_id": cf_customer_id,
             "customer_phone": phone_digits,
+            "customer_email": f"{phone_digits}@users.gitabhyas.app",
         },
         "order_meta": {
             "return_url": return_url,
         },
         "order_expiry_time": expiry_iso,
     }
-    if notify_url:
-        body["order_meta"]["notify_url"] = notify_url
+    if notify_url and notify_url.strip().lower().startswith("https://"):
+        body["order_meta"]["notify_url"] = notify_url.strip()
 
     url = f"{_base_url()}/orders"
+    headers = _headers()
+    last_error = "Payment gateway could not start checkout. Try again."
     try:
         with httpx.Client(timeout=30.0) as client:
-            resp = client.post(url, headers=_headers(), json=body)
+            resp = client.post(url, headers=headers, json=body)
+            if resp.status_code >= 500:
+                logger.warning(
+                    "Cashfree create order %s (retrying once): %s",
+                    resp.status_code,
+                    resp.text[:500],
+                )
+                resp = client.post(url, headers=headers, json=body)
     except httpx.HTTPError as exc:
         logger.exception("Cashfree create order failed")
         raise CashfreeError("Could not reach payment gateway.") from exc
 
     if resp.status_code >= 400:
         logger.warning("Cashfree create order %s: %s", resp.status_code, resp.text[:500])
+        if resp.status_code >= 500:
+            raise CashfreeError(last_error)
         raise CashfreeError("Payment gateway rejected order creation.")
 
     data = resp.json()
