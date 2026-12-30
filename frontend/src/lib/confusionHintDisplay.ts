@@ -30,15 +30,23 @@ export function splitConfusionHintLines(hintIast: string): string[] {
 export function confusionHintForDisplay(
   verses: ParsedVerse[],
   script: GitaScript,
-  hintIast: string | null | undefined,
+  hint: string | null | undefined,
+  hintTe?: string | null | undefined,
 ): { lines: string[]; label: string; teluguTypography: boolean } {
   const label = CONFUSION_HINT_LABEL[script]
-  if (hintIast?.trim()) {
-    const iastLines = splitConfusionHintLines(hintIast)
+  if (script === 'telugu' && hintTe?.trim()) {
+    return {
+      lines: splitConfusionHintLines(hintTe),
+      label,
+      teluguTypography: true,
+    }
+  }
+  if (hint?.trim()) {
+    const segments = splitConfusionHintLines(hint)
     const lines =
       script === 'telugu'
-        ? confusionHintLinesTelugu(verses, iastLines)
-        : iastLines
+        ? confusionHintLinesTelugu(verses, segments)
+        : segments
     return {
       lines,
       label,

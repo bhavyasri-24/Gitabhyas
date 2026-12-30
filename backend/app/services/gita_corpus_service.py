@@ -53,6 +53,23 @@ def verse_by_order(verse_order: int) -> VerseRef | None:
     return order_to_verse().get(verse_order)
 
 
+@lru_cache(maxsize=1)
+def ref_to_verse_text() -> dict[str, str]:
+    raw = json.loads(VERSE_JSON_PATH.read_text(encoding="utf-8"))
+    out: dict[str, str] = {}
+    for item in raw:
+        key = _normalize_ref_key(int(item["chapter_number"]), int(item["verse_number"]))
+        out[key] = str(item.get("text") or "")
+    return out
+
+
+def verse_text_for_ref(ref: str) -> str | None:
+    key = ref.strip()
+    if not key:
+        return None
+    return ref_to_verse_text().get(key)
+
+
 def show_window_verse_orders(
     anchor_verse_order: int,
     max_chapter: int,

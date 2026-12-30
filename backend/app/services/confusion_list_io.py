@@ -11,6 +11,7 @@ _GROUP_LINE = re.compile(r"^\*\s+\*\*([^*]+)\*\*")
 _GROUP_HINT = re.compile(r"^\*\s+\*\*([^*]+)\*\*\s*—\s*(.*)$")
 _REF = re.compile(r"^(\d+)\s*\.\s*(\d+)$")
 _SCHEMA_VERSION = 1
+_SCHEMA_VERSION_DEVANAGARI = 2
 
 
 @dataclass(frozen=True)
@@ -87,6 +88,7 @@ def build_groups_payload(
 
 def load_groups_payload(path: Path) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
-    if data.get("schemaVersion") != _SCHEMA_VERSION:
-        raise ValueError(f"Unsupported confusion-groups schema: {data.get('schemaVersion')}")
+    version = data.get("schemaVersion")
+    if version not in (_SCHEMA_VERSION, _SCHEMA_VERSION_DEVANAGARI):
+        raise ValueError(f"Unsupported confusion-groups schema: {version}")
     return data

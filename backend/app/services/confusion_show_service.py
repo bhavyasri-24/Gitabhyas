@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from app.services import confusion_anchor_map, gita_corpus_service
-from app.services.confusion_hints import hint_text_for_group_id
+from app.services.confusion_show_blocks import block_dedupe_key, blocks_for_anchor_entry
 
 
 class AnchorChapterBeyondAccessError(Exception):
@@ -18,63 +18,46 @@ def _confusion_orders_in_window(window: list[int]) -> list[int]:
     return confusion_anchor_map.confusion_anchor_orders_in_window(window)
 
 
-def _block_for_ref(
-    chapter: int,
-    verse: int,
-    window_set: set[int],
-    max_chapter: int,
-) -> dict[str, object] | None:
-    entry = confusion_anchor_map.anchor_entry(chapter, verse)
-    if entry is None:
-        return None
-    orders = confusion_anchor_map.show_verse_orders_for_anchor(
-        chapter,
-        verse,
-        max_chapter,
-    )
-    if len(orders) < 2:
-        return None
-    group_id = str(entry.get("mergedGroupId") or entry.get("anchorRef") or "anchor")
-    return {
-        "group_id": group_id,
-        "verse_orders": orders,
-        "in_window_orders": [o for o in orders if o in window_set],
-        "hint": hint_text_for_group_id(group_id),
-    }
-
-
 def _confusion_blocks_for_show(
-    anchor: gita_corpus_service.VerseRef,
     window: list[int],
     max_chapter: int,
 ) -> list[dict[str, object]]:
-    """Blocks for practice anchor (if on map) plus any other map ślokas in the 5-bar."""
+    """One block per curator hint line / source group — not merged c2+c3 panels."""
     window_set = set(window)
     blocks: list[dict[str, object]] = []
-    seen_group_ids: set[str] = set()
+    seen_keys: set[tuple[str, tuple[int, ...]]] = set()
 
-    def add_block(chapter: int, verse: int) -> None:
-        block = _block_for_ref(chapter, verse, window_set, max_chapter)
-        if block is None:
+    def add_blocks_for_window_verse(ref: gita_corpus_service.VerseRef) -> None:
+        entry = confusion_anchor_map.anchor_entry(ref.chapter, ref.verse)
+        if entry is None:
             return
-        gid = str(block["group_id"])
-        if gid in seen_group_ids:
-            return
-        seen_group_ids.add(gid)
-        blocks.append(block)
-
-    add_block(anchor.chapter, anchor.verse)
+        # Gate each group as if practice reached this śloka (it is in the 5-verse Show bar).
+        gate_order = ref.verse_order
+        for block in blocks_for_anchor_entry(
+            entry,
+            window_set=window_set,
+            max_chapter=max_chapter,
+            gate_verse_order=gate_order,
+        ):
+            key = block_dedupe_key(block)
+            if key in seen_keys:
+                continue
+            seen_keys.add(key)
+            blocks.append(block)
 
     for order in window:
         ref = gita_corpus_service.verse_by_order(order)
         if ref is None:
             continue
-        if ref.chapter == anchor.chapter and ref.verse == anchor.verse:
-            continue
-        if confusion_anchor_map.anchor_entry(ref.chapter, ref.verse) is None:
-            continue
-        add_block(ref.chapter, ref.verse)
+        add_blocks_for_window_verse(ref)
 
+    def _min_order(block: dict[str, object]) -> int:
+        orders = block.get("verse_orders")
+        if isinstance(orders, list) and orders:
+            return min(int(o) for o in orders)
+        return 10**9
+
+    blocks.sort(key=_min_order)
     return blocks
 
 
@@ -112,7 +95,7 @@ def build_show_for_anchor(
             "confusion_groups": [],
         }
 
-    confusion_groups = _confusion_blocks_for_show(anchor, window, max_chapter)
+    confusion_groups = _confusion_blocks_for_show(window, max_chapter)
     in_window = _confusion_orders_in_window(window)
     anchor_orders = _anchor_group_orders(anchor, max_chapter)
     show_panel = len(confusion_groups) > 0

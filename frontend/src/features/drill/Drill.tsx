@@ -82,9 +82,9 @@ export function Drill() {
   const canNumber = hasFeature(effectiveEntitlements, 'NUMBERING')
   const canUvacha = hasFeature(effectiveEntitlements, 'UVACHA')
   const canConfusion = !HARD_SLOKAS_UPCOMING && hasFeature(effectiveEntitlements, 'CONFUSION')
-  /** Confusion ślokas filter (pill): gates Show API, ★ in window, and similar-sounding block. */
-  const confusionShowOn = filters.confusionOnly && canConfusion
-  const confusionShowApi = confusionShowOn && authApi && Boolean(accessToken)
+  /** Entitled confusion Show (API + panels); filter pill only adds ★ marks in the 5-śloka bar. */
+  const confusionShowEnabled = canConfusion && authApi && Boolean(accessToken)
+  const confusionWindowMarks = filters.confusionOnly && canConfusion
   const confusionShowCacheRef = useRef<{
     maxChapter: number
     byOrder: Map<number, ConfusionShowResponse>
@@ -93,7 +93,7 @@ export function Drill() {
 
   const prefetchConfusionShow = useCallback(
     (anchorVerseOrder: number) => {
-      if (!confusionShowApi || !accessToken) return
+      if (!confusionShowEnabled || !accessToken) return
       const cache = confusionShowCacheRef.current
       const maxChapter = effectiveEntitlements.maxChapter
       if (cache.maxChapter !== maxChapter) {
@@ -116,7 +116,7 @@ export function Drill() {
         })
       cache.inflight.set(anchorVerseOrder, p)
     },
-    [accessToken, confusionShowApi, effectiveEntitlements.maxChapter],
+    [accessToken, confusionShowEnabled, effectiveEntitlements.maxChapter],
   )
 
   useEffect(() => {
@@ -268,7 +268,7 @@ export function Drill() {
     const local = buildLocalShowView(all, anchor, maxChapter)
     setShown(local)
 
-    if (!confusionShowApi || !accessToken) return
+    if (!confusionShowEnabled || !accessToken) return
 
     const cache = confusionShowCacheRef.current
     const cached = cache.byOrder.get(anchor.verseOrder)
@@ -296,7 +296,7 @@ export function Drill() {
       if (!payload) return
       setShown(buildShowViewFromApi(all, payload))
     })
-  }, [all, round, effectiveEntitlements.maxChapter, accessToken, confusionShowApi])
+  }, [all, round, effectiveEntitlements.maxChapter, accessToken, confusionShowEnabled])
 
   const onNextWord = useCallback(() => {
     if (!round || filters.askByNumber) return
@@ -513,7 +513,7 @@ export function Drill() {
           <section className="answer-block" aria-label="Shown passage">
             {(() => {
               const useConfusionLayout =
-                confusionShowOn &&
+                canConfusion &&
                 shown.confusionGroups.length > 0 &&
                 round != null
               const practiceOrder = round?.verse.verseOrder
@@ -529,7 +529,7 @@ export function Drill() {
                       practiceInWindow ? practiceOrder : undefined
                     }
                     confusionHighlightOrders={
-                      confusionShowOn ? shown.confusionInWindowOrders : []
+                      confusionWindowMarks ? shown.confusionInWindowOrders : []
                     }
                   />
                   {useConfusionLayout ? (
@@ -544,6 +544,7 @@ export function Drill() {
                             verses={group.verses}
                             script={gitaScript}
                             hint={group.hint}
+                            hintTe={group.hintTe}
                             focusOrder={anchorOrderForConfusionGroup(
                               group,
                               round.verse.verseOrder,
