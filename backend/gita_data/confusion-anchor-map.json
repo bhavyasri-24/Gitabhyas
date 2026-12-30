@@ -1,6 +1,9 @@
 {
   "schemaVersion": 3,
-  "entryCount": 282,
+  "entryCount": 273,
+  "groupCount": 148,
+  "source": "updated_confusion_devnagri.json",
+  "generatedAt": "2026-12-29T17:58:48+00:00",
   "byRef": {
     "1.1": {
       "anchorRef": "1.1",
@@ -19,7 +22,17 @@
         1,
         14
       ],
-      "mergedGroupId": "c0"
+      "mergedGroupId": "c0",
+      "confusingLines": [
+        {
+          "groupId": "c0",
+          "confusingLine": "मामकाः पाण्डवाश्चैव / माधवः पाण्डवश्चैव",
+          "refs": [
+            "1.1",
+            "1.14"
+          ]
+        }
+      ]
     },
     "1.14": {
       "anchorRef": "1.14",
@@ -38,7 +51,17 @@
         1,
         14
       ],
-      "mergedGroupId": "c0"
+      "mergedGroupId": "c0",
+      "confusingLines": [
+        {
+          "groupId": "c0",
+          "confusingLine": "मामकाः पाण्डवाश्चैव / माधवः पाण्डवश्चैव",
+          "refs": [
+            "1.1",
+            "1.14"
+          ]
+        }
+      ]
     },
     "1.20": {
       "anchorRef": "1.20",
@@ -57,7 +80,17 @@
         20,
         37
       ],
-      "mergedGroupId": "c1"
+      "mergedGroupId": "c1",
+      "confusingLines": [
+        {
+          "groupId": "c1",
+          "confusingLine": "धार्तराष्ट्रान्",
+          "refs": [
+            "1.20",
+            "1.37"
+          ]
+        }
+      ]
     },
     "1.21": {
       "anchorRef": "1.21",
@@ -80,7 +113,18 @@
         24,
         57
       ],
-      "mergedGroupId": "c2"
+      "mergedGroupId": "c2",
+      "confusingLines": [
+        {
+          "groupId": "c2",
+          "confusingLine": "सेनयोरुभयोर्मध्ये",
+          "refs": [
+            "1.21",
+            "1.24",
+            "2.10"
+          ]
+        }
+      ]
     },
     "1.24": {
       "anchorRef": "1.24",
@@ -111,7 +155,27 @@
         57,
         423
       ],
-      "mergedGroupId": "c2+c3"
+      "mergedGroupId": "c2+c3",
+      "confusingLines": [
+        {
+          "groupId": "c2",
+          "confusingLine": "सेनयोरुभयोर्मध्ये",
+          "refs": [
+            "1.21",
+            "1.24",
+            "2.10"
+          ]
+        },
+        {
+          "groupId": "c3",
+          "confusingLine": "एवमुक्तो हृषीकेशः / एवमुक्त्वा हृषीकेशं / एवमुक्त्वा ततो राजन्",
+          "refs": [
+            "1.24",
+            "2.9",
+            "11.9"
+          ]
+        }
+      ]
     },
     "1.28": {
       "anchorRef": "1.28",
@@ -130,7 +194,17 @@
         28,
         465
       ],
-      "mergedGroupId": "c4"
+      "mergedGroupId": "c4",
+      "confusingLines": [
+        {
+          "groupId": "c4",
+          "confusingLine": "दृष्ट्वेमं स्वजनं कृष्ण / दृष्ट्वेदं मानुषं रूपं",
+          "refs": [
+            "1.28",
+            "11.51"
+          ]
+        }
+      ]
     },
     "1.37": {
       "anchorRef": "1.37",
@@ -149,7 +223,17 @@
         20,
         37
       ],
-      "mergedGroupId": "c1"
+      "mergedGroupId": "c1",
+      "confusingLines": [
+        {
+          "groupId": "c1",
+          "confusingLine": "धार्तराष्ट्रान्",
+          "refs": [
+            "1.20",
+            "1.37"
+          ]
+        }
+      ]
     },
     "1.38": {
       "anchorRef": "1.38",
@@ -168,7 +252,17 @@
         38,
         39
       ],
-      "mergedGroupId": "c5"
+      "mergedGroupId": "c5",
+      "confusingLines": [
+        {
+          "groupId": "c5",
+          "confusingLine": "कुलक्षयकृतं दोषम्",
+          "refs": [
+            "1.38",
+            "1.39"
+          ]
+        }
+      ]
     },
     "1.39": {
       "anchorRef": "1.39",
@@ -187,7 +281,17 @@
         38,
         39
       ],
-      "mergedGroupId": "c5"
+      "mergedGroupId": "c5",
+      "confusingLines": [
+        {
+          "groupId": "c5",
+          "confusingLine": "कुलक्षयकृतं दोषम्",
+          "refs": [
+            "1.38",
+            "1.39"
+          ]
+        }
+      ]
     },
     "1.47": {
       "anchorRef": "1.47",
@@ -206,7 +310,17 @@
         47,
         423
       ],
-      "mergedGroupId": "c6"
+      "mergedGroupId": "c6",
+      "confusingLines": [
+        {
+          "groupId": "c6",
+          "confusingLine": "सञ्जय उवाच: एवमुक्त्वा...",
+          "refs": [
+            "1.47",
+            "11.9"
+          ]
+        }
+      ]
     },
     "2.1": {
       "anchorRef": "2.1",
@@ -225,7 +339,17 @@
         48,
         57
       ],
-      "mergedGroupId": "c7"
+      "mergedGroupId": "c7",
+      "confusingLines": [
+        {
+          "groupId": "c7",
+          "confusingLine": "विषीदन्तमिदं वाक्यम् / विषीदन्तमिदं वचः",
+          "refs": [
+            "2.1",
+            "2.10"
+          ]
+        }
+      ]
     },
     "2.6": {
       "anchorRef": "2.6",
@@ -244,7 +368,17 @@
         53,
         446
       ],
-      "mergedGroupId": "c8"
+      "mergedGroupId": "c8",
+      "confusingLines": [
+        {
+          "groupId": "c8",
+          "confusingLine": "तेऽवस्थिताः प्रमुखे धार्तराष्ट्राः / येऽवस्थिताः प्रत्यनीकेषु योधाः",
+          "refs": [
+            "2.6",
+            "11.32"
+          ]
+        }
+      ]
     },
     "2.9": {
       "anchorRef": "2.9",
@@ -267,7 +401,18 @@
         56,
         423
       ],
-      "mergedGroupId": "c3"
+      "mergedGroupId": "c3",
+      "confusingLines": [
+        {
+          "groupId": "c3",
+          "confusingLine": "एवमुक्तो हृषीकेशः / एवमुक्त्वा हृषीकेशं / एवमुक्त्वा ततो राजन्",
+          "refs": [
+            "1.24",
+            "2.9",
+            "11.9"
+          ]
+        }
+      ]
     },
     "2.10": {
       "anchorRef": "2.10",
@@ -294,7 +439,26 @@
         48,
         57
       ],
-      "mergedGroupId": "c2+c7"
+      "mergedGroupId": "c2+c7",
+      "confusingLines": [
+        {
+          "groupId": "c2",
+          "confusingLine": "सेनयोरुभयोर्मध्ये",
+          "refs": [
+            "1.21",
+            "1.24",
+            "2.10"
+          ]
+        },
+        {
+          "groupId": "c7",
+          "confusingLine": "विषीदन्तमिदं वाक्यम् / विषीदन्तमिदं वचः",
+          "refs": [
+            "2.1",
+            "2.10"
+          ]
+        }
+      ]
     },
     "2.14": {
       "anchorRef": "2.14",
@@ -317,7 +481,18 @@
         240,
         487
       ],
-      "mergedGroupId": "c9"
+      "mergedGroupId": "c9",
+      "confusingLines": [
+        {
+          "groupId": "c9",
+          "confusingLine": "शीतोष्णसुखदुःखेषु",
+          "refs": [
+            "2.14",
+            "6.7",
+            "12.18"
+          ]
+        }
+      ]
     },
     "2.15": {
       "anchorRef": "2.15",
@@ -328,7 +503,7 @@
       ],
       "relatedVerseOrders": [
         482,
-        548
+        547
       ],
       "showRefs": [
         "2.15",
@@ -338,9 +513,20 @@
       "showVerseOrders": [
         62,
         482,
-        548
+        547
       ],
-      "mergedGroupId": "c10"
+      "mergedGroupId": "c10",
+      "confusingLines": [
+        {
+          "groupId": "c10",
+          "confusingLine": "समदुःखसुखम् / समदुःखसुखः",
+          "refs": [
+            "2.15",
+            "12.13",
+            "14.24"
+          ]
+        }
+      ]
     },
     "2.17": {
       "anchorRef": "2.17",
@@ -351,7 +537,7 @@
       ],
       "relatedVerseOrders": [
         332,
-        669
+        668
       ],
       "showRefs": [
         "2.17",
@@ -361,9 +547,20 @@
       "showVerseOrders": [
         64,
         332,
-        669
+        668
       ],
-      "mergedGroupId": "c11"
+      "mergedGroupId": "c11",
+      "confusingLines": [
+        {
+          "groupId": "c11",
+          "confusingLine": "येन सर्वमिदं ततम्",
+          "refs": [
+            "2.17",
+            "8.22",
+            "18.46"
+          ]
+        }
+      ]
     },
     "2.19": {
       "anchorRef": "2.19",
@@ -375,14 +572,24 @@
         512
       ],
       "showRefs": [
-        "13.23",
-        "2.19"
+        "2.19",
+        "13.23"
       ],
       "showVerseOrders": [
-        512,
-        66
+        66,
+        512
       ],
-      "mergedGroupId": "c132"
+      "mergedGroupId": "c12",
+      "confusingLines": [
+        {
+          "groupId": "c12",
+          "confusingLine": "य एनं वेत्ति / य एवं वेत्ति",
+          "refs": [
+            "2.19",
+            "13.23"
+          ]
+        }
+      ]
     },
     "2.25": {
       "anchorRef": "2.25",
@@ -409,7 +616,19 @@
         74,
         77
       ],
-      "mergedGroupId": "c12"
+      "mergedGroupId": "c13",
+      "confusingLines": [
+        {
+          "groupId": "c13",
+          "confusingLine": "नैवं / न त्वं शोचितुमर्हसि",
+          "refs": [
+            "2.25",
+            "2.26",
+            "2.27",
+            "2.30"
+          ]
+        }
+      ]
     },
     "2.26": {
       "anchorRef": "2.26",
@@ -440,7 +659,27 @@
         77,
         80
       ],
-      "mergedGroupId": "c12+c13"
+      "mergedGroupId": "c13+c14",
+      "confusingLines": [
+        {
+          "groupId": "c13",
+          "confusingLine": "नैवं / न त्वं शोचितुमर्हसि",
+          "refs": [
+            "2.25",
+            "2.26",
+            "2.27",
+            "2.30"
+          ]
+        },
+        {
+          "groupId": "c14",
+          "confusingLine": "अथ चैनं... / अथ चेत्त्वम्...",
+          "refs": [
+            "2.26",
+            "2.33"
+          ]
+        }
+      ]
     },
     "2.27": {
       "anchorRef": "2.27",
@@ -467,7 +706,19 @@
         74,
         77
       ],
-      "mergedGroupId": "c12"
+      "mergedGroupId": "c13",
+      "confusingLines": [
+        {
+          "groupId": "c13",
+          "confusingLine": "नैवं / न त्वं शोचितुमर्हसि",
+          "refs": [
+            "2.25",
+            "2.26",
+            "2.27",
+            "2.30"
+          ]
+        }
+      ]
     },
     "2.30": {
       "anchorRef": "2.30",
@@ -494,7 +745,19 @@
         74,
         77
       ],
-      "mergedGroupId": "c12"
+      "mergedGroupId": "c13",
+      "confusingLines": [
+        {
+          "groupId": "c13",
+          "confusingLine": "नैवं / न त्वं शोचितुमर्हसि",
+          "refs": [
+            "2.25",
+            "2.26",
+            "2.27",
+            "2.30"
+          ]
+        }
+      ]
     },
     "2.32": {
       "anchorRef": "2.32",
@@ -513,7 +776,17 @@
         79,
         184
       ],
-      "mergedGroupId": "c14"
+      "mergedGroupId": "c15",
+      "confusingLines": [
+        {
+          "groupId": "c15",
+          "confusingLine": "यदृच्छया... / यदृच्छालाभ...",
+          "refs": [
+            "2.32",
+            "4.22"
+          ]
+        }
+      ]
     },
     "2.33": {
       "anchorRef": "2.33",
@@ -536,7 +809,25 @@
         80,
         85
       ],
-      "mergedGroupId": "c13+c15"
+      "mergedGroupId": "c14+c16",
+      "confusingLines": [
+        {
+          "groupId": "c14",
+          "confusingLine": "अथ चैनं... / अथ चेत्त्वम्...",
+          "refs": [
+            "2.26",
+            "2.33"
+          ]
+        },
+        {
+          "groupId": "c16",
+          "confusingLine": "पापमवाप्स्यसि",
+          "refs": [
+            "2.33",
+            "2.38"
+          ]
+        }
+      ]
     },
     "2.38": {
       "anchorRef": "2.38",
@@ -559,7 +850,25 @@
         85,
         97
       ],
-      "mergedGroupId": "c15+c16"
+      "mergedGroupId": "c16+c17",
+      "confusingLines": [
+        {
+          "groupId": "c16",
+          "confusingLine": "पापमवाप्स्यसि",
+          "refs": [
+            "2.33",
+            "2.38"
+          ]
+        },
+        {
+          "groupId": "c17",
+          "confusingLine": "ततो युद्धाय युज्यस्व / तस्माद्योगाय युज्यस्व",
+          "refs": [
+            "2.38",
+            "2.50"
+          ]
+        }
+      ]
     },
     "2.41": {
       "anchorRef": "2.41",
@@ -578,7 +887,17 @@
         88,
         91
       ],
-      "mergedGroupId": "c17"
+      "mergedGroupId": "c18",
+      "confusingLines": [
+        {
+          "groupId": "c18",
+          "confusingLine": "व्यवसायात्मिका बुद्धिः",
+          "refs": [
+            "2.41",
+            "2.44"
+          ]
+        }
+      ]
     },
     "2.42": {
       "anchorRef": "2.42",
@@ -597,7 +916,17 @@
         89,
         107
       ],
-      "mergedGroupId": "c18"
+      "mergedGroupId": "c19",
+      "confusingLines": [
+        {
+          "groupId": "c19",
+          "confusingLine": "प्रवदन्त्यविपश्चितः / पुरुषस्य विपश्चितः",
+          "refs": [
+            "2.42",
+            "2.60"
+          ]
+        }
+      ]
     },
     "2.44": {
       "anchorRef": "2.44",
@@ -616,7 +945,17 @@
         88,
         91
       ],
-      "mergedGroupId": "c17"
+      "mergedGroupId": "c18",
+      "confusingLines": [
+        {
+          "groupId": "c18",
+          "confusingLine": "व्यवसायात्मिका बुद्धिः",
+          "refs": [
+            "2.41",
+            "2.44"
+          ]
+        }
+      ]
     },
     "2.45": {
       "anchorRef": "2.45",
@@ -635,7 +974,17 @@
         92,
         207
       ],
-      "mergedGroupId": "c19"
+      "mergedGroupId": "c20",
+      "confusingLines": [
+        {
+          "groupId": "c20",
+          "confusingLine": "निर्द्वन्द्वो...",
+          "refs": [
+            "2.45",
+            "5.3"
+          ]
+        }
+      ]
     },
     "2.48": {
       "anchorRef": "2.48",
@@ -647,8 +996,8 @@
       ],
       "relatedVerseOrders": [
         214,
-        629,
-        649
+        628,
+        648
       ],
       "showRefs": [
         "2.48",
@@ -659,10 +1008,29 @@
       "showVerseOrders": [
         95,
         214,
-        629,
-        649
+        628,
+        648
       ],
-      "mergedGroupId": "c20+c21"
+      "mergedGroupId": "c21+c22",
+      "confusingLines": [
+        {
+          "groupId": "c21",
+          "confusingLine": "सङ्गं त्यक्त्वा",
+          "refs": [
+            "2.48",
+            "5.10",
+            "18.6"
+          ]
+        },
+        {
+          "groupId": "c22",
+          "confusingLine": "सिद्ध्यसिद्ध्योः समो भूत्वा / सिद्ध्यसिद्ध्योर्निर्विकारः",
+          "refs": [
+            "2.48",
+            "18.26"
+          ]
+        }
+      ]
     },
     "2.50": {
       "anchorRef": "2.50",
@@ -681,7 +1049,17 @@
         85,
         97
       ],
-      "mergedGroupId": "c16"
+      "mergedGroupId": "c17",
+      "confusingLines": [
+        {
+          "groupId": "c17",
+          "confusingLine": "ततो युद्धाय युज्यस्व / तस्माद्योगाय युज्यस्व",
+          "refs": [
+            "2.38",
+            "2.50"
+          ]
+        }
+      ]
     },
     "2.55": {
       "anchorRef": "2.55",
@@ -700,7 +1078,17 @@
         102,
         136
       ],
-      "mergedGroupId": "c22"
+      "mergedGroupId": "c23",
+      "confusingLines": [
+        {
+          "groupId": "c23",
+          "confusingLine": "आत्मन्येवात्मना तुष्टः / आत्मन्येव च सन्तुष्टः",
+          "refs": [
+            "2.55",
+            "3.17"
+          ]
+        }
+      ]
     },
     "2.56": {
       "anchorRef": "2.56",
@@ -719,7 +1107,17 @@
         103,
         172
       ],
-      "mergedGroupId": "c23"
+      "mergedGroupId": "c24",
+      "confusingLines": [
+        {
+          "groupId": "c24",
+          "confusingLine": "वीतरागभयक्रोधः / वीतरागभयक्रोधाः",
+          "refs": [
+            "2.56",
+            "4.10"
+          ]
+        }
+      ]
     },
     "2.57": {
       "anchorRef": "2.57",
@@ -746,7 +1144,19 @@
         108,
         115
       ],
-      "mergedGroupId": "c24"
+      "mergedGroupId": "c25",
+      "confusingLines": [
+        {
+          "groupId": "c25",
+          "confusingLine": "तस्य प्रज्ञा प्रतिष्ठिता",
+          "refs": [
+            "2.57",
+            "2.58",
+            "2.61",
+            "2.68"
+          ]
+        }
+      ]
     },
     "2.58": {
       "anchorRef": "2.58",
@@ -777,7 +1187,28 @@
         115,
         213
       ],
-      "mergedGroupId": "c24+c25"
+      "mergedGroupId": "c25+c26",
+      "confusingLines": [
+        {
+          "groupId": "c25",
+          "confusingLine": "तस्य प्रज्ञा प्रतिष्ठिता",
+          "refs": [
+            "2.57",
+            "2.58",
+            "2.61",
+            "2.68"
+          ]
+        },
+        {
+          "groupId": "c26",
+          "confusingLine": "इन्द्रियाणीन्द्रियार्थेभ्यः / इन्द्रियाणीन्द्रियार्थेषु",
+          "refs": [
+            "2.58",
+            "2.68",
+            "5.9"
+          ]
+        }
+      ]
     },
     "2.60": {
       "anchorRef": "2.60",
@@ -796,7 +1227,17 @@
         89,
         107
       ],
-      "mergedGroupId": "c18"
+      "mergedGroupId": "c19",
+      "confusingLines": [
+        {
+          "groupId": "c19",
+          "confusingLine": "प्रवदन्त्यविपश्चितः / पुरुषस्य विपश्चितः",
+          "refs": [
+            "2.42",
+            "2.60"
+          ]
+        }
+      ]
     },
     "2.61": {
       "anchorRef": "2.61",
@@ -827,7 +1268,27 @@
         115,
         247
       ],
-      "mergedGroupId": "c24+c26"
+      "mergedGroupId": "c25+c27",
+      "confusingLines": [
+        {
+          "groupId": "c25",
+          "confusingLine": "तस्य प्रज्ञा प्रतिष्ठिता",
+          "refs": [
+            "2.57",
+            "2.58",
+            "2.61",
+            "2.68"
+          ]
+        },
+        {
+          "groupId": "c27",
+          "confusingLine": "युक्त आसीत मत्परः",
+          "refs": [
+            "2.61",
+            "6.14"
+          ]
+        }
+      ]
     },
     "2.68": {
       "anchorRef": "2.68",
@@ -858,7 +1319,28 @@
         115,
         213
       ],
-      "mergedGroupId": "c24+c25"
+      "mergedGroupId": "c25+c26",
+      "confusingLines": [
+        {
+          "groupId": "c25",
+          "confusingLine": "तस्य प्रज्ञा प्रतिष्ठिता",
+          "refs": [
+            "2.57",
+            "2.58",
+            "2.61",
+            "2.68"
+          ]
+        },
+        {
+          "groupId": "c26",
+          "confusingLine": "इन्द्रियाणीन्द्रियार्थेभ्यः / इन्द्रियाणीन्द्रियार्थेषु",
+          "refs": [
+            "2.58",
+            "2.68",
+            "5.9"
+          ]
+        }
+      ]
     },
     "2.71": {
       "anchorRef": "2.71",
@@ -877,7 +1359,17 @@
         118,
         482
       ],
-      "mergedGroupId": "c27"
+      "mergedGroupId": "c28",
+      "confusingLines": [
+        {
+          "groupId": "c28",
+          "confusingLine": "निर्ममो निरहङ्कारः",
+          "refs": [
+            "2.71",
+            "12.13"
+          ]
+        }
+      ]
     },
     "3.6": {
       "anchorRef": "3.6",
@@ -900,7 +1392,25 @@
         146,
         322
       ],
-      "mergedGroupId": "c28+c29"
+      "mergedGroupId": "c29+c30",
+      "confusingLines": [
+        {
+          "groupId": "c29",
+          "confusingLine": "इन्द्रियार्थान्विमूढात्मा / अहङ्कारविमूढात्मा",
+          "refs": [
+            "3.6",
+            "3.27"
+          ]
+        },
+        {
+          "groupId": "c30",
+          "confusingLine": "कर्मेन्द्रियाणि संयम्य / सर्वद्वाराणि संयम्य",
+          "refs": [
+            "3.6",
+            "8.12"
+          ]
+        }
+      ]
     },
     "3.8": {
       "anchorRef": "3.8",
@@ -909,7 +1419,7 @@
         "18.23"
       ],
       "relatedVerseOrders": [
-        646
+        645
       ],
       "showRefs": [
         "3.8",
@@ -917,9 +1427,19 @@
       ],
       "showVerseOrders": [
         127,
-        646
+        645
       ],
-      "mergedGroupId": "c30"
+      "mergedGroupId": "c31",
+      "confusingLines": [
+        {
+          "groupId": "c31",
+          "confusingLine": "नियतं कुरु कर्म त्वम् / नियतं सङ्गरहितम्",
+          "refs": [
+            "3.8",
+            "18.23"
+          ]
+        }
+      ]
     },
     "3.13": {
       "anchorRef": "3.13",
@@ -942,7 +1462,25 @@
         150,
         193
       ],
-      "mergedGroupId": "c31+c32"
+      "mergedGroupId": "c32+c33",
+      "confusingLines": [
+        {
+          "groupId": "c32",
+          "confusingLine": "मुच्यन्ते सर्वकिल्बिषैः / मुच्यन्ते तेऽपि कर्मभिः",
+          "refs": [
+            "3.13",
+            "3.31"
+          ]
+        },
+        {
+          "groupId": "c33",
+          "confusingLine": "यज्ञशिष्टाशिनः सन्तः / यज्ञशिष्टामृतभुजः",
+          "refs": [
+            "3.13",
+            "4.31"
+          ]
+        }
+      ]
     },
     "3.17": {
       "anchorRef": "3.17",
@@ -961,7 +1499,17 @@
         102,
         136
       ],
-      "mergedGroupId": "c22"
+      "mergedGroupId": "c23",
+      "confusingLines": [
+        {
+          "groupId": "c23",
+          "confusingLine": "आत्मन्येवात्मना तुष्टः / आत्मन्येव च सन्तुष्टः",
+          "refs": [
+            "2.55",
+            "3.17"
+          ]
+        }
+      ]
     },
     "3.19": {
       "anchorRef": "3.19",
@@ -980,7 +1528,17 @@
         138,
         234
       ],
-      "mergedGroupId": "c33"
+      "mergedGroupId": "c34",
+      "confusingLines": [
+        {
+          "groupId": "c34",
+          "confusingLine": "कार्यं कर्म समाचर / कार्यं कर्म करोति यः",
+          "refs": [
+            "3.19",
+            "6.1"
+          ]
+        }
+      ]
     },
     "3.23": {
       "anchorRef": "3.23",
@@ -999,7 +1557,17 @@
         142,
         173
       ],
-      "mergedGroupId": "c34"
+      "mergedGroupId": "c35",
+      "confusingLines": [
+        {
+          "groupId": "c35",
+          "confusingLine": "मम वर्त्मानुवर्तन्ते मनुष्याः पार्थ सर्वशः",
+          "refs": [
+            "3.23",
+            "4.11"
+          ]
+        }
+      ]
     },
     "3.27": {
       "anchorRef": "3.27",
@@ -1022,7 +1590,25 @@
         146,
         518
       ],
-      "mergedGroupId": "c28+c35"
+      "mergedGroupId": "c29+c36",
+      "confusingLines": [
+        {
+          "groupId": "c29",
+          "confusingLine": "इन्द्रियार्थान्विमूढात्मा / अहङ्कारविमूढात्मा",
+          "refs": [
+            "3.6",
+            "3.27"
+          ]
+        },
+        {
+          "groupId": "c36",
+          "confusingLine": "प्रकृतेः क्रियमाणानि गुणैः कर्माणि सर्वशः / प्रकृत्यैव च कर्माणि क्रियमाणानि सर्वशः",
+          "refs": [
+            "3.27",
+            "13.29"
+          ]
+        }
+      ]
     },
     "3.28": {
       "anchorRef": "3.28",
@@ -1041,7 +1627,17 @@
         147,
         175
       ],
-      "mergedGroupId": "c36"
+      "mergedGroupId": "c37",
+      "confusingLines": [
+        {
+          "groupId": "c37",
+          "confusingLine": "गुणकर्मविभागयोः / गुणकर्मविभागशः",
+          "refs": [
+            "3.28",
+            "4.13"
+          ]
+        }
+      ]
     },
     "3.31": {
       "anchorRef": "3.31",
@@ -1060,7 +1656,17 @@
         132,
         150
       ],
-      "mergedGroupId": "c31"
+      "mergedGroupId": "c32",
+      "confusingLines": [
+        {
+          "groupId": "c32",
+          "confusingLine": "मुच्यन्ते सर्वकिल्बिषैः / मुच्यन्ते तेऽपि कर्मभिः",
+          "refs": [
+            "3.13",
+            "3.31"
+          ]
+        }
+      ]
     },
     "3.34": {
       "anchorRef": "3.34",
@@ -1069,7 +1675,7 @@
         "18.51"
       ],
       "relatedVerseOrders": [
-        674
+        673
       ],
       "showRefs": [
         "3.34",
@@ -1077,9 +1683,19 @@
       ],
       "showVerseOrders": [
         153,
-        674
+        673
       ],
-      "mergedGroupId": "c37"
+      "mergedGroupId": "c38",
+      "confusingLines": [
+        {
+          "groupId": "c38",
+          "confusingLine": "रागद्वेषौ",
+          "refs": [
+            "3.34",
+            "18.51"
+          ]
+        }
+      ]
     },
     "3.35": {
       "anchorRef": "3.35",
@@ -1088,7 +1704,7 @@
         "18.47"
       ],
       "relatedVerseOrders": [
-        670
+        669
       ],
       "showRefs": [
         "3.35",
@@ -1096,9 +1712,19 @@
       ],
       "showVerseOrders": [
         154,
-        670
+        669
       ],
-      "mergedGroupId": "c38"
+      "mergedGroupId": "c39",
+      "confusingLines": [
+        {
+          "groupId": "c39",
+          "confusingLine": "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात्",
+          "refs": [
+            "3.35",
+            "18.47"
+          ]
+        }
+      ]
     },
     "3.40": {
       "anchorRef": "3.40",
@@ -1109,7 +1735,7 @@
       ],
       "relatedVerseOrders": [
         161,
-        593
+        592
       ],
       "showRefs": [
         "3.40",
@@ -1119,9 +1745,27 @@
       "showVerseOrders": [
         159,
         161,
-        593
+        592
       ],
-      "mergedGroupId": "c39+c40"
+      "mergedGroupId": "c40+c41",
+      "confusingLines": [
+        {
+          "groupId": "c40",
+          "confusingLine": "इन्द्रियाणि मनो बुद्धिः / इन्द्रियाणि पराण्याहुः",
+          "refs": [
+            "3.40",
+            "3.42"
+          ]
+        },
+        {
+          "groupId": "c41",
+          "confusingLine": "एतैर्विमोहयत्येष / एतैर्विमुक्तः कौन्तेय",
+          "refs": [
+            "3.40",
+            "16.22"
+          ]
+        }
+      ]
     },
     "3.42": {
       "anchorRef": "3.42",
@@ -1140,7 +1784,17 @@
         159,
         161
       ],
-      "mergedGroupId": "c39"
+      "mergedGroupId": "c40",
+      "confusingLines": [
+        {
+          "groupId": "c40",
+          "confusingLine": "इन्द्रियाणि मनो बुद्धिः / इन्द्रियाणि पराण्याहुः",
+          "refs": [
+            "3.40",
+            "3.42"
+          ]
+        }
+      ]
     },
     "4.6": {
       "anchorRef": "4.6",
@@ -1159,7 +1813,17 @@
         168,
         346
       ],
-      "mergedGroupId": "c41"
+      "mergedGroupId": "c42",
+      "confusingLines": [
+        {
+          "groupId": "c42",
+          "confusingLine": "प्रकृतिं स्वामधिष्ठाय / प्रकृतिं स्वामवष्टभ्य",
+          "refs": [
+            "4.6",
+            "9.8"
+          ]
+        }
+      ]
     },
     "4.10": {
       "anchorRef": "4.10",
@@ -1178,7 +1842,17 @@
         103,
         172
       ],
-      "mergedGroupId": "c23"
+      "mergedGroupId": "c24",
+      "confusingLines": [
+        {
+          "groupId": "c24",
+          "confusingLine": "वीतरागभयक्रोधः / वीतरागभयक्रोधाः",
+          "refs": [
+            "2.56",
+            "4.10"
+          ]
+        }
+      ]
     },
     "4.11": {
       "anchorRef": "4.11",
@@ -1197,7 +1871,17 @@
         142,
         173
       ],
-      "mergedGroupId": "c34"
+      "mergedGroupId": "c35",
+      "confusingLines": [
+        {
+          "groupId": "c35",
+          "confusingLine": "मम वर्त्मानुवर्तन्ते मनुष्याः पार्थ सर्वशः",
+          "refs": [
+            "3.23",
+            "4.11"
+          ]
+        }
+      ]
     },
     "4.12": {
       "anchorRef": "4.12",
@@ -1216,7 +1900,17 @@
         174,
         369
       ],
-      "mergedGroupId": "c42"
+      "mergedGroupId": "c43",
+      "confusingLines": [
+        {
+          "groupId": "c43",
+          "confusingLine": "क्षिप्रं हि मानुषे लोके / क्षिप्रं भवति धर्मात्मा",
+          "refs": [
+            "4.12",
+            "9.31"
+          ]
+        }
+      ]
     },
     "4.13": {
       "anchorRef": "4.13",
@@ -1235,7 +1929,17 @@
         147,
         175
       ],
-      "mergedGroupId": "c36"
+      "mergedGroupId": "c37",
+      "confusingLines": [
+        {
+          "groupId": "c37",
+          "confusingLine": "गुणकर्मविभागयोः / गुणकर्मविभागशः",
+          "refs": [
+            "3.28",
+            "4.13"
+          ]
+        }
+      ]
     },
     "4.16": {
       "anchorRef": "4.16",
@@ -1254,7 +1958,17 @@
         178,
         339
       ],
-      "mergedGroupId": "c43"
+      "mergedGroupId": "c44",
+      "confusingLines": [
+        {
+          "groupId": "c44",
+          "confusingLine": "यज्ज्ञात्वा मोक्ष्यसेऽशुभात्",
+          "refs": [
+            "4.16",
+            "9.1"
+          ]
+        }
+      ]
     },
     "4.19": {
       "anchorRef": "4.19",
@@ -1273,7 +1987,17 @@
         181,
         199
       ],
-      "mergedGroupId": "c44"
+      "mergedGroupId": "c45",
+      "confusingLines": [
+        {
+          "groupId": "c45",
+          "confusingLine": "ज्ञानाग्निदग्धकर्माणम् / ज्ञानाग्निः सर्वकर्माणि",
+          "refs": [
+            "4.19",
+            "4.37"
+          ]
+        }
+      ]
     },
     "4.21": {
       "anchorRef": "4.21",
@@ -1282,7 +2006,7 @@
         "18.47"
       ],
       "relatedVerseOrders": [
-        670
+        669
       ],
       "showRefs": [
         "4.21",
@@ -1290,9 +2014,19 @@
       ],
       "showVerseOrders": [
         183,
-        670
+        669
       ],
-      "mergedGroupId": "c45"
+      "mergedGroupId": "c46",
+      "confusingLines": [
+        {
+          "groupId": "c46",
+          "confusingLine": "कुर्वन्नाप्नोति किल्बिषम्",
+          "refs": [
+            "4.21",
+            "18.47"
+          ]
+        }
+      ]
     },
     "4.22": {
       "anchorRef": "4.22",
@@ -1311,7 +2045,17 @@
         79,
         184
       ],
-      "mergedGroupId": "c14"
+      "mergedGroupId": "c15",
+      "confusingLines": [
+        {
+          "groupId": "c15",
+          "confusingLine": "यदृच्छया... / यदृच्छालाभ...",
+          "refs": [
+            "2.32",
+            "4.22"
+          ]
+        }
+      ]
     },
     "4.31": {
       "anchorRef": "4.31",
@@ -1334,7 +2078,25 @@
         193,
         202
       ],
-      "mergedGroupId": "c32+c46"
+      "mergedGroupId": "c33+c47",
+      "confusingLines": [
+        {
+          "groupId": "c33",
+          "confusingLine": "यज्ञशिष्टाशिनः सन्तः / यज्ञशिष्टामृतभुजः",
+          "refs": [
+            "3.13",
+            "4.31"
+          ]
+        },
+        {
+          "groupId": "c47",
+          "confusingLine": "नायं लोकोऽस्त्ययज्ञस्य / नायं लोकोऽस्ति न परः",
+          "refs": [
+            "4.31",
+            "4.40"
+          ]
+        }
+      ]
     },
     "4.35": {
       "anchorRef": "4.35",
@@ -1353,7 +2115,17 @@
         197,
         282
       ],
-      "mergedGroupId": "c47"
+      "mergedGroupId": "c48",
+      "confusingLines": [
+        {
+          "groupId": "c48",
+          "confusingLine": "यज्ज्ञात्वा न पुनर्मोहम् / यज्ज्ञात्वा नेह भूयोऽन्यत्",
+          "refs": [
+            "4.35",
+            "7.2"
+          ]
+        }
+      ]
     },
     "4.37": {
       "anchorRef": "4.37",
@@ -1372,7 +2144,17 @@
         181,
         199
       ],
-      "mergedGroupId": "c44"
+      "mergedGroupId": "c45",
+      "confusingLines": [
+        {
+          "groupId": "c45",
+          "confusingLine": "ज्ञानाग्निदग्धकर्माणम् / ज्ञानाग्निः सर्वकर्माणि",
+          "refs": [
+            "4.19",
+            "4.37"
+          ]
+        }
+      ]
     },
     "4.39": {
       "anchorRef": "4.39",
@@ -1385,7 +2167,7 @@
       "relatedVerseOrders": [
         210,
         280,
-        694
+        693
       ],
       "showRefs": [
         "4.39",
@@ -1397,9 +2179,28 @@
         201,
         210,
         280,
-        694
+        693
       ],
-      "mergedGroupId": "c48+c49"
+      "mergedGroupId": "c49+c50",
+      "confusingLines": [
+        {
+          "groupId": "c49",
+          "confusingLine": "अचिरेणाधिगच्छति / नचिरेणाधिगच्छति",
+          "refs": [
+            "4.39",
+            "5.6"
+          ]
+        },
+        {
+          "groupId": "c50",
+          "confusingLine": "श्रद्धावान्...",
+          "refs": [
+            "4.39",
+            "6.47",
+            "18.71"
+          ]
+        }
+      ]
     },
     "4.40": {
       "anchorRef": "4.40",
@@ -1418,7 +2219,17 @@
         193,
         202
       ],
-      "mergedGroupId": "c46"
+      "mergedGroupId": "c47",
+      "confusingLines": [
+        {
+          "groupId": "c47",
+          "confusingLine": "नायं लोकोऽस्त्ययज्ञस्य / नायं लोकोऽस्ति न परः",
+          "refs": [
+            "4.31",
+            "4.40"
+          ]
+        }
+      ]
     },
     "4.41": {
       "anchorRef": "4.41",
@@ -1437,7 +2248,17 @@
         203,
         347
       ],
-      "mergedGroupId": "c50"
+      "mergedGroupId": "c51",
+      "confusingLines": [
+        {
+          "groupId": "c51",
+          "confusingLine": "निबध्नन्ति धनञ्जय",
+          "refs": [
+            "4.41",
+            "9.9"
+          ]
+        }
+      ]
     },
     "5.3": {
       "anchorRef": "5.3",
@@ -1456,7 +2277,17 @@
         92,
         207
       ],
-      "mergedGroupId": "c19"
+      "mergedGroupId": "c20",
+      "confusingLines": [
+        {
+          "groupId": "c20",
+          "confusingLine": "निर्द्वन्द्वो...",
+          "refs": [
+            "2.45",
+            "5.3"
+          ]
+        }
+      ]
     },
     "5.5": {
       "anchorRef": "5.5",
@@ -1475,7 +2306,17 @@
         209,
         516
       ],
-      "mergedGroupId": "c51"
+      "mergedGroupId": "c52",
+      "confusingLines": [
+        {
+          "groupId": "c52",
+          "confusingLine": "यः पश्यति स पश्यति",
+          "refs": [
+            "5.5",
+            "13.27"
+          ]
+        }
+      ]
     },
     "5.6": {
       "anchorRef": "5.6",
@@ -1488,7 +2329,7 @@
       "relatedVerseOrders": [
         201,
         211,
-        624
+        623
       ],
       "showRefs": [
         "4.39",
@@ -1500,9 +2341,35 @@
         201,
         210,
         211,
-        624
+        623
       ],
-      "mergedGroupId": "c48+c52+c53"
+      "mergedGroupId": "c49+c53+c54",
+      "confusingLines": [
+        {
+          "groupId": "c49",
+          "confusingLine": "अचिरेणाधिगच्छति / नचिरेणाधिगच्छति",
+          "refs": [
+            "4.39",
+            "5.6"
+          ]
+        },
+        {
+          "groupId": "c53",
+          "confusingLine": "योगयुक्तो मुनिर्ब्रह्म / योगयुक्तो विशुद्धात्मा",
+          "refs": [
+            "5.6",
+            "5.7"
+          ]
+        },
+        {
+          "groupId": "c54",
+          "confusingLine": "सन्न्यासस्तु महाबाहो / सन्न्यासस्य महाबाहो",
+          "refs": [
+            "5.6",
+            "18.1"
+          ]
+        }
+      ]
     },
     "5.7": {
       "anchorRef": "5.7",
@@ -1521,7 +2388,17 @@
         210,
         211
       ],
-      "mergedGroupId": "c52"
+      "mergedGroupId": "c53",
+      "confusingLines": [
+        {
+          "groupId": "c53",
+          "confusingLine": "योगयुक्तो मुनिर्ब्रह्म / योगयुक्तो विशुद्धात्मा",
+          "refs": [
+            "5.6",
+            "5.7"
+          ]
+        }
+      ]
     },
     "5.9": {
       "anchorRef": "5.9",
@@ -1544,7 +2421,18 @@
         115,
         213
       ],
-      "mergedGroupId": "c25"
+      "mergedGroupId": "c26",
+      "confusingLines": [
+        {
+          "groupId": "c26",
+          "confusingLine": "इन्द्रियाणीन्द्रियार्थेभ्यः / इन्द्रियाणीन्द्रियार्थेषु",
+          "refs": [
+            "2.58",
+            "2.68",
+            "5.9"
+          ]
+        }
+      ]
     },
     "5.10": {
       "anchorRef": "5.10",
@@ -1555,7 +2443,7 @@
       ],
       "relatedVerseOrders": [
         95,
-        629
+        628
       ],
       "showRefs": [
         "2.48",
@@ -1565,9 +2453,20 @@
       "showVerseOrders": [
         95,
         214,
-        629
+        628
       ],
-      "mergedGroupId": "c20"
+      "mergedGroupId": "c21",
+      "confusingLines": [
+        {
+          "groupId": "c21",
+          "confusingLine": "सङ्गं त्यक्त्वा",
+          "refs": [
+            "2.48",
+            "5.10",
+            "18.6"
+          ]
+        }
+      ]
     },
     "5.21": {
       "anchorRef": "5.21",
@@ -1586,7 +2485,17 @@
         225,
         366
       ],
-      "mergedGroupId": "c54"
+      "mergedGroupId": "c55",
+      "confusingLines": [
+        {
+          "groupId": "c55",
+          "confusingLine": "स ब्रह्मयोगयुक्तात्मा / सन्न्यासयोगयुक्तात्मा",
+          "refs": [
+            "5.21",
+            "9.28"
+          ]
+        }
+      ]
     },
     "5.24": {
       "anchorRef": "5.24",
@@ -1609,7 +2518,18 @@
         229,
         230
       ],
-      "mergedGroupId": "c55"
+      "mergedGroupId": "c56",
+      "confusingLines": [
+        {
+          "groupId": "c56",
+          "confusingLine": "ब्रह्मनिर्वाणम्",
+          "refs": [
+            "5.24",
+            "5.25",
+            "5.26"
+          ]
+        }
+      ]
     },
     "5.25": {
       "anchorRef": "5.25",
@@ -1636,7 +2556,26 @@
         230,
         473
       ],
-      "mergedGroupId": "c55+c56"
+      "mergedGroupId": "c56+c57",
+      "confusingLines": [
+        {
+          "groupId": "c56",
+          "confusingLine": "ब्रह्मनिर्वाणम्",
+          "refs": [
+            "5.24",
+            "5.25",
+            "5.26"
+          ]
+        },
+        {
+          "groupId": "c57",
+          "confusingLine": "सर्वभूतहिते रताः",
+          "refs": [
+            "5.25",
+            "12.4"
+          ]
+        }
+      ]
     },
     "5.26": {
       "anchorRef": "5.26",
@@ -1659,7 +2598,18 @@
         229,
         230
       ],
-      "mergedGroupId": "c55"
+      "mergedGroupId": "c56",
+      "confusingLines": [
+        {
+          "groupId": "c56",
+          "confusingLine": "ब्रह्मनिर्वाणम्",
+          "refs": [
+            "5.24",
+            "5.25",
+            "5.26"
+          ]
+        }
+      ]
     },
     "5.27": {
       "anchorRef": "5.27",
@@ -1668,7 +2618,7 @@
         "15.14"
       ],
       "relatedVerseOrders": [
-        565
+        564
       ],
       "showRefs": [
         "5.27",
@@ -1676,9 +2626,19 @@
       ],
       "showVerseOrders": [
         231,
-        565
+        564
       ],
-      "mergedGroupId": "c57"
+      "mergedGroupId": "c58",
+      "confusingLines": [
+        {
+          "groupId": "c58",
+          "confusingLine": "प्राणापानौ समौ कृत्वा / प्राणापानसमायुक्तः",
+          "refs": [
+            "5.27",
+            "15.14"
+          ]
+        }
+      ]
     },
     "5.29": {
       "anchorRef": "5.29",
@@ -1690,37 +2650,53 @@
         375
       ],
       "showRefs": [
-        "10.3",
-        "5.29"
+        "5.29",
+        "10.3"
       ],
       "showVerseOrders": [
-        375,
-        233
+        233,
+        375
       ],
-      "mergedGroupId": "c105"
+      "mergedGroupId": "c59",
+      "confusingLines": [
+        {
+          "groupId": "c59",
+          "confusingLine": "सर्वलोकमहेश्वरम् / लोकमहेश्वरम्",
+          "refs": [
+            "5.29",
+            "10.3"
+          ]
+        }
+      ]
     },
     "6.1": {
       "anchorRef": "6.1",
       "anchorVerseOrder": 234,
       "relatedRefs": [
-        "3.19",
-        "18.2"
+        "3.19"
       ],
       "relatedVerseOrders": [
-        138,
-        625
+        138
       ],
       "showRefs": [
         "3.19",
-        "6.1",
-        "18.2"
+        "6.1"
       ],
       "showVerseOrders": [
         138,
-        234,
-        625
+        234
       ],
-      "mergedGroupId": "c33+c58"
+      "mergedGroupId": "c34",
+      "confusingLines": [
+        {
+          "groupId": "c34",
+          "confusingLine": "कार्यं कर्म समाचर / कार्यं कर्म करोति यः",
+          "refs": [
+            "3.19",
+            "6.1"
+          ]
+        }
+      ]
     },
     "6.2": {
       "anchorRef": "6.2",
@@ -1739,7 +2715,17 @@
         235,
         250
       ],
-      "mergedGroupId": "c59"
+      "mergedGroupId": "c60",
+      "confusingLines": [
+        {
+          "groupId": "c60",
+          "confusingLine": "योगो भवति...",
+          "refs": [
+            "6.2",
+            "6.17"
+          ]
+        }
+      ]
     },
     "6.7": {
       "anchorRef": "6.7",
@@ -1762,7 +2748,18 @@
         240,
         487
       ],
-      "mergedGroupId": "c9"
+      "mergedGroupId": "c9",
+      "confusingLines": [
+        {
+          "groupId": "c9",
+          "confusingLine": "शीतोष्णसुखदुःखेषु",
+          "refs": [
+            "2.14",
+            "6.7",
+            "12.18"
+          ]
+        }
+      ]
     },
     "6.8": {
       "anchorRef": "6.8",
@@ -1771,7 +2768,7 @@
         "14.24"
       ],
       "relatedVerseOrders": [
-        548
+        547
       ],
       "showRefs": [
         "6.8",
@@ -1779,9 +2776,19 @@
       ],
       "showVerseOrders": [
         241,
-        548
+        547
       ],
-      "mergedGroupId": "c60"
+      "mergedGroupId": "c61",
+      "confusingLines": [
+        {
+          "groupId": "c61",
+          "confusingLine": "समलोष्टाश्मकाञ्चनः",
+          "refs": [
+            "6.8",
+            "14.24"
+          ]
+        }
+      ]
     },
     "6.14": {
       "anchorRef": "6.14",
@@ -1804,7 +2811,25 @@
         247,
         260
       ],
-      "mergedGroupId": "c26+c61"
+      "mergedGroupId": "c27+c62",
+      "confusingLines": [
+        {
+          "groupId": "c27",
+          "confusingLine": "युक्त आसीत मत्परः",
+          "refs": [
+            "2.61",
+            "6.14"
+          ]
+        },
+        {
+          "groupId": "c62",
+          "confusingLine": "प्रशान्तात्मा / प्रशान्तमनसम्",
+          "refs": [
+            "6.14",
+            "6.27"
+          ]
+        }
+      ]
     },
     "6.15": {
       "anchorRef": "6.15",
@@ -1823,7 +2848,17 @@
         248,
         261
       ],
-      "mergedGroupId": "c62"
+      "mergedGroupId": "c63",
+      "confusingLines": [
+        {
+          "groupId": "c63",
+          "confusingLine": "युञ्जन्नेवं सदात्मानं योगी",
+          "refs": [
+            "6.15",
+            "6.28"
+          ]
+        }
+      ]
     },
     "6.17": {
       "anchorRef": "6.17",
@@ -1842,26 +2877,17 @@
         235,
         250
       ],
-      "mergedGroupId": "c59"
-    },
-    "6.22": {
-      "anchorRef": "6.22",
-      "anchorVerseOrder": 255,
-      "relatedRefs": [
-        "18.32"
-      ],
-      "relatedVerseOrders": [
-        655
-      ],
-      "showRefs": [
-        "6.22",
-        "18.32"
-      ],
-      "showVerseOrders": [
-        255,
-        655
-      ],
-      "mergedGroupId": "c63"
+      "mergedGroupId": "c60",
+      "confusingLines": [
+        {
+          "groupId": "c60",
+          "confusingLine": "योगो भवति...",
+          "refs": [
+            "6.2",
+            "6.17"
+          ]
+        }
+      ]
     },
     "6.27": {
       "anchorRef": "6.27",
@@ -1880,7 +2906,17 @@
         247,
         260
       ],
-      "mergedGroupId": "c61"
+      "mergedGroupId": "c62",
+      "confusingLines": [
+        {
+          "groupId": "c62",
+          "confusingLine": "प्रशान्तात्मा / प्रशान्तमनसम्",
+          "refs": [
+            "6.14",
+            "6.27"
+          ]
+        }
+      ]
     },
     "6.28": {
       "anchorRef": "6.28",
@@ -1899,30 +2935,46 @@
         248,
         261
       ],
-      "mergedGroupId": "c62"
+      "mergedGroupId": "c63",
+      "confusingLines": [
+        {
+          "groupId": "c63",
+          "confusingLine": "युञ्जन्नेवं सदात्मानं योगी",
+          "refs": [
+            "6.15",
+            "6.28"
+          ]
+        }
+      ]
     },
     "6.29": {
       "anchorRef": "6.29",
       "anchorVerseOrder": 262,
       "relatedRefs": [
-        "6.32",
         "12.4"
       ],
       "relatedVerseOrders": [
-        265,
         473
       ],
       "showRefs": [
         "6.29",
-        "6.32",
         "12.4"
       ],
       "showVerseOrders": [
         262,
-        265,
         473
       ],
-      "mergedGroupId": "c64+c65"
+      "mergedGroupId": "c64",
+      "confusingLines": [
+        {
+          "groupId": "c64",
+          "confusingLine": "सर्वत्र समदर्शनः / सर्वत्र समबुद्धयः",
+          "refs": [
+            "6.29",
+            "12.4"
+          ]
+        }
+      ]
     },
     "6.30": {
       "anchorRef": "6.30",
@@ -1945,7 +2997,18 @@
         267,
         324
       ],
-      "mergedGroupId": "c66"
+      "mergedGroupId": "c65",
+      "confusingLines": [
+        {
+          "groupId": "c65",
+          "confusingLine": "तस्याहम्...",
+          "refs": [
+            "6.30",
+            "6.34",
+            "8.14"
+          ]
+        }
+      ]
     },
     "6.31": {
       "anchorRef": "6.31",
@@ -1964,26 +3027,17 @@
         264,
         512
       ],
-      "mergedGroupId": "c67"
-    },
-    "6.32": {
-      "anchorRef": "6.32",
-      "anchorVerseOrder": 265,
-      "relatedRefs": [
-        "6.29"
-      ],
-      "relatedVerseOrders": [
-        262
-      ],
-      "showRefs": [
-        "6.29",
-        "6.32"
-      ],
-      "showVerseOrders": [
-        262,
-        265
-      ],
-      "mergedGroupId": "c64"
+      "mergedGroupId": "c66",
+      "confusingLines": [
+        {
+          "groupId": "c66",
+          "confusingLine": "सर्वथा वर्तमानोऽपि",
+          "refs": [
+            "6.31",
+            "13.23"
+          ]
+        }
+      ]
     },
     "6.34": {
       "anchorRef": "6.34",
@@ -2006,7 +3060,18 @@
         267,
         324
       ],
-      "mergedGroupId": "c66"
+      "mergedGroupId": "c65",
+      "confusingLines": [
+        {
+          "groupId": "c65",
+          "confusingLine": "तस्याहम्...",
+          "refs": [
+            "6.30",
+            "6.34",
+            "8.14"
+          ]
+        }
+      ]
     },
     "6.37": {
       "anchorRef": "6.37",
@@ -2025,7 +3090,17 @@
         270,
         273
       ],
-      "mergedGroupId": "c68"
+      "mergedGroupId": "c67",
+      "confusingLines": [
+        {
+          "groupId": "c67",
+          "confusingLine": "कां गतिं कृष्ण गच्छति / दुर्गतिं तात गच्छति",
+          "refs": [
+            "6.37",
+            "6.40"
+          ]
+        }
+      ]
     },
     "6.40": {
       "anchorRef": "6.40",
@@ -2044,7 +3119,17 @@
         270,
         273
       ],
-      "mergedGroupId": "c68"
+      "mergedGroupId": "c67",
+      "confusingLines": [
+        {
+          "groupId": "c67",
+          "confusingLine": "कां गतिं कृष्ण गच्छति / दुर्गतिं तात गच्छति",
+          "refs": [
+            "6.37",
+            "6.40"
+          ]
+        }
+      ]
     },
     "6.42": {
       "anchorRef": "6.42",
@@ -2063,34 +3148,51 @@
         275,
         414
       ],
-      "mergedGroupId": "c69"
+      "mergedGroupId": "c68",
+      "confusingLines": [
+        {
+          "groupId": "c68",
+          "confusingLine": "अथवा योगिनामेव / अथवा बहुनैतेन",
+          "refs": [
+            "6.42",
+            "10.42"
+          ]
+        }
+      ]
     },
     "6.45": {
       "anchorRef": "6.45",
       "anchorVerseOrder": 278,
       "relatedRefs": [
-        "9.32",
         "13.28",
         "16.22"
       ],
       "relatedVerseOrders": [
-        370,
         517,
-        593
+        592
       ],
       "showRefs": [
         "6.45",
-        "9.32",
         "13.28",
         "16.22"
       ],
       "showVerseOrders": [
         278,
-        370,
         517,
-        593
+        592
       ],
-      "mergedGroupId": "c70"
+      "mergedGroupId": "c69",
+      "confusingLines": [
+        {
+          "groupId": "c69",
+          "confusingLine": "ततो याति परां गतिम्",
+          "refs": [
+            "6.45",
+            "13.28",
+            "16.22"
+          ]
+        }
+      ]
     },
     "6.47": {
       "anchorRef": "6.47",
@@ -2101,7 +3203,7 @@
       ],
       "relatedVerseOrders": [
         201,
-        694
+        693
       ],
       "showRefs": [
         "4.39",
@@ -2111,9 +3213,20 @@
       "showVerseOrders": [
         201,
         280,
-        694
+        693
       ],
-      "mergedGroupId": "c49"
+      "mergedGroupId": "c50",
+      "confusingLines": [
+        {
+          "groupId": "c50",
+          "confusingLine": "श्रद्धावान्...",
+          "refs": [
+            "4.39",
+            "6.47",
+            "18.71"
+          ]
+        }
+      ]
     },
     "7.2": {
       "anchorRef": "7.2",
@@ -2132,34 +3245,46 @@
         197,
         282
       ],
-      "mergedGroupId": "c47"
+      "mergedGroupId": "c48",
+      "confusingLines": [
+        {
+          "groupId": "c48",
+          "confusingLine": "यज्ज्ञात्वा न पुनर्मोहम् / यज्ज्ञात्वा नेह भूयोऽन्यत्",
+          "refs": [
+            "4.35",
+            "7.2"
+          ]
+        }
+      ]
     },
     "7.6": {
       "anchorRef": "7.6",
       "anchorVerseOrder": 286,
       "relatedRefs": [
-        "9.6",
-        "10.8",
         "13.1"
       ],
       "relatedVerseOrders": [
-        344,
-        380,
         490
       ],
       "showRefs": [
         "7.6",
-        "9.6",
-        "10.8",
         "13.1"
       ],
       "showVerseOrders": [
         286,
-        344,
-        380,
         490
       ],
-      "mergedGroupId": "c71+c72+c73"
+      "mergedGroupId": "c70",
+      "confusingLines": [
+        {
+          "groupId": "c70",
+          "confusingLine": "एतद्योनीनि भूतानि / एतद्यो वेत्ति तं प्राहुः",
+          "refs": [
+            "7.6",
+            "13.1"
+          ]
+        }
+      ]
     },
     "7.10": {
       "anchorRef": "7.10",
@@ -2182,7 +3307,25 @@
         396,
         408
       ],
-      "mergedGroupId": "c74+c75"
+      "mergedGroupId": "c71+c72",
+      "confusingLines": [
+        {
+          "groupId": "c71",
+          "confusingLine": "विद्धि पार्थ सनातनम् / विद्धि पार्थ बृहस्पतिम्",
+          "refs": [
+            "7.10",
+            "10.24"
+          ]
+        },
+        {
+          "groupId": "c72",
+          "confusingLine": "तेजस्तेजस्विनामहम्",
+          "refs": [
+            "7.10",
+            "10.36"
+          ]
+        }
+      ]
     },
     "7.11": {
       "anchorRef": "7.11",
@@ -2201,7 +3344,17 @@
         291,
         296
       ],
-      "mergedGroupId": "c76"
+      "mergedGroupId": "c73",
+      "confusingLines": [
+        {
+          "groupId": "c73",
+          "confusingLine": "भरतर्षभ",
+          "refs": [
+            "7.11",
+            "7.16"
+          ]
+        }
+      ]
     },
     "7.13": {
       "anchorRef": "7.13",
@@ -2220,7 +3373,17 @@
         293,
         305
       ],
-      "mergedGroupId": "c77"
+      "mergedGroupId": "c74",
+      "confusingLines": [
+        {
+          "groupId": "c74",
+          "confusingLine": "नाभिजानाति माम्... / नाभिजानाति लोको माम्...",
+          "refs": [
+            "7.13",
+            "7.25"
+          ]
+        }
+      ]
     },
     "7.15": {
       "anchorRef": "7.15",
@@ -2239,7 +3402,17 @@
         295,
         300
       ],
-      "mergedGroupId": "c78"
+      "mergedGroupId": "c75",
+      "confusingLines": [
+        {
+          "groupId": "c75",
+          "confusingLine": "प्रपद्यन्ते नराधमाः / प्रपद्यन्तेऽन्यदेवताः",
+          "refs": [
+            "7.15",
+            "7.20"
+          ]
+        }
+      ]
     },
     "7.16": {
       "anchorRef": "7.16",
@@ -2258,7 +3431,17 @@
         291,
         296
       ],
-      "mergedGroupId": "c76"
+      "mergedGroupId": "c73",
+      "confusingLines": [
+        {
+          "groupId": "c73",
+          "confusingLine": "भरतर्षभ",
+          "refs": [
+            "7.11",
+            "7.16"
+          ]
+        }
+      ]
     },
     "7.20": {
       "anchorRef": "7.20",
@@ -2277,7 +3460,17 @@
         295,
         300
       ],
-      "mergedGroupId": "c78"
+      "mergedGroupId": "c75",
+      "confusingLines": [
+        {
+          "groupId": "c75",
+          "confusingLine": "प्रपद्यन्ते नराधमाः / प्रपद्यन्तेऽन्यदेवताः",
+          "refs": [
+            "7.15",
+            "7.20"
+          ]
+        }
+      ]
     },
     "7.24": {
       "anchorRef": "7.24",
@@ -2296,7 +3489,17 @@
         304,
         349
       ],
-      "mergedGroupId": "c79"
+      "mergedGroupId": "c76",
+      "confusingLines": [
+        {
+          "groupId": "c76",
+          "confusingLine": "परं भावमजानन्तः",
+          "refs": [
+            "7.24",
+            "9.11"
+          ]
+        }
+      ]
     },
     "7.25": {
       "anchorRef": "7.25",
@@ -2315,7 +3518,17 @@
         293,
         305
       ],
-      "mergedGroupId": "c77"
+      "mergedGroupId": "c74",
+      "confusingLines": [
+        {
+          "groupId": "c74",
+          "confusingLine": "नाभिजानाति माम्... / नाभिजानाति लोको माम्...",
+          "refs": [
+            "7.13",
+            "7.25"
+          ]
+        }
+      ]
     },
     "7.27": {
       "anchorRef": "7.27",
@@ -2334,7 +3547,17 @@
         307,
         495
       ],
-      "mergedGroupId": "c80"
+      "mergedGroupId": "c77",
+      "confusingLines": [
+        {
+          "groupId": "c77",
+          "confusingLine": "इच्छाद्वेषसमुत्थेन / इच्छा द्वेषः सुखं दुःखम्",
+          "refs": [
+            "7.27",
+            "13.6"
+          ]
+        }
+      ]
     },
     "7.30": {
       "anchorRef": "7.30",
@@ -2357,7 +3580,18 @@
         312,
         320
       ],
-      "mergedGroupId": "c81"
+      "mergedGroupId": "c78",
+      "confusingLines": [
+        {
+          "groupId": "c78",
+          "confusingLine": "प्रयाणकाले",
+          "refs": [
+            "7.30",
+            "8.2",
+            "8.10"
+          ]
+        }
+      ]
     },
     "8.1": {
       "anchorRef": "8.1",
@@ -2380,7 +3614,18 @@
         312,
         314
       ],
-      "mergedGroupId": "c82"
+      "mergedGroupId": "c79",
+      "confusingLines": [
+        {
+          "groupId": "c79",
+          "confusingLine": "अधिभूतम् / अधिदैवम् / अधियज्ञः",
+          "refs": [
+            "8.1",
+            "8.2",
+            "8.4"
+          ]
+        }
+      ]
     },
     "8.2": {
       "anchorRef": "8.2",
@@ -2411,7 +3656,27 @@
         314,
         320
       ],
-      "mergedGroupId": "c81+c82"
+      "mergedGroupId": "c78+c79",
+      "confusingLines": [
+        {
+          "groupId": "c78",
+          "confusingLine": "प्रयाणकाले",
+          "refs": [
+            "7.30",
+            "8.2",
+            "8.10"
+          ]
+        },
+        {
+          "groupId": "c79",
+          "confusingLine": "अधिभूतम् / अधिदैवम् / अधियज्ञः",
+          "refs": [
+            "8.1",
+            "8.2",
+            "8.4"
+          ]
+        }
+      ]
     },
     "8.4": {
       "anchorRef": "8.4",
@@ -2434,7 +3699,18 @@
         312,
         314
       ],
-      "mergedGroupId": "c82"
+      "mergedGroupId": "c79",
+      "confusingLines": [
+        {
+          "groupId": "c79",
+          "confusingLine": "अधिभूतम् / अधिदैवम् / अधियज्ञः",
+          "refs": [
+            "8.1",
+            "8.2",
+            "8.4"
+          ]
+        }
+      ]
     },
     "8.5": {
       "anchorRef": "8.5",
@@ -2453,7 +3729,17 @@
         315,
         323
       ],
-      "mergedGroupId": "c83"
+      "mergedGroupId": "c80",
+      "confusingLines": [
+        {
+          "groupId": "c80",
+          "confusingLine": "यः प्रयाति स मद्भावम् / यः प्रयाति त्यजन्देहम्",
+          "refs": [
+            "8.5",
+            "8.13"
+          ]
+        }
+      ]
     },
     "8.7": {
       "anchorRef": "8.7",
@@ -2466,7 +3752,7 @@
       "relatedVerseOrders": [
         337,
         483,
-        691
+        690
       ],
       "showRefs": [
         "8.7",
@@ -2478,9 +3764,35 @@
         317,
         337,
         483,
-        691
+        690
       ],
-      "mergedGroupId": "c84+c85+c86"
+      "mergedGroupId": "c81+c82+c83",
+      "confusingLines": [
+        {
+          "groupId": "c81",
+          "confusingLine": "तस्मात्सर्वेषु कालेषु",
+          "refs": [
+            "8.7",
+            "8.27"
+          ]
+        },
+        {
+          "groupId": "c82",
+          "confusingLine": "मय्यर्पितमनोबुद्धिः",
+          "refs": [
+            "8.7",
+            "12.14"
+          ]
+        },
+        {
+          "groupId": "c83",
+          "confusingLine": "मामेवैष्यस्यसंशयम् / मामेवैष्यत्यसंशयः",
+          "refs": [
+            "8.7",
+            "18.68"
+          ]
+        }
+      ]
     },
     "8.8": {
       "anchorRef": "8.8",
@@ -2499,7 +3811,17 @@
         318,
         478
       ],
-      "mergedGroupId": "c87"
+      "mergedGroupId": "c84",
+      "confusingLines": [
+        {
+          "groupId": "c84",
+          "confusingLine": "अभ्यासयोगयुक्तेन / अभ्यासयोगेन ततः",
+          "refs": [
+            "8.8",
+            "12.9"
+          ]
+        }
+      ]
     },
     "8.10": {
       "anchorRef": "8.10",
@@ -2522,7 +3844,18 @@
         312,
         320
       ],
-      "mergedGroupId": "c81"
+      "mergedGroupId": "c78",
+      "confusingLines": [
+        {
+          "groupId": "c78",
+          "confusingLine": "प्रयाणकाले",
+          "refs": [
+            "7.30",
+            "8.2",
+            "8.10"
+          ]
+        }
+      ]
     },
     "8.12": {
       "anchorRef": "8.12",
@@ -2541,30 +3874,63 @@
         125,
         322
       ],
-      "mergedGroupId": "c29"
+      "mergedGroupId": "c30",
+      "confusingLines": [
+        {
+          "groupId": "c30",
+          "confusingLine": "कर्मेन्द्रियाणि संयम्य / सर्वद्वाराणि संयम्य",
+          "refs": [
+            "3.6",
+            "8.12"
+          ]
+        }
+      ]
     },
     "8.13": {
       "anchorRef": "8.13",
       "anchorVerseOrder": 323,
       "relatedRefs": [
         "8.5",
-        "9.32"
+        "9.32",
+        "16.22"
       ],
       "relatedVerseOrders": [
         315,
-        370
+        370,
+        592
       ],
       "showRefs": [
         "8.5",
         "8.13",
-        "9.32"
+        "9.32",
+        "16.22"
       ],
       "showVerseOrders": [
         315,
         323,
-        370
+        370,
+        592
       ],
-      "mergedGroupId": "c83+c88"
+      "mergedGroupId": "c80+c85",
+      "confusingLines": [
+        {
+          "groupId": "c80",
+          "confusingLine": "यः प्रयाति स मद्भावम् / यः प्रयाति त्यजन्देहम्",
+          "refs": [
+            "8.5",
+            "8.13"
+          ]
+        },
+        {
+          "groupId": "c85",
+          "confusingLine": "परां गतिम् / परमां गतिम्",
+          "refs": [
+            "8.13",
+            "9.32",
+            "16.22"
+          ]
+        }
+      ]
     },
     "8.14": {
       "anchorRef": "8.14",
@@ -2587,7 +3953,18 @@
         267,
         324
       ],
-      "mergedGroupId": "c66"
+      "mergedGroupId": "c65",
+      "confusingLines": [
+        {
+          "groupId": "c65",
+          "confusingLine": "तस्याहम्...",
+          "refs": [
+            "6.30",
+            "6.34",
+            "8.14"
+          ]
+        }
+      ]
     },
     "8.15": {
       "anchorRef": "8.15",
@@ -2606,7 +3983,17 @@
         325,
         326
       ],
-      "mergedGroupId": "c89"
+      "mergedGroupId": "c86",
+      "confusingLines": [
+        {
+          "groupId": "c86",
+          "confusingLine": "मामुपेत्य पुनर्जन्म",
+          "refs": [
+            "8.15",
+            "8.16"
+          ]
+        }
+      ]
     },
     "8.16": {
       "anchorRef": "8.16",
@@ -2625,7 +4012,17 @@
         325,
         326
       ],
-      "mergedGroupId": "c89"
+      "mergedGroupId": "c86",
+      "confusingLines": [
+        {
+          "groupId": "c86",
+          "confusingLine": "मामुपेत्य पुनर्जन्म",
+          "refs": [
+            "8.15",
+            "8.16"
+          ]
+        }
+      ]
     },
     "8.18": {
       "anchorRef": "8.18",
@@ -2644,7 +4041,17 @@
         328,
         329
       ],
-      "mergedGroupId": "c90"
+      "mergedGroupId": "c87",
+      "confusingLines": [
+        {
+          "groupId": "c87",
+          "confusingLine": "रात्र्यागमे... / प्रभवत्यहरागमे",
+          "refs": [
+            "8.18",
+            "8.19"
+          ]
+        }
+      ]
     },
     "8.19": {
       "anchorRef": "8.19",
@@ -2663,7 +4070,17 @@
         328,
         329
       ],
-      "mergedGroupId": "c90"
+      "mergedGroupId": "c87",
+      "confusingLines": [
+        {
+          "groupId": "c87",
+          "confusingLine": "रात्र्यागमे... / प्रभवत्यहरागमे",
+          "refs": [
+            "8.18",
+            "8.19"
+          ]
+        }
+      ]
     },
     "8.21": {
       "anchorRef": "8.21",
@@ -2672,7 +4089,7 @@
         "15.6"
       ],
       "relatedVerseOrders": [
-        557
+        556
       ],
       "showRefs": [
         "8.21",
@@ -2680,9 +4097,19 @@
       ],
       "showVerseOrders": [
         331,
-        557
+        556
       ],
-      "mergedGroupId": "c91"
+      "mergedGroupId": "c88",
+      "confusingLines": [
+        {
+          "groupId": "c88",
+          "confusingLine": "यं प्राप्य न निवर्तन्ते तद्धाम परमं मम / यद्गत्वा न निवर्तन्ते तद्धाम परमं मम",
+          "refs": [
+            "8.21",
+            "15.6"
+          ]
+        }
+      ]
     },
     "8.22": {
       "anchorRef": "8.22",
@@ -2693,7 +4120,7 @@
       ],
       "relatedVerseOrders": [
         64,
-        669
+        668
       ],
       "showRefs": [
         "2.17",
@@ -2703,9 +4130,20 @@
       "showVerseOrders": [
         64,
         332,
-        669
+        668
       ],
-      "mergedGroupId": "c11"
+      "mergedGroupId": "c11",
+      "confusingLines": [
+        {
+          "groupId": "c11",
+          "confusingLine": "येन सर्वमिदं ततम्",
+          "refs": [
+            "2.17",
+            "8.22",
+            "18.46"
+          ]
+        }
+      ]
     },
     "8.23": {
       "anchorRef": "8.23",
@@ -2724,7 +4162,17 @@
         333,
         373
       ],
-      "mergedGroupId": "c92"
+      "mergedGroupId": "c89",
+      "confusingLines": [
+        {
+          "groupId": "c89",
+          "confusingLine": "वक्ष्यामि भरतर्षभ / वक्ष्यामि हितकाम्यया",
+          "refs": [
+            "8.23",
+            "10.1"
+          ]
+        }
+      ]
     },
     "8.24": {
       "anchorRef": "8.24",
@@ -2743,7 +4191,17 @@
         334,
         335
       ],
-      "mergedGroupId": "c93"
+      "mergedGroupId": "c90",
+      "confusingLines": [
+        {
+          "groupId": "c90",
+          "confusingLine": "षण्मासा उत्तरायणम् / षण्मासा दक्षिणायनम्",
+          "refs": [
+            "8.24",
+            "8.25"
+          ]
+        }
+      ]
     },
     "8.25": {
       "anchorRef": "8.25",
@@ -2762,7 +4220,17 @@
         334,
         335
       ],
-      "mergedGroupId": "c93"
+      "mergedGroupId": "c90",
+      "confusingLines": [
+        {
+          "groupId": "c90",
+          "confusingLine": "षण्मासा उत्तरायणम् / षण्मासा दक्षिणायनम्",
+          "refs": [
+            "8.24",
+            "8.25"
+          ]
+        }
+      ]
     },
     "8.27": {
       "anchorRef": "8.27",
@@ -2781,7 +4249,17 @@
         317,
         337
       ],
-      "mergedGroupId": "c84"
+      "mergedGroupId": "c81",
+      "confusingLines": [
+        {
+          "groupId": "c81",
+          "confusingLine": "तस्मात्सर्वेषु कालेषु",
+          "refs": [
+            "8.7",
+            "8.27"
+          ]
+        }
+      ]
     },
     "9.1": {
       "anchorRef": "9.1",
@@ -2794,9 +4272,9 @@
       ],
       "relatedVerseOrders": [
         178,
-        571,
-        687,
-        698
+        570,
+        686,
+        697
       ],
       "showRefs": [
         "4.16",
@@ -2808,11 +4286,31 @@
       "showVerseOrders": [
         178,
         339,
-        571,
-        687,
-        698
+        570,
+        686,
+        697
       ],
-      "mergedGroupId": "c137+c43"
+      "mergedGroupId": "c44+c127",
+      "confusingLines": [
+        {
+          "groupId": "c44",
+          "confusingLine": "यज्ज्ञात्वा मोक्ष्यसेऽशुभात्",
+          "refs": [
+            "4.16",
+            "9.1"
+          ]
+        },
+        {
+          "groupId": "c127",
+          "confusingLine": "गुह्यतमम्",
+          "refs": [
+            "9.1",
+            "15.20",
+            "18.64",
+            "18.75"
+          ]
+        }
+      ]
     },
     "9.4": {
       "anchorRef": "9.4",
@@ -2831,7 +4329,17 @@
         342,
         344
       ],
-      "mergedGroupId": "c94"
+      "mergedGroupId": "c91",
+      "confusingLines": [
+        {
+          "groupId": "c91",
+          "confusingLine": "मत्स्थानि सर्वभूतानि / मत्स्थानीत्युपधारय",
+          "refs": [
+            "9.4",
+            "9.6"
+          ]
+        }
+      ]
     },
     "9.5": {
       "anchorRef": "9.5",
@@ -2850,49 +4358,46 @@
         343,
         422
       ],
-      "mergedGroupId": "c95"
+      "mergedGroupId": "c92",
+      "confusingLines": [
+        {
+          "groupId": "c92",
+          "confusingLine": "पश्य मे योगमैश्वरम्",
+          "refs": [
+            "9.5",
+            "11.8"
+          ]
+        }
+      ]
     },
     "9.6": {
       "anchorRef": "9.6",
       "anchorVerseOrder": 344,
       "relatedRefs": [
-        "7.6",
         "9.4"
       ],
       "relatedVerseOrders": [
-        286,
         342
       ],
       "showRefs": [
-        "7.6",
         "9.4",
         "9.6"
       ],
       "showVerseOrders": [
-        286,
         342,
         344
       ],
-      "mergedGroupId": "c71+c94"
-    },
-    "9.7": {
-      "anchorRef": "9.7",
-      "anchorVerseOrder": 345,
-      "relatedRefs": [
-        "18.61"
-      ],
-      "relatedVerseOrders": [
-        684
-      ],
-      "showRefs": [
-        "9.7",
-        "18.61"
-      ],
-      "showVerseOrders": [
-        345,
-        684
-      ],
-      "mergedGroupId": "c96"
+      "mergedGroupId": "c91",
+      "confusingLines": [
+        {
+          "groupId": "c91",
+          "confusingLine": "मत्स्थानि सर्वभूतानि / मत्स्थानीत्युपधारय",
+          "refs": [
+            "9.4",
+            "9.6"
+          ]
+        }
+      ]
     },
     "9.8": {
       "anchorRef": "9.8",
@@ -2911,7 +4416,17 @@
         168,
         346
       ],
-      "mergedGroupId": "c41"
+      "mergedGroupId": "c42",
+      "confusingLines": [
+        {
+          "groupId": "c42",
+          "confusingLine": "प्रकृतिं स्वामधिष्ठाय / प्रकृतिं स्वामवष्टभ्य",
+          "refs": [
+            "4.6",
+            "9.8"
+          ]
+        }
+      ]
     },
     "9.9": {
       "anchorRef": "9.9",
@@ -2922,7 +4437,7 @@
       ],
       "relatedVerseOrders": [
         203,
-        547
+        546
       ],
       "showRefs": [
         "4.41",
@@ -2932,9 +4447,27 @@
       "showVerseOrders": [
         203,
         347,
-        547
+        546
       ],
-      "mergedGroupId": "c50+c97"
+      "mergedGroupId": "c51+c93",
+      "confusingLines": [
+        {
+          "groupId": "c51",
+          "confusingLine": "निबध्नन्ति धनञ्जय",
+          "refs": [
+            "4.41",
+            "9.9"
+          ]
+        },
+        {
+          "groupId": "c93",
+          "confusingLine": "उदासीनवदासीनम् / उदासीनवदासीनः",
+          "refs": [
+            "9.9",
+            "14.23"
+          ]
+        }
+      ]
     },
     "9.10": {
       "anchorRef": "9.10",
@@ -2953,7 +4486,17 @@
         348,
         361
       ],
-      "mergedGroupId": "c98"
+      "mergedGroupId": "c94",
+      "confusingLines": [
+        {
+          "groupId": "c94",
+          "confusingLine": "कौन्तेय...",
+          "refs": [
+            "9.10",
+            "9.23"
+          ]
+        }
+      ]
     },
     "9.11": {
       "anchorRef": "9.11",
@@ -2972,7 +4515,17 @@
         304,
         349
       ],
-      "mergedGroupId": "c79"
+      "mergedGroupId": "c76",
+      "confusingLines": [
+        {
+          "groupId": "c76",
+          "confusingLine": "परं भावमजानन्तः",
+          "refs": [
+            "7.24",
+            "9.11"
+          ]
+        }
+      ]
     },
     "9.14": {
       "anchorRef": "9.14",
@@ -2991,7 +4544,17 @@
         352,
         471
       ],
-      "mergedGroupId": "c99"
+      "mergedGroupId": "c95",
+      "confusingLines": [
+        {
+          "groupId": "c95",
+          "confusingLine": "नित्ययुक्ता उपासते",
+          "refs": [
+            "9.14",
+            "12.2"
+          ]
+        }
+      ]
     },
     "9.16": {
       "anchorRef": "9.16",
@@ -3010,7 +4573,17 @@
         354,
         362
       ],
-      "mergedGroupId": "c100"
+      "mergedGroupId": "c96",
+      "confusingLines": [
+        {
+          "groupId": "c96",
+          "confusingLine": "अहं क्रतुर्... / अहं हि सर्वयज्ञानाम्",
+          "refs": [
+            "9.16",
+            "9.24"
+          ]
+        }
+      ]
     },
     "9.23": {
       "anchorRef": "9.23",
@@ -3021,7 +4594,7 @@
       ],
       "relatedVerseOrders": [
         348,
-        596
+        595
       ],
       "showRefs": [
         "9.10",
@@ -3031,9 +4604,27 @@
       "showVerseOrders": [
         348,
         361,
-        596
+        595
       ],
-      "mergedGroupId": "c101+c98"
+      "mergedGroupId": "c94+c97",
+      "confusingLines": [
+        {
+          "groupId": "c94",
+          "confusingLine": "कौन्तेय...",
+          "refs": [
+            "9.10",
+            "9.23"
+          ]
+        },
+        {
+          "groupId": "c97",
+          "confusingLine": "यजन्ते श्रद्धयान्विताः",
+          "refs": [
+            "9.23",
+            "17.1"
+          ]
+        }
+      ]
     },
     "9.24": {
       "anchorRef": "9.24",
@@ -3052,7 +4643,17 @@
         354,
         362
       ],
-      "mergedGroupId": "c100"
+      "mergedGroupId": "c96",
+      "confusingLines": [
+        {
+          "groupId": "c96",
+          "confusingLine": "अहं क्रतुर्... / अहं हि सर्वयज्ञानाम्",
+          "refs": [
+            "9.16",
+            "9.24"
+          ]
+        }
+      ]
     },
     "9.28": {
       "anchorRef": "9.28",
@@ -3075,7 +4676,25 @@
         366,
         486
       ],
-      "mergedGroupId": "c102+c54"
+      "mergedGroupId": "c55+c98",
+      "confusingLines": [
+        {
+          "groupId": "c55",
+          "confusingLine": "स ब्रह्मयोगयुक्तात्मा / सन्न्यासयोगयुक्तात्मा",
+          "refs": [
+            "5.21",
+            "9.28"
+          ]
+        },
+        {
+          "groupId": "c98",
+          "confusingLine": "शुभाशुभफलैः / शुभाशुभपरित्यागी",
+          "refs": [
+            "9.28",
+            "12.17"
+          ]
+        }
+      ]
     },
     "9.31": {
       "anchorRef": "9.31",
@@ -3094,38 +4713,51 @@
         174,
         369
       ],
-      "mergedGroupId": "c42"
+      "mergedGroupId": "c43",
+      "confusingLines": [
+        {
+          "groupId": "c43",
+          "confusingLine": "क्षिप्रं हि मानुषे लोके / क्षिप्रं भवति धर्मात्मा",
+          "refs": [
+            "4.12",
+            "9.31"
+          ]
+        }
+      ]
     },
     "9.32": {
       "anchorRef": "9.32",
       "anchorVerseOrder": 370,
       "relatedRefs": [
-        "6.45",
         "8.13",
-        "13.28",
         "16.22"
       ],
       "relatedVerseOrders": [
-        278,
         323,
-        517,
-        593
+        592
       ],
       "showRefs": [
-        "6.45",
         "8.13",
         "9.32",
-        "13.28",
         "16.22"
       ],
       "showVerseOrders": [
-        278,
         323,
         370,
-        517,
-        593
+        592
       ],
-      "mergedGroupId": "c70+c88"
+      "mergedGroupId": "c85",
+      "confusingLines": [
+        {
+          "groupId": "c85",
+          "confusingLine": "परां गतिम् / परमां गतिम्",
+          "refs": [
+            "8.13",
+            "9.32",
+            "16.22"
+          ]
+        }
+      ]
     },
     "9.34": {
       "anchorRef": "9.34",
@@ -3134,7 +4766,7 @@
         "18.65"
       ],
       "relatedVerseOrders": [
-        688
+        687
       ],
       "showRefs": [
         "9.34",
@@ -3142,9 +4774,19 @@
       ],
       "showVerseOrders": [
         372,
-        688
+        687
       ],
-      "mergedGroupId": "c103"
+      "mergedGroupId": "c99",
+      "confusingLines": [
+        {
+          "groupId": "c99",
+          "confusingLine": "मन्मना भव मद्भक्तो मद्याजी मां नमस्कुरु",
+          "refs": [
+            "9.34",
+            "18.65"
+          ]
+        }
+      ]
     },
     "10.1": {
       "anchorRef": "10.1",
@@ -3155,7 +4797,7 @@
       ],
       "relatedVerseOrders": [
         333,
-        687
+        686
       ],
       "showRefs": [
         "8.23",
@@ -3165,9 +4807,27 @@
       "showVerseOrders": [
         333,
         373,
-        687
+        686
       ],
-      "mergedGroupId": "c104+c92"
+      "mergedGroupId": "c89+c100",
+      "confusingLines": [
+        {
+          "groupId": "c89",
+          "confusingLine": "वक्ष्यामि भरतर्षभ / वक्ष्यामि हितकाम्यया",
+          "refs": [
+            "8.23",
+            "10.1"
+          ]
+        },
+        {
+          "groupId": "c100",
+          "confusingLine": "भूयः शृणु मे परमं वचः",
+          "refs": [
+            "10.1",
+            "18.64"
+          ]
+        }
+      ]
     },
     "10.3": {
       "anchorRef": "10.3",
@@ -3178,7 +4838,7 @@
       ],
       "relatedVerseOrders": [
         233,
-        570
+        569
       ],
       "showRefs": [
         "5.29",
@@ -3188,9 +4848,27 @@
       "showVerseOrders": [
         233,
         375,
-        570
+        569
       ],
-      "mergedGroupId": "c105+c106"
+      "mergedGroupId": "c59+c101",
+      "confusingLines": [
+        {
+          "groupId": "c59",
+          "confusingLine": "सर्वलोकमहेश्वरम् / लोकमहेश्वरम्",
+          "refs": [
+            "5.29",
+            "10.3"
+          ]
+        },
+        {
+          "groupId": "c101",
+          "confusingLine": "यो मामजमनादिं च / यो मामेवमसम्मूढः",
+          "refs": [
+            "10.3",
+            "15.19"
+          ]
+        }
+      ]
     },
     "10.5": {
       "anchorRef": "10.5",
@@ -3199,7 +4877,7 @@
         "16.2"
       ],
       "relatedVerseOrders": [
-        573
+        572
       ],
       "showRefs": [
         "10.5",
@@ -3207,28 +4885,19 @@
       ],
       "showVerseOrders": [
         377,
-        573
+        572
       ],
-      "mergedGroupId": "c107"
-    },
-    "10.8": {
-      "anchorRef": "10.8",
-      "anchorVerseOrder": 380,
-      "relatedRefs": [
-        "7.6"
-      ],
-      "relatedVerseOrders": [
-        286
-      ],
-      "showRefs": [
-        "7.6",
-        "10.8"
-      ],
-      "showVerseOrders": [
-        286,
-        380
-      ],
-      "mergedGroupId": "c72"
+      "mergedGroupId": "c102",
+      "confusingLines": [
+        {
+          "groupId": "c102",
+          "confusingLine": "अहिंसा...",
+          "refs": [
+            "10.5",
+            "16.2"
+          ]
+        }
+      ]
     },
     "10.9": {
       "anchorRef": "10.9",
@@ -3237,7 +4906,7 @@
         "18.58"
       ],
       "relatedVerseOrders": [
-        681
+        680
       ],
       "showRefs": [
         "10.9",
@@ -3245,9 +4914,19 @@
       ],
       "showVerseOrders": [
         381,
-        681
+        680
       ],
-      "mergedGroupId": "c108"
+      "mergedGroupId": "c103",
+      "confusingLines": [
+        {
+          "groupId": "c103",
+          "confusingLine": "मच्चित्ता मद्गतप्राणाः / मच्चित्तः सर्वदुर्गाणि",
+          "refs": [
+            "10.9",
+            "18.58"
+          ]
+        }
+      ]
     },
     "10.16": {
       "anchorRef": "10.16",
@@ -3266,7 +4945,17 @@
         388,
         391
       ],
-      "mergedGroupId": "c109"
+      "mergedGroupId": "c104",
+      "confusingLines": [
+        {
+          "groupId": "c104",
+          "confusingLine": "दिव्या ह्यात्मविभूतयः",
+          "refs": [
+            "10.16",
+            "10.19"
+          ]
+        }
+      ]
     },
     "10.19": {
       "anchorRef": "10.19",
@@ -3285,7 +4974,17 @@
         388,
         391
       ],
-      "mergedGroupId": "c109"
+      "mergedGroupId": "c104",
+      "confusingLines": [
+        {
+          "groupId": "c104",
+          "confusingLine": "दिव्या ह्यात्मविभूतयः",
+          "refs": [
+            "10.16",
+            "10.19"
+          ]
+        }
+      ]
     },
     "10.24": {
       "anchorRef": "10.24",
@@ -3304,26 +5003,17 @@
         290,
         396
       ],
-      "mergedGroupId": "c74"
-    },
-    "10.32": {
-      "anchorRef": "10.32",
-      "anchorVerseOrder": 404,
-      "relatedRefs": [
-        "10.39"
-      ],
-      "relatedVerseOrders": [
-        411
-      ],
-      "showRefs": [
-        "10.32",
-        "10.39"
-      ],
-      "showVerseOrders": [
-        404,
-        411
-      ],
-      "mergedGroupId": "c110"
+      "mergedGroupId": "c71",
+      "confusingLines": [
+        {
+          "groupId": "c71",
+          "confusingLine": "विद्धि पार्थ सनातनम् / विद्धि पार्थ बृहस्पतिम्",
+          "refs": [
+            "7.10",
+            "10.24"
+          ]
+        }
+      ]
     },
     "10.36": {
       "anchorRef": "10.36",
@@ -3342,30 +5032,46 @@
         290,
         408
       ],
-      "mergedGroupId": "c75"
+      "mergedGroupId": "c72",
+      "confusingLines": [
+        {
+          "groupId": "c72",
+          "confusingLine": "तेजस्तेजस्विनामहम्",
+          "refs": [
+            "7.10",
+            "10.36"
+          ]
+        }
+      ]
     },
     "10.39": {
       "anchorRef": "10.39",
       "anchorVerseOrder": 411,
       "relatedRefs": [
-        "10.32",
         "18.40"
       ],
       "relatedVerseOrders": [
-        404,
-        663
+        662
       ],
       "showRefs": [
-        "10.32",
         "10.39",
         "18.40"
       ],
       "showVerseOrders": [
-        404,
         411,
-        663
+        662
       ],
-      "mergedGroupId": "c110+c111"
+      "mergedGroupId": "c105",
+      "confusingLines": [
+        {
+          "groupId": "c105",
+          "confusingLine": "न तदस्ति विना यत्स्यात् / न तदस्ति पृथिव्यां वा",
+          "refs": [
+            "10.39",
+            "18.40"
+          ]
+        }
+      ]
     },
     "10.42": {
       "anchorRef": "10.42",
@@ -3384,7 +5090,17 @@
         275,
         414
       ],
-      "mergedGroupId": "c69"
+      "mergedGroupId": "c68",
+      "confusingLines": [
+        {
+          "groupId": "c68",
+          "confusingLine": "अथवा योगिनामेव / अथवा बहुनैतेन",
+          "refs": [
+            "6.42",
+            "10.42"
+          ]
+        }
+      ]
     },
     "11.7": {
       "anchorRef": "11.7",
@@ -3403,7 +5119,17 @@
         421,
         427
       ],
-      "mergedGroupId": "c112"
+      "mergedGroupId": "c106",
+      "confusingLines": [
+        {
+          "groupId": "c106",
+          "confusingLine": "इहैकस्थं जगत्कृत्स्नम् / तत्रैकस्थं जगत्कृत्स्नम्",
+          "refs": [
+            "11.7",
+            "11.13"
+          ]
+        }
+      ]
     },
     "11.8": {
       "anchorRef": "11.8",
@@ -3422,7 +5148,17 @@
         343,
         422
       ],
-      "mergedGroupId": "c95"
+      "mergedGroupId": "c92",
+      "confusingLines": [
+        {
+          "groupId": "c92",
+          "confusingLine": "पश्य मे योगमैश्वरम्",
+          "refs": [
+            "9.5",
+            "11.8"
+          ]
+        }
+      ]
     },
     "11.9": {
       "anchorRef": "11.9",
@@ -3449,7 +5185,26 @@
         56,
         423
       ],
-      "mergedGroupId": "c3+c6"
+      "mergedGroupId": "c3+c6",
+      "confusingLines": [
+        {
+          "groupId": "c3",
+          "confusingLine": "एवमुक्तो हृषीकेशः / एवमुक्त्वा हृषीकेशं / एवमुक्त्वा ततो राजन्",
+          "refs": [
+            "1.24",
+            "2.9",
+            "11.9"
+          ]
+        },
+        {
+          "groupId": "c6",
+          "confusingLine": "सञ्जय उवाच: एवमुक्त्वा...",
+          "refs": [
+            "1.47",
+            "11.9"
+          ]
+        }
+      ]
     },
     "11.13": {
       "anchorRef": "11.13",
@@ -3468,7 +5223,17 @@
         421,
         427
       ],
-      "mergedGroupId": "c112"
+      "mergedGroupId": "c106",
+      "confusingLines": [
+        {
+          "groupId": "c106",
+          "confusingLine": "इहैकस्थं जगत्कृत्स्नम् / तत्रैकस्थं जगत्कृत्स्नम्",
+          "refs": [
+            "11.7",
+            "11.13"
+          ]
+        }
+      ]
     },
     "11.16": {
       "anchorRef": "11.16",
@@ -3491,7 +5256,18 @@
         431,
         433
       ],
-      "mergedGroupId": "c113"
+      "mergedGroupId": "c107",
+      "confusingLines": [
+        {
+          "groupId": "c107",
+          "confusingLine": "पश्यामि त्वाम्...",
+          "refs": [
+            "11.16",
+            "11.17",
+            "11.19"
+          ]
+        }
+      ]
     },
     "11.17": {
       "anchorRef": "11.17",
@@ -3518,7 +5294,26 @@
         433,
         460
       ],
-      "mergedGroupId": "c113+c114"
+      "mergedGroupId": "c107+c108",
+      "confusingLines": [
+        {
+          "groupId": "c107",
+          "confusingLine": "पश्यामि त्वाम्...",
+          "refs": [
+            "11.16",
+            "11.17",
+            "11.19"
+          ]
+        },
+        {
+          "groupId": "c108",
+          "confusingLine": "किरीटिनं गदिनं चक्रिणं च / किरीटिनं गदिनं चक्रहस्तम्",
+          "refs": [
+            "11.17",
+            "11.46"
+          ]
+        }
+      ]
     },
     "11.18": {
       "anchorRef": "11.18",
@@ -3537,7 +5332,17 @@
         432,
         452
       ],
-      "mergedGroupId": "c115"
+      "mergedGroupId": "c109",
+      "confusingLines": [
+        {
+          "groupId": "c109",
+          "confusingLine": "त्वमस्य विश्वस्य परं निधानम्",
+          "refs": [
+            "11.18",
+            "11.38"
+          ]
+        }
+      ]
     },
     "11.19": {
       "anchorRef": "11.19",
@@ -3560,7 +5365,18 @@
         431,
         433
       ],
-      "mergedGroupId": "c113"
+      "mergedGroupId": "c107",
+      "confusingLines": [
+        {
+          "groupId": "c107",
+          "confusingLine": "पश्यामि त्वाम्...",
+          "refs": [
+            "11.16",
+            "11.17",
+            "11.19"
+          ]
+        }
+      ]
     },
     "11.21": {
       "anchorRef": "11.21",
@@ -3579,7 +5395,17 @@
         435,
         440
       ],
-      "mergedGroupId": "c116"
+      "mergedGroupId": "c110",
+      "confusingLines": [
+        {
+          "groupId": "c110",
+          "confusingLine": "अमी हि त्वा... / अमी च त्वाम्...",
+          "refs": [
+            "11.21",
+            "11.26"
+          ]
+        }
+      ]
     },
     "11.25": {
       "anchorRef": "11.25",
@@ -3598,7 +5424,17 @@
         439,
         459
       ],
-      "mergedGroupId": "c117"
+      "mergedGroupId": "c111",
+      "confusingLines": [
+        {
+          "groupId": "c111",
+          "confusingLine": "प्रसीद देवेश जगन्निवास",
+          "refs": [
+            "11.25",
+            "11.45"
+          ]
+        }
+      ]
     },
     "11.26": {
       "anchorRef": "11.26",
@@ -3617,7 +5453,17 @@
         435,
         440
       ],
-      "mergedGroupId": "c116"
+      "mergedGroupId": "c110",
+      "confusingLines": [
+        {
+          "groupId": "c110",
+          "confusingLine": "अमी हि त्वा... / अमी च त्वाम्...",
+          "refs": [
+            "11.21",
+            "11.26"
+          ]
+        }
+      ]
     },
     "11.28": {
       "anchorRef": "11.28",
@@ -3636,7 +5482,17 @@
         442,
         443
       ],
-      "mergedGroupId": "c118"
+      "mergedGroupId": "c112",
+      "confusingLines": [
+        {
+          "groupId": "c112",
+          "confusingLine": "यथा नदीनां... / यथा प्रदीप्तं...",
+          "refs": [
+            "11.28",
+            "11.29"
+          ]
+        }
+      ]
     },
     "11.29": {
       "anchorRef": "11.29",
@@ -3655,7 +5511,17 @@
         442,
         443
       ],
-      "mergedGroupId": "c118"
+      "mergedGroupId": "c112",
+      "confusingLines": [
+        {
+          "groupId": "c112",
+          "confusingLine": "यथा नदीनां... / यथा प्रदीप्तं...",
+          "refs": [
+            "11.28",
+            "11.29"
+          ]
+        }
+      ]
     },
     "11.31": {
       "anchorRef": "11.31",
@@ -3674,7 +5540,17 @@
         445,
         454
       ],
-      "mergedGroupId": "c119"
+      "mergedGroupId": "c113",
+      "confusingLines": [
+        {
+          "groupId": "c113",
+          "confusingLine": "नमोऽस्तु ते देववर प्रसीद / नमोऽस्तु ते सर्वत एव सर्व",
+          "refs": [
+            "11.31",
+            "11.40"
+          ]
+        }
+      ]
     },
     "11.32": {
       "anchorRef": "11.32",
@@ -3693,7 +5569,17 @@
         53,
         446
       ],
-      "mergedGroupId": "c8"
+      "mergedGroupId": "c8",
+      "confusingLines": [
+        {
+          "groupId": "c8",
+          "confusingLine": "तेऽवस्थिताः प्रमुखे धार्तराष्ट्राः / येऽवस्थिताः प्रत्यनीकेषु योधाः",
+          "refs": [
+            "2.6",
+            "11.32"
+          ]
+        }
+      ]
     },
     "11.38": {
       "anchorRef": "11.38",
@@ -3712,7 +5598,17 @@
         432,
         452
       ],
-      "mergedGroupId": "c115"
+      "mergedGroupId": "c109",
+      "confusingLines": [
+        {
+          "groupId": "c109",
+          "confusingLine": "त्वमस्य विश्वस्य परं निधानम्",
+          "refs": [
+            "11.18",
+            "11.38"
+          ]
+        }
+      ]
     },
     "11.40": {
       "anchorRef": "11.40",
@@ -3731,7 +5627,17 @@
         445,
         454
       ],
-      "mergedGroupId": "c119"
+      "mergedGroupId": "c113",
+      "confusingLines": [
+        {
+          "groupId": "c113",
+          "confusingLine": "नमोऽस्तु ते देववर प्रसीद / नमोऽस्तु ते सर्वत एव सर्व",
+          "refs": [
+            "11.31",
+            "11.40"
+          ]
+        }
+      ]
     },
     "11.45": {
       "anchorRef": "11.45",
@@ -3754,7 +5660,25 @@
         459,
         463
       ],
-      "mergedGroupId": "c117+c120"
+      "mergedGroupId": "c111+c114",
+      "confusingLines": [
+        {
+          "groupId": "c111",
+          "confusingLine": "प्रसीद देवेश जगन्निवास",
+          "refs": [
+            "11.25",
+            "11.45"
+          ]
+        },
+        {
+          "groupId": "c114",
+          "confusingLine": "तदेव मे दर्शय देव रूपम् / तदेव मे रूपमिदं प्रपश्य",
+          "refs": [
+            "11.45",
+            "11.49"
+          ]
+        }
+      ]
     },
     "11.46": {
       "anchorRef": "11.46",
@@ -3773,7 +5697,17 @@
         431,
         460
       ],
-      "mergedGroupId": "c114"
+      "mergedGroupId": "c108",
+      "confusingLines": [
+        {
+          "groupId": "c108",
+          "confusingLine": "किरीटिनं गदिनं चक्रिणं च / किरीटिनं गदिनं चक्रहस्तम्",
+          "refs": [
+            "11.17",
+            "11.46"
+          ]
+        }
+      ]
     },
     "11.49": {
       "anchorRef": "11.49",
@@ -3792,7 +5726,17 @@
         459,
         463
       ],
-      "mergedGroupId": "c120"
+      "mergedGroupId": "c114",
+      "confusingLines": [
+        {
+          "groupId": "c114",
+          "confusingLine": "तदेव मे दर्शय देव रूपम् / तदेव मे रूपमिदं प्रपश्य",
+          "refs": [
+            "11.45",
+            "11.49"
+          ]
+        }
+      ]
     },
     "11.51": {
       "anchorRef": "11.51",
@@ -3811,7 +5755,17 @@
         28,
         465
       ],
-      "mergedGroupId": "c4"
+      "mergedGroupId": "c4",
+      "confusingLines": [
+        {
+          "groupId": "c4",
+          "confusingLine": "दृष्ट्वेमं स्वजनं कृष्ण / दृष्ट्वेदं मानुषं रूपं",
+          "refs": [
+            "1.28",
+            "11.51"
+          ]
+        }
+      ]
     },
     "11.52": {
       "anchorRef": "11.52",
@@ -3830,7 +5784,17 @@
         466,
         467
       ],
-      "mergedGroupId": "c121"
+      "mergedGroupId": "c115",
+      "confusingLines": [
+        {
+          "groupId": "c115",
+          "confusingLine": "दृष्टवानसि",
+          "refs": [
+            "11.52",
+            "11.53"
+          ]
+        }
+      ]
     },
     "11.53": {
       "anchorRef": "11.53",
@@ -3849,7 +5813,17 @@
         466,
         467
       ],
-      "mergedGroupId": "c121"
+      "mergedGroupId": "c115",
+      "confusingLines": [
+        {
+          "groupId": "c115",
+          "confusingLine": "दृष्टवानसि",
+          "refs": [
+            "11.52",
+            "11.53"
+          ]
+        }
+      ]
     },
     "12.2": {
       "anchorRef": "12.2",
@@ -3868,7 +5842,17 @@
         352,
         471
       ],
-      "mergedGroupId": "c99"
+      "mergedGroupId": "c95",
+      "confusingLines": [
+        {
+          "groupId": "c95",
+          "confusingLine": "नित्ययुक्ता उपासते",
+          "refs": [
+            "9.14",
+            "12.2"
+          ]
+        }
+      ]
     },
     "12.4": {
       "anchorRef": "12.4",
@@ -3891,7 +5875,25 @@
         262,
         473
       ],
-      "mergedGroupId": "c56+c65"
+      "mergedGroupId": "c57+c64",
+      "confusingLines": [
+        {
+          "groupId": "c57",
+          "confusingLine": "सर्वभूतहिते रताः",
+          "refs": [
+            "5.25",
+            "12.4"
+          ]
+        },
+        {
+          "groupId": "c64",
+          "confusingLine": "सर्वत्र समदर्शनः / सर्वत्र समबुद्धयः",
+          "refs": [
+            "6.29",
+            "12.4"
+          ]
+        }
+      ]
     },
     "12.6": {
       "anchorRef": "12.6",
@@ -3900,7 +5902,7 @@
         "18.57"
       ],
       "relatedVerseOrders": [
-        680
+        679
       ],
       "showRefs": [
         "12.6",
@@ -3908,9 +5910,19 @@
       ],
       "showVerseOrders": [
         475,
-        680
+        679
       ],
-      "mergedGroupId": "c122"
+      "mergedGroupId": "c116",
+      "confusingLines": [
+        {
+          "groupId": "c116",
+          "confusingLine": "सर्वकर्माणि मयि सन्न्यस्य मत्परः",
+          "refs": [
+            "12.6",
+            "18.57"
+          ]
+        }
+      ]
     },
     "12.9": {
       "anchorRef": "12.9",
@@ -3929,7 +5941,17 @@
         318,
         478
       ],
-      "mergedGroupId": "c87"
+      "mergedGroupId": "c84",
+      "confusingLines": [
+        {
+          "groupId": "c84",
+          "confusingLine": "अभ्यासयोगयुक्तेन / अभ्यासयोगेन ततः",
+          "refs": [
+            "8.8",
+            "12.9"
+          ]
+        }
+      ]
     },
     "12.11": {
       "anchorRef": "12.11",
@@ -3938,7 +5960,7 @@
         "18.2"
       ],
       "relatedVerseOrders": [
-        625
+        624
       ],
       "showRefs": [
         "12.11",
@@ -3946,9 +5968,19 @@
       ],
       "showVerseOrders": [
         480,
-        625
+        624
       ],
-      "mergedGroupId": "c123"
+      "mergedGroupId": "c117",
+      "confusingLines": [
+        {
+          "groupId": "c117",
+          "confusingLine": "सर्वकर्मफलत्यागम्",
+          "refs": [
+            "12.11",
+            "18.2"
+          ]
+        }
+      ]
     },
     "12.13": {
       "anchorRef": "12.13",
@@ -3961,7 +5993,7 @@
       "relatedVerseOrders": [
         62,
         118,
-        548
+        547
       ],
       "showRefs": [
         "2.15",
@@ -3973,9 +6005,28 @@
         62,
         118,
         482,
-        548
+        547
       ],
-      "mergedGroupId": "c10+c27"
+      "mergedGroupId": "c10+c28",
+      "confusingLines": [
+        {
+          "groupId": "c10",
+          "confusingLine": "समदुःखसुखम् / समदुःखसुखः",
+          "refs": [
+            "2.15",
+            "12.13",
+            "14.24"
+          ]
+        },
+        {
+          "groupId": "c28",
+          "confusingLine": "निर्ममो निरहङ्कारः",
+          "refs": [
+            "2.71",
+            "12.13"
+          ]
+        }
+      ]
     },
     "12.14": {
       "anchorRef": "12.14",
@@ -3994,7 +6045,17 @@
         317,
         483
       ],
-      "mergedGroupId": "c85"
+      "mergedGroupId": "c82",
+      "confusingLines": [
+        {
+          "groupId": "c82",
+          "confusingLine": "मय्यर्पितमनोबुद्धिः",
+          "refs": [
+            "8.7",
+            "12.14"
+          ]
+        }
+      ]
     },
     "12.16": {
       "anchorRef": "12.16",
@@ -4003,7 +6064,7 @@
         "14.25"
       ],
       "relatedVerseOrders": [
-        549
+        548
       ],
       "showRefs": [
         "12.16",
@@ -4011,36 +6072,48 @@
       ],
       "showVerseOrders": [
         485,
-        549
+        548
       ],
-      "mergedGroupId": "c124"
+      "mergedGroupId": "c118",
+      "confusingLines": [
+        {
+          "groupId": "c118",
+          "confusingLine": "सर्वारम्भपरित्यागी",
+          "refs": [
+            "12.16",
+            "14.25"
+          ]
+        }
+      ]
     },
     "12.17": {
       "anchorRef": "12.17",
       "anchorVerseOrder": 486,
       "relatedRefs": [
-        "9.28",
-        "13.27",
-        "18.54"
+        "9.28"
       ],
       "relatedVerseOrders": [
-        366,
-        516,
-        677
+        366
       ],
       "showRefs": [
         "9.28",
-        "12.17",
-        "13.27",
-        "18.54"
+        "12.17"
       ],
       "showVerseOrders": [
         366,
-        486,
-        516,
-        677
+        486
       ],
-      "mergedGroupId": "c102+c125"
+      "mergedGroupId": "c98",
+      "confusingLines": [
+        {
+          "groupId": "c98",
+          "confusingLine": "शुभाशुभफलैः / शुभाशुभपरित्यागी",
+          "refs": [
+            "9.28",
+            "12.17"
+          ]
+        }
+      ]
     },
     "12.18": {
       "anchorRef": "12.18",
@@ -4063,7 +6136,18 @@
         240,
         487
       ],
-      "mergedGroupId": "c9"
+      "mergedGroupId": "c9",
+      "confusingLines": [
+        {
+          "groupId": "c9",
+          "confusingLine": "शीतोष्णसुखदुःखेषु",
+          "refs": [
+            "2.14",
+            "6.7",
+            "12.18"
+          ]
+        }
+      ]
     },
     "13.1": {
       "anchorRef": "13.1",
@@ -4082,7 +6166,17 @@
         286,
         490
       ],
-      "mergedGroupId": "c73"
+      "mergedGroupId": "c70",
+      "confusingLines": [
+        {
+          "groupId": "c70",
+          "confusingLine": "एतद्योनीनि भूतानि / एतद्यो वेत्ति तं प्राहुः",
+          "refs": [
+            "7.6",
+            "13.1"
+          ]
+        }
+      ]
     },
     "13.2": {
       "anchorRef": "13.2",
@@ -4101,7 +6195,17 @@
         491,
         523
       ],
-      "mergedGroupId": "c128"
+      "mergedGroupId": "c119",
+      "confusingLines": [
+        {
+          "groupId": "c119",
+          "confusingLine": "क्षेत्रक्षेत्रज्ञयोर्ज्ञानम् / क्षेत्रक्षेत्रज्ञयोरेवम्",
+          "refs": [
+            "13.2",
+            "13.34"
+          ]
+        }
+      ]
     },
     "13.6": {
       "anchorRef": "13.6",
@@ -4120,7 +6224,17 @@
         307,
         495
       ],
-      "mergedGroupId": "c80"
+      "mergedGroupId": "c77",
+      "confusingLines": [
+        {
+          "groupId": "c77",
+          "confusingLine": "इच्छाद्वेषसमुत्थेन / इच्छा द्वेषः सुखं दुःखम्",
+          "refs": [
+            "7.27",
+            "13.6"
+          ]
+        }
+      ]
     },
     "13.8": {
       "anchorRef": "13.8",
@@ -4129,7 +6243,7 @@
         "14.20"
       ],
       "relatedVerseOrders": [
-        544
+        543
       ],
       "showRefs": [
         "13.8",
@@ -4137,9 +6251,19 @@
       ],
       "showVerseOrders": [
         497,
-        544
+        543
       ],
-      "mergedGroupId": "c129"
+      "mergedGroupId": "c120",
+      "confusingLines": [
+        {
+          "groupId": "c120",
+          "confusingLine": "जन्ममृत्युजराव्याधि / जन्ममृत्युजरादुःखैः",
+          "refs": [
+            "13.8",
+            "14.20"
+          ]
+        }
+      ]
     },
     "13.16": {
       "anchorRef": "13.16",
@@ -4148,7 +6272,7 @@
         "18.20"
       ],
       "relatedVerseOrders": [
-        643
+        642
       ],
       "showRefs": [
         "13.16",
@@ -4156,84 +6280,48 @@
       ],
       "showVerseOrders": [
         505,
-        643
+        642
       ],
-      "mergedGroupId": "c130"
+      "mergedGroupId": "c121",
+      "confusingLines": [
+        {
+          "groupId": "c121",
+          "confusingLine": "अविभक्तं च भूतेषु / अविभक्तं विभक्तेषु",
+          "refs": [
+            "13.16",
+            "18.20"
+          ]
+        }
+      ]
     },
     "13.17": {
       "anchorRef": "13.17",
       "anchorVerseOrder": 506,
       "relatedRefs": [
-        "13.0",
         "18.18"
       ],
       "relatedVerseOrders": [
-        641
+        640
       ],
       "showRefs": [
-        "13.0",
         "13.17",
         "18.18"
       ],
       "showVerseOrders": [
         506,
-        641
+        640
       ],
-      "mergedGroupId": "c127"
-    },
-    "13.19": {
-      "anchorRef": "13.19",
-      "anchorVerseOrder": 508,
-      "relatedRefs": [
-        "13.0"
-      ],
-      "relatedVerseOrders": [],
-      "showRefs": [
-        "13.0",
-        "13.19"
-      ],
-      "showVerseOrders": [
-        508
-      ],
-      "mergedGroupId": "c126"
-    },
-    "13.20": {
-      "anchorRef": "13.20",
-      "anchorVerseOrder": 509,
-      "relatedRefs": [
-        "13.21"
-      ],
-      "relatedVerseOrders": [
-        510
-      ],
-      "showRefs": [
-        "13.20",
-        "13.21"
-      ],
-      "showVerseOrders": [
-        509,
-        510
-      ],
-      "mergedGroupId": "c131"
-    },
-    "13.21": {
-      "anchorRef": "13.21",
-      "anchorVerseOrder": 510,
-      "relatedRefs": [
-        "13.20"
-      ],
-      "relatedVerseOrders": [
-        509
-      ],
-      "showRefs": [
-        "13.20",
-        "13.21"
-      ],
-      "showVerseOrders": [
-        509,
-        510
-      ],
-      "mergedGroupId": "c131"
+      "mergedGroupId": "c122",
+      "confusingLines": [
+        {
+          "groupId": "c122",
+          "confusingLine": "ज्ञानं ज्ञेयं ज्ञानगम्यम् / ज्ञानं ज्ञेयं परिज्ञाता",
+          "refs": [
+            "13.17",
+            "18.18"
+          ]
+        }
+      ]
     },
     "13.23": {
       "anchorRef": "13.23",
@@ -4256,61 +6344,100 @@
         264,
         512
       ],
-      "mergedGroupId": "c132+c67"
+      "mergedGroupId": "c12+c66",
+      "confusingLines": [
+        {
+          "groupId": "c12",
+          "confusingLine": "य एनं वेत्ति / य एवं वेत्ति",
+          "refs": [
+            "2.19",
+            "13.23"
+          ]
+        },
+        {
+          "groupId": "c66",
+          "confusingLine": "सर्वथा वर्तमानोऽपि",
+          "refs": [
+            "6.31",
+            "13.23"
+          ]
+        }
+      ]
     },
     "13.27": {
       "anchorRef": "13.27",
       "anchorVerseOrder": 516,
       "relatedRefs": [
         "5.5",
-        "12.17",
         "18.54"
       ],
       "relatedVerseOrders": [
         209,
-        486,
-        677
+        676
       ],
       "showRefs": [
         "5.5",
-        "12.17",
         "13.27",
         "18.54"
       ],
       "showVerseOrders": [
         209,
-        486,
         516,
-        677
+        676
       ],
-      "mergedGroupId": "c125+c51"
+      "mergedGroupId": "c52+c123",
+      "confusingLines": [
+        {
+          "groupId": "c52",
+          "confusingLine": "यः पश्यति स पश्यति",
+          "refs": [
+            "5.5",
+            "13.27"
+          ]
+        },
+        {
+          "groupId": "c123",
+          "confusingLine": "समं सर्वेषु भूतेषु / समः सर्वेषु भूतेषु",
+          "refs": [
+            "13.27",
+            "18.54"
+          ]
+        }
+      ]
     },
     "13.28": {
       "anchorRef": "13.28",
       "anchorVerseOrder": 517,
       "relatedRefs": [
         "6.45",
-        "9.32",
         "16.22"
       ],
       "relatedVerseOrders": [
         278,
-        370,
-        593
+        592
       ],
       "showRefs": [
         "6.45",
-        "9.32",
         "13.28",
         "16.22"
       ],
       "showVerseOrders": [
         278,
-        370,
         517,
-        593
+        592
       ],
-      "mergedGroupId": "c70"
+      "mergedGroupId": "c69",
+      "confusingLines": [
+        {
+          "groupId": "c69",
+          "confusingLine": "ततो याति परां गतिम्",
+          "refs": [
+            "6.45",
+            "13.28",
+            "16.22"
+          ]
+        }
+      ]
     },
     "13.29": {
       "anchorRef": "13.29",
@@ -4329,7 +6456,17 @@
         146,
         518
       ],
-      "mergedGroupId": "c35"
+      "mergedGroupId": "c36",
+      "confusingLines": [
+        {
+          "groupId": "c36",
+          "confusingLine": "प्रकृतेः क्रियमाणानि गुणैः कर्माणि सर्वशः / प्रकृत्यैव च कर्माणि क्रियमाणानि सर्वशः",
+          "refs": [
+            "3.27",
+            "13.29"
+          ]
+        }
+      ]
     },
     "13.32": {
       "anchorRef": "13.32",
@@ -4348,7 +6485,17 @@
         521,
         522
       ],
-      "mergedGroupId": "c133"
+      "mergedGroupId": "c124",
+      "confusingLines": [
+        {
+          "groupId": "c124",
+          "confusingLine": "यथा सर्वगतं... / यथा प्रकाशयत्येकः...",
+          "refs": [
+            "13.32",
+            "13.33"
+          ]
+        }
+      ]
     },
     "13.33": {
       "anchorRef": "13.33",
@@ -4367,7 +6514,17 @@
         521,
         522
       ],
-      "mergedGroupId": "c133"
+      "mergedGroupId": "c124",
+      "confusingLines": [
+        {
+          "groupId": "c124",
+          "confusingLine": "यथा सर्वगतं... / यथा प्रकाशयत्येकः...",
+          "refs": [
+            "13.32",
+            "13.33"
+          ]
+        }
+      ]
     },
     "13.34": {
       "anchorRef": "13.34",
@@ -4386,32 +6543,23 @@
         491,
         523
       ],
-      "mergedGroupId": "c128"
+      "mergedGroupId": "c119",
+      "confusingLines": [
+        {
+          "groupId": "c119",
+          "confusingLine": "क्षेत्रक्षेत्रज्ञयोर्ज्ञानम् / क्षेत्रक्षेत्रज्ञयोरेवम्",
+          "refs": [
+            "13.2",
+            "13.34"
+          ]
+        }
+      ]
     },
     "14.12": {
       "anchorRef": "14.12",
-      "anchorVerseOrder": 536,
+      "anchorVerseOrder": 535,
       "relatedRefs": [
         "14.13"
-      ],
-      "relatedVerseOrders": [
-        537
-      ],
-      "showRefs": [
-        "14.12",
-        "14.13"
-      ],
-      "showVerseOrders": [
-        536,
-        537
-      ],
-      "mergedGroupId": "c134"
-    },
-    "14.13": {
-      "anchorRef": "14.13",
-      "anchorVerseOrder": 537,
-      "relatedRefs": [
-        "14.12"
       ],
       "relatedVerseOrders": [
         536
@@ -4421,14 +6569,53 @@
         "14.13"
       ],
       "showVerseOrders": [
-        536,
-        537
+        535,
+        536
       ],
-      "mergedGroupId": "c134"
+      "mergedGroupId": "c125",
+      "confusingLines": [
+        {
+          "groupId": "c125",
+          "confusingLine": "रजस्येतानि जायन्ते विवृद्धे / तमस्येतानि जायन्ते विवृद्धे",
+          "refs": [
+            "14.12",
+            "14.13"
+          ]
+        }
+      ]
+    },
+    "14.13": {
+      "anchorRef": "14.13",
+      "anchorVerseOrder": 536,
+      "relatedRefs": [
+        "14.12"
+      ],
+      "relatedVerseOrders": [
+        535
+      ],
+      "showRefs": [
+        "14.12",
+        "14.13"
+      ],
+      "showVerseOrders": [
+        535,
+        536
+      ],
+      "mergedGroupId": "c125",
+      "confusingLines": [
+        {
+          "groupId": "c125",
+          "confusingLine": "रजस्येतानि जायन्ते विवृद्धे / तमस्येतानि जायन्ते विवृद्धे",
+          "refs": [
+            "14.12",
+            "14.13"
+          ]
+        }
+      ]
     },
     "14.20": {
       "anchorRef": "14.20",
-      "anchorVerseOrder": 544,
+      "anchorVerseOrder": 543,
       "relatedRefs": [
         "13.8"
       ],
@@ -4441,13 +6628,23 @@
       ],
       "showVerseOrders": [
         497,
-        544
+        543
       ],
-      "mergedGroupId": "c129"
+      "mergedGroupId": "c120",
+      "confusingLines": [
+        {
+          "groupId": "c120",
+          "confusingLine": "जन्ममृत्युजराव्याधि / जन्ममृत्युजरादुःखैः",
+          "refs": [
+            "13.8",
+            "14.20"
+          ]
+        }
+      ]
     },
     "14.23": {
       "anchorRef": "14.23",
-      "anchorVerseOrder": 547,
+      "anchorVerseOrder": 546,
       "relatedRefs": [
         "9.9"
       ],
@@ -4460,13 +6657,23 @@
       ],
       "showVerseOrders": [
         347,
-        547
+        546
       ],
-      "mergedGroupId": "c97"
+      "mergedGroupId": "c93",
+      "confusingLines": [
+        {
+          "groupId": "c93",
+          "confusingLine": "उदासीनवदासीनम् / उदासीनवदासीनः",
+          "refs": [
+            "9.9",
+            "14.23"
+          ]
+        }
+      ]
     },
     "14.24": {
       "anchorRef": "14.24",
-      "anchorVerseOrder": 548,
+      "anchorVerseOrder": 547,
       "relatedRefs": [
         "2.15",
         "6.8",
@@ -4487,13 +6694,32 @@
         62,
         241,
         482,
-        548
+        547
       ],
-      "mergedGroupId": "c10+c60"
+      "mergedGroupId": "c10+c61",
+      "confusingLines": [
+        {
+          "groupId": "c10",
+          "confusingLine": "समदुःखसुखम् / समदुःखसुखः",
+          "refs": [
+            "2.15",
+            "12.13",
+            "14.24"
+          ]
+        },
+        {
+          "groupId": "c61",
+          "confusingLine": "समलोष्टाश्मकाञ्चनः",
+          "refs": [
+            "6.8",
+            "14.24"
+          ]
+        }
+      ]
     },
     "14.25": {
       "anchorRef": "14.25",
-      "anchorVerseOrder": 549,
+      "anchorVerseOrder": 548,
       "relatedRefs": [
         "12.16"
       ],
@@ -4506,32 +6732,52 @@
       ],
       "showVerseOrders": [
         485,
-        549
+        548
       ],
-      "mergedGroupId": "c124"
+      "mergedGroupId": "c118",
+      "confusingLines": [
+        {
+          "groupId": "c118",
+          "confusingLine": "सर्वारम्भपरित्यागी",
+          "refs": [
+            "12.16",
+            "14.25"
+          ]
+        }
+      ]
     },
     "14.26": {
       "anchorRef": "14.26",
-      "anchorVerseOrder": 550,
+      "anchorVerseOrder": 549,
       "relatedRefs": [
         "18.53"
       ],
       "relatedVerseOrders": [
-        676
+        675
       ],
       "showRefs": [
         "14.26",
         "18.53"
       ],
       "showVerseOrders": [
-        550,
-        676
+        549,
+        675
       ],
-      "mergedGroupId": "c135"
+      "mergedGroupId": "c126",
+      "confusingLines": [
+        {
+          "groupId": "c126",
+          "confusingLine": "ब्रह्मभूयाय कल्पते",
+          "refs": [
+            "14.26",
+            "18.53"
+          ]
+        }
+      ]
     },
     "15.6": {
       "anchorRef": "15.6",
-      "anchorVerseOrder": 557,
+      "anchorVerseOrder": 556,
       "relatedRefs": [
         "8.21"
       ],
@@ -4544,13 +6790,23 @@
       ],
       "showVerseOrders": [
         331,
-        557
+        556
       ],
-      "mergedGroupId": "c91"
+      "mergedGroupId": "c88",
+      "confusingLines": [
+        {
+          "groupId": "c88",
+          "confusingLine": "यं प्राप्य न निवर्तन्ते तद्धाम परमं मम / यद्गत्वा न निवर्तन्ते तद्धाम परमं मम",
+          "refs": [
+            "8.21",
+            "15.6"
+          ]
+        }
+      ]
     },
     "15.14": {
       "anchorRef": "15.14",
-      "anchorVerseOrder": 565,
+      "anchorVerseOrder": 564,
       "relatedRefs": [
         "5.27"
       ],
@@ -4563,36 +6819,52 @@
       ],
       "showVerseOrders": [
         231,
-        565
+        564
       ],
-      "mergedGroupId": "c57"
+      "mergedGroupId": "c58",
+      "confusingLines": [
+        {
+          "groupId": "c58",
+          "confusingLine": "प्राणापानौ समौ कृत्वा / प्राणापानसमायुक्तः",
+          "refs": [
+            "5.27",
+            "15.14"
+          ]
+        }
+      ]
     },
     "15.19": {
       "anchorRef": "15.19",
-      "anchorVerseOrder": 570,
+      "anchorVerseOrder": 569,
       "relatedRefs": [
-        "10.3",
-        "18.62"
+        "10.3"
       ],
       "relatedVerseOrders": [
-        375,
-        685
+        375
       ],
       "showRefs": [
         "10.3",
-        "15.19",
-        "18.62"
+        "15.19"
       ],
       "showVerseOrders": [
         375,
-        570,
-        685
+        569
       ],
-      "mergedGroupId": "c106+c136"
+      "mergedGroupId": "c101",
+      "confusingLines": [
+        {
+          "groupId": "c101",
+          "confusingLine": "यो मामजमनादिं च / यो मामेवमसम्मूढः",
+          "refs": [
+            "10.3",
+            "15.19"
+          ]
+        }
+      ]
     },
     "15.20": {
       "anchorRef": "15.20",
-      "anchorVerseOrder": 571,
+      "anchorVerseOrder": 570,
       "relatedRefs": [
         "9.1",
         "18.64",
@@ -4600,26 +6872,38 @@
       ],
       "relatedVerseOrders": [
         339,
-        687,
-        698
+        686,
+        697
       ],
       "showRefs": [
-        "15.20",
         "9.1",
+        "15.20",
         "18.64",
         "18.75"
       ],
       "showVerseOrders": [
-        571,
         339,
-        687,
-        698
+        570,
+        686,
+        697
       ],
-      "mergedGroupId": "c137"
+      "mergedGroupId": "c127",
+      "confusingLines": [
+        {
+          "groupId": "c127",
+          "confusingLine": "गुह्यतमम्",
+          "refs": [
+            "9.1",
+            "15.20",
+            "18.64",
+            "18.75"
+          ]
+        }
+      ]
     },
     "16.2": {
       "anchorRef": "16.2",
-      "anchorVerseOrder": 573,
+      "anchorVerseOrder": 572,
       "relatedRefs": [
         "10.5"
       ],
@@ -4632,142 +6916,215 @@
       ],
       "showVerseOrders": [
         377,
-        573
+        572
       ],
-      "mergedGroupId": "c107"
+      "mergedGroupId": "c102",
+      "confusingLines": [
+        {
+          "groupId": "c102",
+          "confusingLine": "अहिंसा...",
+          "refs": [
+            "10.5",
+            "16.2"
+          ]
+        }
+      ]
     },
     "16.3": {
       "anchorRef": "16.3",
-      "anchorVerseOrder": 574,
+      "anchorVerseOrder": 573,
       "relatedRefs": [
         "16.5"
       ],
       "relatedVerseOrders": [
-        576
+        575
       ],
       "showRefs": [
         "16.3",
         "16.5"
       ],
       "showVerseOrders": [
-        574,
-        576
+        573,
+        575
       ],
-      "mergedGroupId": "c138"
+      "mergedGroupId": "c128",
+      "confusingLines": [
+        {
+          "groupId": "c128",
+          "confusingLine": "सम्पदं दैवीमभिजातस्य भारत / सम्पदं दैवीमभिजातोऽसि पाण्डव",
+          "refs": [
+            "16.3",
+            "16.5"
+          ]
+        }
+      ]
     },
     "16.5": {
       "anchorRef": "16.5",
-      "anchorVerseOrder": 576,
+      "anchorVerseOrder": 575,
       "relatedRefs": [
         "16.3"
       ],
       "relatedVerseOrders": [
-        574
+        573
       ],
       "showRefs": [
         "16.3",
         "16.5"
       ],
       "showVerseOrders": [
-        574,
-        576
+        573,
+        575
       ],
-      "mergedGroupId": "c138"
+      "mergedGroupId": "c128",
+      "confusingLines": [
+        {
+          "groupId": "c128",
+          "confusingLine": "सम्पदं दैवीमभिजातस्य भारत / सम्पदं दैवीमभिजातोऽसि पाण्डव",
+          "refs": [
+            "16.3",
+            "16.5"
+          ]
+        }
+      ]
     },
     "16.7": {
       "anchorRef": "16.7",
-      "anchorVerseOrder": 578,
+      "anchorVerseOrder": 577,
       "relatedRefs": [
         "18.30"
       ],
       "relatedVerseOrders": [
-        653
+        652
       ],
       "showRefs": [
         "16.7",
         "18.30"
       ],
       "showVerseOrders": [
-        578,
-        653
+        577,
+        652
       ],
-      "mergedGroupId": "c139"
+      "mergedGroupId": "c129",
+      "confusingLines": [
+        {
+          "groupId": "c129",
+          "confusingLine": "प्रवृत्तिं च निवृत्तिं च",
+          "refs": [
+            "16.7",
+            "18.30"
+          ]
+        }
+      ]
     },
     "16.10": {
       "anchorRef": "16.10",
-      "anchorVerseOrder": 581,
+      "anchorVerseOrder": 580,
       "relatedRefs": [
         "16.17"
       ],
       "relatedVerseOrders": [
-        588
+        587
       ],
       "showRefs": [
         "16.10",
         "16.17"
       ],
       "showVerseOrders": [
-        581,
-        588
+        580,
+        587
       ],
-      "mergedGroupId": "c140"
+      "mergedGroupId": "c130",
+      "confusingLines": [
+        {
+          "groupId": "c130",
+          "confusingLine": "दम्भमानमदान्विताः / धनमानमदान्विताः",
+          "refs": [
+            "16.10",
+            "16.17"
+          ]
+        }
+      ]
     },
     "16.17": {
       "anchorRef": "16.17",
-      "anchorVerseOrder": 588,
+      "anchorVerseOrder": 587,
       "relatedRefs": [
         "16.10"
       ],
       "relatedVerseOrders": [
-        581
+        580
       ],
       "showRefs": [
         "16.10",
         "16.17"
       ],
       "showVerseOrders": [
-        581,
-        588
+        580,
+        587
       ],
-      "mergedGroupId": "c140"
+      "mergedGroupId": "c130",
+      "confusingLines": [
+        {
+          "groupId": "c130",
+          "confusingLine": "दम्भमानमदान्विताः / धनमानमदान्विताः",
+          "refs": [
+            "16.10",
+            "16.17"
+          ]
+        }
+      ]
     },
     "16.18": {
       "anchorRef": "16.18",
-      "anchorVerseOrder": 589,
+      "anchorVerseOrder": 588,
       "relatedRefs": [
         "18.53"
       ],
       "relatedVerseOrders": [
-        676
+        675
       ],
       "showRefs": [
         "16.18",
         "18.53"
       ],
       "showVerseOrders": [
-        589,
-        676
+        588,
+        675
       ],
-      "mergedGroupId": "c141"
+      "mergedGroupId": "c131",
+      "confusingLines": [
+        {
+          "groupId": "c131",
+          "confusingLine": "अहङ्कारं बलं दर्पं कामं क्रोधम्",
+          "refs": [
+            "16.18",
+            "18.53"
+          ]
+        }
+      ]
     },
     "16.22": {
       "anchorRef": "16.22",
-      "anchorVerseOrder": 593,
+      "anchorVerseOrder": 592,
       "relatedRefs": [
         "3.40",
         "6.45",
+        "8.13",
         "9.32",
         "13.28"
       ],
       "relatedVerseOrders": [
         159,
         278,
+        323,
         370,
         517
       ],
       "showRefs": [
         "3.40",
         "6.45",
+        "8.13",
         "9.32",
         "13.28",
         "16.22"
@@ -4775,41 +7132,80 @@
       "showVerseOrders": [
         159,
         278,
+        323,
         370,
         517,
-        593
+        592
       ],
-      "mergedGroupId": "c40+c70"
+      "mergedGroupId": "c41+c69+c85",
+      "confusingLines": [
+        {
+          "groupId": "c41",
+          "confusingLine": "एतैर्विमोहयत्येष / एतैर्विमुक्तः कौन्तेय",
+          "refs": [
+            "3.40",
+            "16.22"
+          ]
+        },
+        {
+          "groupId": "c69",
+          "confusingLine": "ततो याति परां गतिम्",
+          "refs": [
+            "6.45",
+            "13.28",
+            "16.22"
+          ]
+        },
+        {
+          "groupId": "c85",
+          "confusingLine": "परां गतिम् / परमां गतिम्",
+          "refs": [
+            "8.13",
+            "9.32",
+            "16.22"
+          ]
+        }
+      ]
     },
     "16.23": {
       "anchorRef": "16.23",
-      "anchorVerseOrder": 594,
+      "anchorVerseOrder": 593,
       "relatedRefs": [
         "17.1"
       ],
       "relatedVerseOrders": [
-        596
+        595
       ],
       "showRefs": [
         "16.23",
         "17.1"
       ],
       "showVerseOrders": [
-        594,
-        596
+        593,
+        595
       ],
-      "mergedGroupId": "c142"
+      "mergedGroupId": "c132",
+      "confusingLines": [
+        {
+          "groupId": "c132",
+          "confusingLine": "यः शास्त्रविधिमुत्सृज्य / ये शास्त्रविधिमुत्सृज्य",
+          "refs": [
+            "16.23",
+            "17.1"
+          ]
+        }
+      ]
     },
     "17.1": {
       "anchorRef": "17.1",
-      "anchorVerseOrder": 596,
+      "anchorVerseOrder": 595,
       "relatedRefs": [
         "9.23",
         "16.23"
       ],
       "relatedVerseOrders": [
         361,
-        594
+        593
       ],
       "showRefs": [
         "9.23",
@@ -4818,42 +7214,70 @@
       ],
       "showVerseOrders": [
         361,
-        594,
-        596
+        593,
+        595
       ],
-      "mergedGroupId": "c101+c142"
+      "mergedGroupId": "c97+c132",
+      "confusingLines": [
+        {
+          "groupId": "c97",
+          "confusingLine": "यजन्ते श्रद्धयान्विताः",
+          "refs": [
+            "9.23",
+            "17.1"
+          ]
+        },
+        {
+          "groupId": "c132",
+          "confusingLine": "यः शास्त्रविधिमुत्सृज्य / ये शास्त्रविधिमुत्सृज्य",
+          "refs": [
+            "16.23",
+            "17.1"
+          ]
+        }
+      ]
     },
     "17.17": {
       "anchorRef": "17.17",
-      "anchorVerseOrder": 612,
+      "anchorVerseOrder": 611,
       "relatedRefs": [
         "17.28"
       ],
       "relatedVerseOrders": [
-        623
+        622
       ],
       "showRefs": [
         "17.17",
         "17.28"
       ],
       "showVerseOrders": [
-        612,
-        623
+        611,
+        622
       ],
-      "mergedGroupId": "c143"
+      "mergedGroupId": "c133",
+      "confusingLines": [
+        {
+          "groupId": "c133",
+          "confusingLine": "तपस्तत्त्रिविधं नरैः / तपस्तप्तं कृतं च यत्",
+          "refs": [
+            "17.17",
+            "17.28"
+          ]
+        }
+      ]
     },
     "17.19": {
       "anchorRef": "17.19",
-      "anchorVerseOrder": 614,
+      "anchorVerseOrder": 613,
       "relatedRefs": [
         "17.22",
         "18.22",
         "18.39"
       ],
       "relatedVerseOrders": [
-        617,
-        645,
-        662
+        616,
+        644,
+        661
       ],
       "showRefs": [
         "17.19",
@@ -4862,25 +7286,37 @@
         "18.39"
       ],
       "showVerseOrders": [
-        614,
-        617,
-        645,
-        662
+        613,
+        616,
+        644,
+        661
       ],
-      "mergedGroupId": "c144"
+      "mergedGroupId": "c134",
+      "confusingLines": [
+        {
+          "groupId": "c134",
+          "confusingLine": "तत्तामसमुदाहृतम्",
+          "refs": [
+            "17.19",
+            "17.22",
+            "18.22",
+            "18.39"
+          ]
+        }
+      ]
     },
     "17.22": {
       "anchorRef": "17.22",
-      "anchorVerseOrder": 617,
+      "anchorVerseOrder": 616,
       "relatedRefs": [
         "17.19",
         "18.22",
         "18.39"
       ],
       "relatedVerseOrders": [
-        614,
-        645,
-        662
+        613,
+        644,
+        661
       ],
       "showRefs": [
         "17.19",
@@ -4889,37 +7325,30 @@
         "18.39"
       ],
       "showVerseOrders": [
-        614,
-        617,
-        645,
-        662
+        613,
+        616,
+        644,
+        661
       ],
-      "mergedGroupId": "c144"
+      "mergedGroupId": "c134",
+      "confusingLines": [
+        {
+          "groupId": "c134",
+          "confusingLine": "तत्तामसमुदाहृतम्",
+          "refs": [
+            "17.19",
+            "17.22",
+            "18.22",
+            "18.39"
+          ]
+        }
+      ]
     },
     "17.24": {
       "anchorRef": "17.24",
-      "anchorVerseOrder": 619,
+      "anchorVerseOrder": 618,
       "relatedRefs": [
         "17.25"
-      ],
-      "relatedVerseOrders": [
-        620
-      ],
-      "showRefs": [
-        "17.24",
-        "17.25"
-      ],
-      "showVerseOrders": [
-        619,
-        620
-      ],
-      "mergedGroupId": "c145"
-    },
-    "17.25": {
-      "anchorRef": "17.25",
-      "anchorVerseOrder": 620,
-      "relatedRefs": [
-        "17.24"
       ],
       "relatedVerseOrders": [
         619
@@ -4929,35 +7358,55 @@
         "17.25"
       ],
       "showVerseOrders": [
-        619,
-        620
+        618,
+        619
       ],
-      "mergedGroupId": "c145"
+      "mergedGroupId": "c135",
+      "confusingLines": [
+        {
+          "groupId": "c135",
+          "confusingLine": "यज्ञदानतपःक्रियाः",
+          "refs": [
+            "17.24",
+            "17.25"
+          ]
+        }
+      ]
+    },
+    "17.25": {
+      "anchorRef": "17.25",
+      "anchorVerseOrder": 619,
+      "relatedRefs": [
+        "17.24"
+      ],
+      "relatedVerseOrders": [
+        618
+      ],
+      "showRefs": [
+        "17.24",
+        "17.25"
+      ],
+      "showVerseOrders": [
+        618,
+        619
+      ],
+      "mergedGroupId": "c135",
+      "confusingLines": [
+        {
+          "groupId": "c135",
+          "confusingLine": "यज्ञदानतपःक्रियाः",
+          "refs": [
+            "17.24",
+            "17.25"
+          ]
+        }
+      ]
     },
     "17.26": {
       "anchorRef": "17.26",
-      "anchorVerseOrder": 621,
+      "anchorVerseOrder": 620,
       "relatedRefs": [
         "17.27"
-      ],
-      "relatedVerseOrders": [
-        622
-      ],
-      "showRefs": [
-        "17.26",
-        "17.27"
-      ],
-      "showVerseOrders": [
-        621,
-        622
-      ],
-      "mergedGroupId": "c146"
-    },
-    "17.27": {
-      "anchorRef": "17.27",
-      "anchorVerseOrder": 622,
-      "relatedRefs": [
-        "17.26"
       ],
       "relatedVerseOrders": [
         621
@@ -4967,33 +7416,82 @@
         "17.27"
       ],
       "showVerseOrders": [
-        621,
-        622
+        620,
+        621
       ],
-      "mergedGroupId": "c146"
+      "mergedGroupId": "c136",
+      "confusingLines": [
+        {
+          "groupId": "c136",
+          "confusingLine": "सद्भावे... / सत्...",
+          "refs": [
+            "17.26",
+            "17.27"
+          ]
+        }
+      ]
+    },
+    "17.27": {
+      "anchorRef": "17.27",
+      "anchorVerseOrder": 621,
+      "relatedRefs": [
+        "17.26"
+      ],
+      "relatedVerseOrders": [
+        620
+      ],
+      "showRefs": [
+        "17.26",
+        "17.27"
+      ],
+      "showVerseOrders": [
+        620,
+        621
+      ],
+      "mergedGroupId": "c136",
+      "confusingLines": [
+        {
+          "groupId": "c136",
+          "confusingLine": "सद्भावे... / सत्...",
+          "refs": [
+            "17.26",
+            "17.27"
+          ]
+        }
+      ]
     },
     "17.28": {
       "anchorRef": "17.28",
-      "anchorVerseOrder": 623,
+      "anchorVerseOrder": 622,
       "relatedRefs": [
         "17.17"
       ],
       "relatedVerseOrders": [
-        612
+        611
       ],
       "showRefs": [
         "17.17",
         "17.28"
       ],
       "showVerseOrders": [
-        612,
-        623
+        611,
+        622
       ],
-      "mergedGroupId": "c143"
+      "mergedGroupId": "c133",
+      "confusingLines": [
+        {
+          "groupId": "c133",
+          "confusingLine": "तपस्तत्त्रिविधं नरैः / तपस्तप्तं कृतं च यत्",
+          "refs": [
+            "17.17",
+            "17.28"
+          ]
+        }
+      ]
     },
     "18.1": {
       "anchorRef": "18.1",
-      "anchorVerseOrder": 624,
+      "anchorVerseOrder": 623,
       "relatedRefs": [
         "5.6"
       ],
@@ -5006,74 +7504,110 @@
       ],
       "showVerseOrders": [
         210,
-        624
+        623
       ],
-      "mergedGroupId": "c53"
+      "mergedGroupId": "c54",
+      "confusingLines": [
+        {
+          "groupId": "c54",
+          "confusingLine": "सन्न्यासस्तु महाबाहो / सन्न्यासस्य महाबाहो",
+          "refs": [
+            "5.6",
+            "18.1"
+          ]
+        }
+      ]
     },
     "18.2": {
       "anchorRef": "18.2",
-      "anchorVerseOrder": 625,
+      "anchorVerseOrder": 624,
       "relatedRefs": [
-        "6.1",
         "12.11"
       ],
       "relatedVerseOrders": [
-        234,
         480
       ],
       "showRefs": [
-        "6.1",
         "12.11",
         "18.2"
       ],
       "showVerseOrders": [
-        234,
         480,
-        625
+        624
       ],
-      "mergedGroupId": "c123+c58"
+      "mergedGroupId": "c117",
+      "confusingLines": [
+        {
+          "groupId": "c117",
+          "confusingLine": "सर्वकर्मफलत्यागम्",
+          "refs": [
+            "12.11",
+            "18.2"
+          ]
+        }
+      ]
     },
     "18.3": {
       "anchorRef": "18.3",
-      "anchorVerseOrder": 626,
+      "anchorVerseOrder": 625,
       "relatedRefs": [
         "18.5"
       ],
       "relatedVerseOrders": [
-        628
+        627
       ],
       "showRefs": [
         "18.3",
         "18.5"
       ],
       "showVerseOrders": [
-        626,
-        628
+        625,
+        627
       ],
-      "mergedGroupId": "c147"
+      "mergedGroupId": "c137",
+      "confusingLines": [
+        {
+          "groupId": "c137",
+          "confusingLine": "यज्ञदानतपःकर्म न त्याज्यम्",
+          "refs": [
+            "18.3",
+            "18.5"
+          ]
+        }
+      ]
     },
     "18.5": {
       "anchorRef": "18.5",
-      "anchorVerseOrder": 628,
+      "anchorVerseOrder": 627,
       "relatedRefs": [
         "18.3"
       ],
       "relatedVerseOrders": [
-        626
+        625
       ],
       "showRefs": [
         "18.3",
         "18.5"
       ],
       "showVerseOrders": [
-        626,
-        628
+        625,
+        627
       ],
-      "mergedGroupId": "c147"
+      "mergedGroupId": "c137",
+      "confusingLines": [
+        {
+          "groupId": "c137",
+          "confusingLine": "यज्ञदानतपःकर्म न त्याज्यम्",
+          "refs": [
+            "18.3",
+            "18.5"
+          ]
+        }
+      ]
     },
     "18.6": {
       "anchorRef": "18.6",
-      "anchorVerseOrder": 629,
+      "anchorVerseOrder": 628,
       "relatedRefs": [
         "2.48",
         "5.10"
@@ -5090,64 +7624,101 @@
       "showVerseOrders": [
         95,
         214,
-        629
+        628
       ],
-      "mergedGroupId": "c20"
+      "mergedGroupId": "c21",
+      "confusingLines": [
+        {
+          "groupId": "c21",
+          "confusingLine": "सङ्गं त्यक्त्वा",
+          "refs": [
+            "2.48",
+            "5.10",
+            "18.6"
+          ]
+        }
+      ]
     },
     "18.18": {
       "anchorRef": "18.18",
-      "anchorVerseOrder": 641,
+      "anchorVerseOrder": 640,
       "relatedRefs": [
         "13.17",
-        "18.19",
-        "13.0"
+        "18.19"
       ],
       "relatedVerseOrders": [
         506,
-        642
+        641
       ],
       "showRefs": [
         "13.17",
         "18.18",
-        "18.19",
-        "13.0"
+        "18.19"
       ],
       "showVerseOrders": [
         506,
-        641,
-        642
+        640,
+        641
       ],
-      "mergedGroupId": "c127+c148"
+      "mergedGroupId": "c122+c138",
+      "confusingLines": [
+        {
+          "groupId": "c122",
+          "confusingLine": "ज्ञानं ज्ञेयं ज्ञानगम्यम् / ज्ञानं ज्ञेयं परिज्ञाता",
+          "refs": [
+            "13.17",
+            "18.18"
+          ]
+        },
+        {
+          "groupId": "c138",
+          "confusingLine": "त्रिविधा कर्मचोदना / त्रिधैव गुणभेदतः",
+          "refs": [
+            "18.18",
+            "18.19"
+          ]
+        }
+      ]
     },
     "18.19": {
       "anchorRef": "18.19",
-      "anchorVerseOrder": 642,
+      "anchorVerseOrder": 641,
       "relatedRefs": [
         "18.18"
       ],
       "relatedVerseOrders": [
-        641
+        640
       ],
       "showRefs": [
         "18.18",
         "18.19"
       ],
       "showVerseOrders": [
-        641,
-        642
+        640,
+        641
       ],
-      "mergedGroupId": "c148"
+      "mergedGroupId": "c138",
+      "confusingLines": [
+        {
+          "groupId": "c138",
+          "confusingLine": "त्रिविधा कर्मचोदना / त्रिधैव गुणभेदतः",
+          "refs": [
+            "18.18",
+            "18.19"
+          ]
+        }
+      ]
     },
     "18.20": {
       "anchorRef": "18.20",
-      "anchorVerseOrder": 643,
+      "anchorVerseOrder": 642,
       "relatedRefs": [
         "13.16",
         "18.21"
       ],
       "relatedVerseOrders": [
         505,
-        644
+        643
       ],
       "showRefs": [
         "13.16",
@@ -5156,42 +7727,70 @@
       ],
       "showVerseOrders": [
         505,
-        643,
-        644
+        642,
+        643
       ],
-      "mergedGroupId": "c130+c149"
+      "mergedGroupId": "c121+c139",
+      "confusingLines": [
+        {
+          "groupId": "c121",
+          "confusingLine": "अविभक्तं च भूतेषु / अविभक्तं विभक्तेषु",
+          "refs": [
+            "13.16",
+            "18.20"
+          ]
+        },
+        {
+          "groupId": "c139",
+          "confusingLine": "तज्ज्ञानं विद्धि सात्त्विकम् / तज्ज्ञानं विद्धि राजसम्",
+          "refs": [
+            "18.20",
+            "18.21"
+          ]
+        }
+      ]
     },
     "18.21": {
       "anchorRef": "18.21",
-      "anchorVerseOrder": 644,
+      "anchorVerseOrder": 643,
       "relatedRefs": [
         "18.20"
       ],
       "relatedVerseOrders": [
-        643
+        642
       ],
       "showRefs": [
         "18.20",
         "18.21"
       ],
       "showVerseOrders": [
-        643,
-        644
+        642,
+        643
       ],
-      "mergedGroupId": "c149"
+      "mergedGroupId": "c139",
+      "confusingLines": [
+        {
+          "groupId": "c139",
+          "confusingLine": "तज्ज्ञानं विद्धि सात्त्विकम् / तज्ज्ञानं विद्धि राजसम्",
+          "refs": [
+            "18.20",
+            "18.21"
+          ]
+        }
+      ]
     },
     "18.22": {
       "anchorRef": "18.22",
-      "anchorVerseOrder": 645,
+      "anchorVerseOrder": 644,
       "relatedRefs": [
         "17.19",
         "17.22",
         "18.39"
       ],
       "relatedVerseOrders": [
-        614,
-        617,
-        662
+        613,
+        616,
+        661
       ],
       "showRefs": [
         "17.19",
@@ -5200,23 +7799,35 @@
         "18.39"
       ],
       "showVerseOrders": [
-        614,
-        617,
-        645,
-        662
+        613,
+        616,
+        644,
+        661
       ],
-      "mergedGroupId": "c144"
+      "mergedGroupId": "c134",
+      "confusingLines": [
+        {
+          "groupId": "c134",
+          "confusingLine": "तत्तामसमुदाहृतम्",
+          "refs": [
+            "17.19",
+            "17.22",
+            "18.22",
+            "18.39"
+          ]
+        }
+      ]
     },
     "18.23": {
       "anchorRef": "18.23",
-      "anchorVerseOrder": 646,
+      "anchorVerseOrder": 645,
       "relatedRefs": [
         "3.8",
         "18.25"
       ],
       "relatedVerseOrders": [
         127,
-        648
+        647
       ],
       "showRefs": [
         "3.8",
@@ -5225,40 +7836,68 @@
       ],
       "showVerseOrders": [
         127,
-        646,
-        648
+        645,
+        647
       ],
-      "mergedGroupId": "c150+c30"
+      "mergedGroupId": "c31+c140",
+      "confusingLines": [
+        {
+          "groupId": "c31",
+          "confusingLine": "नियतं कुरु कर्म त्वम् / नियतं सङ्गरहितम्",
+          "refs": [
+            "3.8",
+            "18.23"
+          ]
+        },
+        {
+          "groupId": "c140",
+          "confusingLine": "यत्तत्सात्त्विकमुच्यते / यत्तत्तामसमुच्यते",
+          "refs": [
+            "18.23",
+            "18.25"
+          ]
+        }
+      ]
     },
     "18.25": {
       "anchorRef": "18.25",
-      "anchorVerseOrder": 648,
+      "anchorVerseOrder": 647,
       "relatedRefs": [
         "18.23"
       ],
       "relatedVerseOrders": [
-        646
+        645
       ],
       "showRefs": [
         "18.23",
         "18.25"
       ],
       "showVerseOrders": [
-        646,
-        648
+        645,
+        647
       ],
-      "mergedGroupId": "c150"
+      "mergedGroupId": "c140",
+      "confusingLines": [
+        {
+          "groupId": "c140",
+          "confusingLine": "यत्तत्सात्त्विकमुच्यते / यत्तत्तामसमुच्यते",
+          "refs": [
+            "18.23",
+            "18.25"
+          ]
+        }
+      ]
     },
     "18.26": {
       "anchorRef": "18.26",
-      "anchorVerseOrder": 649,
+      "anchorVerseOrder": 648,
       "relatedRefs": [
         "2.48",
         "18.28"
       ],
       "relatedVerseOrders": [
         95,
-        651
+        650
       ],
       "showRefs": [
         "2.48",
@@ -5267,159 +7906,178 @@
       ],
       "showVerseOrders": [
         95,
-        649,
-        651
+        648,
+        650
       ],
-      "mergedGroupId": "c151+c21"
+      "mergedGroupId": "c22+c141",
+      "confusingLines": [
+        {
+          "groupId": "c22",
+          "confusingLine": "सिद्ध्यसिद्ध्योः समो भूत्वा / सिद्ध्यसिद्ध्योर्निर्विकारः",
+          "refs": [
+            "2.48",
+            "18.26"
+          ]
+        },
+        {
+          "groupId": "c141",
+          "confusingLine": "कर्ता सात्त्विक उच्यते / कर्ता तामस उच्यते",
+          "refs": [
+            "18.26",
+            "18.28"
+          ]
+        }
+      ]
     },
     "18.28": {
       "anchorRef": "18.28",
-      "anchorVerseOrder": 651,
+      "anchorVerseOrder": 650,
       "relatedRefs": [
         "18.26"
       ],
       "relatedVerseOrders": [
-        649
+        648
       ],
       "showRefs": [
         "18.26",
         "18.28"
       ],
       "showVerseOrders": [
-        649,
-        651
+        648,
+        650
       ],
-      "mergedGroupId": "c151"
+      "mergedGroupId": "c141",
+      "confusingLines": [
+        {
+          "groupId": "c141",
+          "confusingLine": "कर्ता सात्त्विक उच्यते / कर्ता तामस उच्यते",
+          "refs": [
+            "18.26",
+            "18.28"
+          ]
+        }
+      ]
     },
     "18.30": {
       "anchorRef": "18.30",
-      "anchorVerseOrder": 653,
+      "anchorVerseOrder": 652,
       "relatedRefs": [
         "16.7",
         "18.31",
         "18.32"
       ],
       "relatedVerseOrders": [
-        578,
-        654,
-        655
-      ],
-      "showRefs": [
-        "16.7",
-        "18.30",
-        "18.31",
-        "18.32"
-      ],
-      "showVerseOrders": [
-        578,
-        653,
-        654,
-        655
-      ],
-      "mergedGroupId": "c139+c152"
-    },
-    "18.31": {
-      "anchorRef": "18.31",
-      "anchorVerseOrder": 654,
-      "relatedRefs": [
-        "18.30",
-        "18.32"
-      ],
-      "relatedVerseOrders": [
-        653,
-        655
-      ],
-      "showRefs": [
-        "18.30",
-        "18.31",
-        "18.32"
-      ],
-      "showVerseOrders": [
-        653,
-        654,
-        655
-      ],
-      "mergedGroupId": "c152"
-    },
-    "18.32": {
-      "anchorRef": "18.32",
-      "anchorVerseOrder": 655,
-      "relatedRefs": [
-        "6.22",
-        "18.30",
-        "18.31"
-      ],
-      "relatedVerseOrders": [
-        255,
+        577,
         653,
         654
       ],
       "showRefs": [
-        "6.22",
+        "16.7",
         "18.30",
         "18.31",
         "18.32"
       ],
       "showVerseOrders": [
-        255,
+        577,
+        652,
         653,
-        654,
-        655
+        654
       ],
-      "mergedGroupId": "c152+c63"
+      "mergedGroupId": "c129+c142",
+      "confusingLines": [
+        {
+          "groupId": "c129",
+          "confusingLine": "प्रवृत्तिं च निवृत्तिं च",
+          "refs": [
+            "16.7",
+            "18.30"
+          ]
+        },
+        {
+          "groupId": "c142",
+          "confusingLine": "बुद्धिः सा पार्थ सात्त्विकी / राजसी / तामसी",
+          "refs": [
+            "18.30",
+            "18.31",
+            "18.32"
+          ]
+        }
+      ]
+    },
+    "18.31": {
+      "anchorRef": "18.31",
+      "anchorVerseOrder": 653,
+      "relatedRefs": [
+        "18.30",
+        "18.32"
+      ],
+      "relatedVerseOrders": [
+        652,
+        654
+      ],
+      "showRefs": [
+        "18.30",
+        "18.31",
+        "18.32"
+      ],
+      "showVerseOrders": [
+        652,
+        653,
+        654
+      ],
+      "mergedGroupId": "c142",
+      "confusingLines": [
+        {
+          "groupId": "c142",
+          "confusingLine": "बुद्धिः सा पार्थ सात्त्विकी / राजसी / तामसी",
+          "refs": [
+            "18.30",
+            "18.31",
+            "18.32"
+          ]
+        }
+      ]
+    },
+    "18.32": {
+      "anchorRef": "18.32",
+      "anchorVerseOrder": 654,
+      "relatedRefs": [
+        "18.30",
+        "18.31"
+      ],
+      "relatedVerseOrders": [
+        652,
+        653
+      ],
+      "showRefs": [
+        "18.30",
+        "18.31",
+        "18.32"
+      ],
+      "showVerseOrders": [
+        652,
+        653,
+        654
+      ],
+      "mergedGroupId": "c142",
+      "confusingLines": [
+        {
+          "groupId": "c142",
+          "confusingLine": "बुद्धिः सा पार्थ सात्त्विकी / राजसी / तामसी",
+          "refs": [
+            "18.30",
+            "18.31",
+            "18.32"
+          ]
+        }
+      ]
     },
     "18.33": {
       "anchorRef": "18.33",
-      "anchorVerseOrder": 656,
+      "anchorVerseOrder": 655,
       "relatedRefs": [
         "18.34",
         "18.35"
-      ],
-      "relatedVerseOrders": [
-        657,
-        658
-      ],
-      "showRefs": [
-        "18.33",
-        "18.34",
-        "18.35"
-      ],
-      "showVerseOrders": [
-        656,
-        657,
-        658
-      ],
-      "mergedGroupId": "c153"
-    },
-    "18.34": {
-      "anchorRef": "18.34",
-      "anchorVerseOrder": 657,
-      "relatedRefs": [
-        "18.33",
-        "18.35"
-      ],
-      "relatedVerseOrders": [
-        656,
-        658
-      ],
-      "showRefs": [
-        "18.33",
-        "18.34",
-        "18.35"
-      ],
-      "showVerseOrders": [
-        656,
-        657,
-        658
-      ],
-      "mergedGroupId": "c153"
-    },
-    "18.35": {
-      "anchorRef": "18.35",
-      "anchorVerseOrder": 658,
-      "relatedRefs": [
-        "18.33",
-        "18.34"
       ],
       "relatedVerseOrders": [
         656,
@@ -5431,22 +8089,101 @@
         "18.35"
       ],
       "showVerseOrders": [
+        655,
         656,
-        657,
-        658
+        657
       ],
-      "mergedGroupId": "c153"
+      "mergedGroupId": "c143",
+      "confusingLines": [
+        {
+          "groupId": "c143",
+          "confusingLine": "धृतिः सा पार्थ सात्त्विकी / राजसी / तामसी",
+          "refs": [
+            "18.33",
+            "18.34",
+            "18.35"
+          ]
+        }
+      ]
+    },
+    "18.34": {
+      "anchorRef": "18.34",
+      "anchorVerseOrder": 656,
+      "relatedRefs": [
+        "18.33",
+        "18.35"
+      ],
+      "relatedVerseOrders": [
+        655,
+        657
+      ],
+      "showRefs": [
+        "18.33",
+        "18.34",
+        "18.35"
+      ],
+      "showVerseOrders": [
+        655,
+        656,
+        657
+      ],
+      "mergedGroupId": "c143",
+      "confusingLines": [
+        {
+          "groupId": "c143",
+          "confusingLine": "धृतिः सा पार्थ सात्त्विकी / राजसी / तामसी",
+          "refs": [
+            "18.33",
+            "18.34",
+            "18.35"
+          ]
+        }
+      ]
+    },
+    "18.35": {
+      "anchorRef": "18.35",
+      "anchorVerseOrder": 657,
+      "relatedRefs": [
+        "18.33",
+        "18.34"
+      ],
+      "relatedVerseOrders": [
+        655,
+        656
+      ],
+      "showRefs": [
+        "18.33",
+        "18.34",
+        "18.35"
+      ],
+      "showVerseOrders": [
+        655,
+        656,
+        657
+      ],
+      "mergedGroupId": "c143",
+      "confusingLines": [
+        {
+          "groupId": "c143",
+          "confusingLine": "धृतिः सा पार्थ सात्त्विकी / राजसी / तामसी",
+          "refs": [
+            "18.33",
+            "18.34",
+            "18.35"
+          ]
+        }
+      ]
     },
     "18.37": {
       "anchorRef": "18.37",
-      "anchorVerseOrder": 660,
+      "anchorVerseOrder": 659,
       "relatedRefs": [
         "18.38",
         "18.39"
       ],
       "relatedVerseOrders": [
-        661,
-        662
+        660,
+        661
       ],
       "showRefs": [
         "18.37",
@@ -5454,22 +8191,33 @@
         "18.39"
       ],
       "showVerseOrders": [
+        659,
         660,
-        661,
-        662
+        661
       ],
-      "mergedGroupId": "c154"
+      "mergedGroupId": "c144",
+      "confusingLines": [
+        {
+          "groupId": "c144",
+          "confusingLine": "यत्तदग्रे विषमिव...",
+          "refs": [
+            "18.37",
+            "18.38",
+            "18.39"
+          ]
+        }
+      ]
     },
     "18.38": {
       "anchorRef": "18.38",
-      "anchorVerseOrder": 661,
+      "anchorVerseOrder": 660,
       "relatedRefs": [
         "18.37",
         "18.39"
       ],
       "relatedVerseOrders": [
-        660,
-        662
+        659,
+        661
       ],
       "showRefs": [
         "18.37",
@@ -5477,15 +8225,26 @@
         "18.39"
       ],
       "showVerseOrders": [
+        659,
         660,
-        661,
-        662
+        661
       ],
-      "mergedGroupId": "c154"
+      "mergedGroupId": "c144",
+      "confusingLines": [
+        {
+          "groupId": "c144",
+          "confusingLine": "यत्तदग्रे विषमिव...",
+          "refs": [
+            "18.37",
+            "18.38",
+            "18.39"
+          ]
+        }
+      ]
     },
     "18.39": {
       "anchorRef": "18.39",
-      "anchorVerseOrder": 662,
+      "anchorVerseOrder": 661,
       "relatedRefs": [
         "17.19",
         "17.22",
@@ -5494,11 +8253,11 @@
         "18.38"
       ],
       "relatedVerseOrders": [
-        614,
-        617,
-        645,
-        660,
-        661
+        613,
+        616,
+        644,
+        659,
+        660
       ],
       "showRefs": [
         "17.19",
@@ -5509,18 +8268,39 @@
         "18.39"
       ],
       "showVerseOrders": [
-        614,
-        617,
-        645,
+        613,
+        616,
+        644,
+        659,
         660,
-        661,
-        662
+        661
       ],
-      "mergedGroupId": "c144+c154"
+      "mergedGroupId": "c134+c144",
+      "confusingLines": [
+        {
+          "groupId": "c134",
+          "confusingLine": "तत्तामसमुदाहृतम्",
+          "refs": [
+            "17.19",
+            "17.22",
+            "18.22",
+            "18.39"
+          ]
+        },
+        {
+          "groupId": "c144",
+          "confusingLine": "यत्तदग्रे विषमिव...",
+          "refs": [
+            "18.37",
+            "18.38",
+            "18.39"
+          ]
+        }
+      ]
     },
     "18.40": {
       "anchorRef": "18.40",
-      "anchorVerseOrder": 663,
+      "anchorVerseOrder": 662,
       "relatedRefs": [
         "10.39"
       ],
@@ -5533,62 +8313,26 @@
       ],
       "showVerseOrders": [
         411,
-        663
+        662
       ],
-      "mergedGroupId": "c111"
+      "mergedGroupId": "c105",
+      "confusingLines": [
+        {
+          "groupId": "c105",
+          "confusingLine": "न तदस्ति विना यत्स्यात् / न तदस्ति पृथिव्यां वा",
+          "refs": [
+            "10.39",
+            "18.40"
+          ]
+        }
+      ]
     },
     "18.42": {
       "anchorRef": "18.42",
-      "anchorVerseOrder": 665,
+      "anchorVerseOrder": 664,
       "relatedRefs": [
         "18.43",
         "18.44"
-      ],
-      "relatedVerseOrders": [
-        666,
-        667
-      ],
-      "showRefs": [
-        "18.42",
-        "18.43",
-        "18.44"
-      ],
-      "showVerseOrders": [
-        665,
-        666,
-        667
-      ],
-      "mergedGroupId": "c155"
-    },
-    "18.43": {
-      "anchorRef": "18.43",
-      "anchorVerseOrder": 666,
-      "relatedRefs": [
-        "18.42",
-        "18.44"
-      ],
-      "relatedVerseOrders": [
-        665,
-        667
-      ],
-      "showRefs": [
-        "18.42",
-        "18.43",
-        "18.44"
-      ],
-      "showVerseOrders": [
-        665,
-        666,
-        667
-      ],
-      "mergedGroupId": "c155"
-    },
-    "18.44": {
-      "anchorRef": "18.44",
-      "anchorVerseOrder": 667,
-      "relatedRefs": [
-        "18.42",
-        "18.43"
       ],
       "relatedVerseOrders": [
         665,
@@ -5600,15 +8344,94 @@
         "18.44"
       ],
       "showVerseOrders": [
+        664,
         665,
-        666,
-        667
+        666
       ],
-      "mergedGroupId": "c155"
+      "mergedGroupId": "c145",
+      "confusingLines": [
+        {
+          "groupId": "c145",
+          "confusingLine": "कर्म स्वभावजम्",
+          "refs": [
+            "18.42",
+            "18.43",
+            "18.44"
+          ]
+        }
+      ]
+    },
+    "18.43": {
+      "anchorRef": "18.43",
+      "anchorVerseOrder": 665,
+      "relatedRefs": [
+        "18.42",
+        "18.44"
+      ],
+      "relatedVerseOrders": [
+        664,
+        666
+      ],
+      "showRefs": [
+        "18.42",
+        "18.43",
+        "18.44"
+      ],
+      "showVerseOrders": [
+        664,
+        665,
+        666
+      ],
+      "mergedGroupId": "c145",
+      "confusingLines": [
+        {
+          "groupId": "c145",
+          "confusingLine": "कर्म स्वभावजम्",
+          "refs": [
+            "18.42",
+            "18.43",
+            "18.44"
+          ]
+        }
+      ]
+    },
+    "18.44": {
+      "anchorRef": "18.44",
+      "anchorVerseOrder": 666,
+      "relatedRefs": [
+        "18.42",
+        "18.43"
+      ],
+      "relatedVerseOrders": [
+        664,
+        665
+      ],
+      "showRefs": [
+        "18.42",
+        "18.43",
+        "18.44"
+      ],
+      "showVerseOrders": [
+        664,
+        665,
+        666
+      ],
+      "mergedGroupId": "c145",
+      "confusingLines": [
+        {
+          "groupId": "c145",
+          "confusingLine": "कर्म स्वभावजम्",
+          "refs": [
+            "18.42",
+            "18.43",
+            "18.44"
+          ]
+        }
+      ]
     },
     "18.46": {
       "anchorRef": "18.46",
-      "anchorVerseOrder": 669,
+      "anchorVerseOrder": 668,
       "relatedRefs": [
         "2.17",
         "8.22"
@@ -5625,13 +8448,24 @@
       "showVerseOrders": [
         64,
         332,
-        669
+        668
       ],
-      "mergedGroupId": "c11"
+      "mergedGroupId": "c11",
+      "confusingLines": [
+        {
+          "groupId": "c11",
+          "confusingLine": "येन सर्वमिदं ततम्",
+          "refs": [
+            "2.17",
+            "8.22",
+            "18.46"
+          ]
+        }
+      ]
     },
     "18.47": {
       "anchorRef": "18.47",
-      "anchorVerseOrder": 670,
+      "anchorVerseOrder": 669,
       "relatedRefs": [
         "3.35",
         "4.21"
@@ -5648,13 +8482,31 @@
       "showVerseOrders": [
         154,
         183,
-        670
+        669
       ],
-      "mergedGroupId": "c38+c45"
+      "mergedGroupId": "c39+c46",
+      "confusingLines": [
+        {
+          "groupId": "c39",
+          "confusingLine": "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात्",
+          "refs": [
+            "3.35",
+            "18.47"
+          ]
+        },
+        {
+          "groupId": "c46",
+          "confusingLine": "कुर्वन्नाप्नोति किल्बिषम्",
+          "refs": [
+            "4.21",
+            "18.47"
+          ]
+        }
+      ]
     },
     "18.51": {
       "anchorRef": "18.51",
-      "anchorVerseOrder": 674,
+      "anchorVerseOrder": 673,
       "relatedRefs": [
         "3.34"
       ],
@@ -5667,20 +8519,30 @@
       ],
       "showVerseOrders": [
         153,
-        674
+        673
       ],
-      "mergedGroupId": "c37"
+      "mergedGroupId": "c38",
+      "confusingLines": [
+        {
+          "groupId": "c38",
+          "confusingLine": "रागद्वेषौ",
+          "refs": [
+            "3.34",
+            "18.51"
+          ]
+        }
+      ]
     },
     "18.53": {
       "anchorRef": "18.53",
-      "anchorVerseOrder": 676,
+      "anchorVerseOrder": 675,
       "relatedRefs": [
         "14.26",
         "16.18"
       ],
       "relatedVerseOrders": [
-        550,
-        589
+        549,
+        588
       ],
       "showRefs": [
         "14.26",
@@ -5688,38 +8550,62 @@
         "18.53"
       ],
       "showVerseOrders": [
-        550,
-        589,
-        676
+        549,
+        588,
+        675
       ],
-      "mergedGroupId": "c135+c141"
+      "mergedGroupId": "c126+c131",
+      "confusingLines": [
+        {
+          "groupId": "c126",
+          "confusingLine": "ब्रह्मभूयाय कल्पते",
+          "refs": [
+            "14.26",
+            "18.53"
+          ]
+        },
+        {
+          "groupId": "c131",
+          "confusingLine": "अहङ्कारं बलं दर्पं कामं क्रोधम्",
+          "refs": [
+            "16.18",
+            "18.53"
+          ]
+        }
+      ]
     },
     "18.54": {
       "anchorRef": "18.54",
-      "anchorVerseOrder": 677,
+      "anchorVerseOrder": 676,
       "relatedRefs": [
-        "12.17",
         "13.27"
       ],
       "relatedVerseOrders": [
-        486,
         516
       ],
       "showRefs": [
-        "12.17",
         "13.27",
         "18.54"
       ],
       "showVerseOrders": [
-        486,
         516,
-        677
+        676
       ],
-      "mergedGroupId": "c125"
+      "mergedGroupId": "c123",
+      "confusingLines": [
+        {
+          "groupId": "c123",
+          "confusingLine": "समं सर्वेषु भूतेषु / समः सर्वेषु भूतेषु",
+          "refs": [
+            "13.27",
+            "18.54"
+          ]
+        }
+      ]
     },
     "18.57": {
       "anchorRef": "18.57",
-      "anchorVerseOrder": 680,
+      "anchorVerseOrder": 679,
       "relatedRefs": [
         "12.6"
       ],
@@ -5732,13 +8618,23 @@
       ],
       "showVerseOrders": [
         475,
-        680
+        679
       ],
-      "mergedGroupId": "c122"
+      "mergedGroupId": "c116",
+      "confusingLines": [
+        {
+          "groupId": "c116",
+          "confusingLine": "सर्वकर्माणि मयि सन्न्यस्य मत्परः",
+          "refs": [
+            "12.6",
+            "18.57"
+          ]
+        }
+      ]
     },
     "18.58": {
       "anchorRef": "18.58",
-      "anchorVerseOrder": 681,
+      "anchorVerseOrder": 680,
       "relatedRefs": [
         "10.9"
       ],
@@ -5751,55 +8647,52 @@
       ],
       "showVerseOrders": [
         381,
-        681
+        680
       ],
-      "mergedGroupId": "c108"
-    },
-    "18.61": {
-      "anchorRef": "18.61",
-      "anchorVerseOrder": 684,
-      "relatedRefs": [
-        "9.7"
-      ],
-      "relatedVerseOrders": [
-        345
-      ],
-      "showRefs": [
-        "9.7",
-        "18.61"
-      ],
-      "showVerseOrders": [
-        345,
-        684
-      ],
-      "mergedGroupId": "c96"
+      "mergedGroupId": "c103",
+      "confusingLines": [
+        {
+          "groupId": "c103",
+          "confusingLine": "मच्चित्ता मद्गतप्राणाः / मच्चित्तः सर्वदुर्गाणि",
+          "refs": [
+            "10.9",
+            "18.58"
+          ]
+        }
+      ]
     },
     "18.62": {
       "anchorRef": "18.62",
-      "anchorVerseOrder": 685,
+      "anchorVerseOrder": 684,
       "relatedRefs": [
-        "15.19",
         "18.73"
       ],
       "relatedVerseOrders": [
-        570,
-        696
+        695
       ],
       "showRefs": [
-        "15.19",
         "18.62",
         "18.73"
       ],
       "showVerseOrders": [
-        570,
-        685,
-        696
+        684,
+        695
       ],
-      "mergedGroupId": "c136+c156"
+      "mergedGroupId": "c146",
+      "confusingLines": [
+        {
+          "groupId": "c146",
+          "confusingLine": "तत्प्रसादात् / त्वत्प्रसादात्",
+          "refs": [
+            "18.62",
+            "18.73"
+          ]
+        }
+      ]
     },
     "18.64": {
       "anchorRef": "18.64",
-      "anchorVerseOrder": 687,
+      "anchorVerseOrder": 686,
       "relatedRefs": [
         "9.1",
         "10.1",
@@ -5809,8 +8702,8 @@
       "relatedVerseOrders": [
         339,
         373,
-        571,
-        698
+        570,
+        697
       ],
       "showRefs": [
         "9.1",
@@ -5822,15 +8715,35 @@
       "showVerseOrders": [
         339,
         373,
-        571,
-        687,
-        698
+        570,
+        686,
+        697
       ],
-      "mergedGroupId": "c104+c137"
+      "mergedGroupId": "c100+c127",
+      "confusingLines": [
+        {
+          "groupId": "c100",
+          "confusingLine": "भूयः शृणु मे परमं वचः",
+          "refs": [
+            "10.1",
+            "18.64"
+          ]
+        },
+        {
+          "groupId": "c127",
+          "confusingLine": "गुह्यतमम्",
+          "refs": [
+            "9.1",
+            "15.20",
+            "18.64",
+            "18.75"
+          ]
+        }
+      ]
     },
     "18.65": {
       "anchorRef": "18.65",
-      "anchorVerseOrder": 688,
+      "anchorVerseOrder": 687,
       "relatedRefs": [
         "9.34"
       ],
@@ -5843,13 +8756,23 @@
       ],
       "showVerseOrders": [
         372,
-        688
+        687
       ],
-      "mergedGroupId": "c103"
+      "mergedGroupId": "c99",
+      "confusingLines": [
+        {
+          "groupId": "c99",
+          "confusingLine": "मन्मना भव मद्भक्तो मद्याजी मां नमस्कुरु",
+          "refs": [
+            "9.34",
+            "18.65"
+          ]
+        }
+      ]
     },
     "18.68": {
       "anchorRef": "18.68",
-      "anchorVerseOrder": 691,
+      "anchorVerseOrder": 690,
       "relatedRefs": [
         "8.7"
       ],
@@ -5862,13 +8785,23 @@
       ],
       "showVerseOrders": [
         317,
-        691
+        690
       ],
-      "mergedGroupId": "c86"
+      "mergedGroupId": "c83",
+      "confusingLines": [
+        {
+          "groupId": "c83",
+          "confusingLine": "मामेवैष्यस्यसंशयम् / मामेवैष्यत्यसंशयः",
+          "refs": [
+            "8.7",
+            "18.68"
+          ]
+        }
+      ]
     },
     "18.71": {
       "anchorRef": "18.71",
-      "anchorVerseOrder": 694,
+      "anchorVerseOrder": 693,
       "relatedRefs": [
         "4.39",
         "6.47"
@@ -5885,80 +8818,94 @@
       "showVerseOrders": [
         201,
         280,
-        694
+        693
       ],
-      "mergedGroupId": "c49"
+      "mergedGroupId": "c50",
+      "confusingLines": [
+        {
+          "groupId": "c50",
+          "confusingLine": "श्रद्धावान्...",
+          "refs": [
+            "4.39",
+            "6.47",
+            "18.71"
+          ]
+        }
+      ]
     },
     "18.73": {
       "anchorRef": "18.73",
-      "anchorVerseOrder": 696,
+      "anchorVerseOrder": 695,
       "relatedRefs": [
         "18.62"
       ],
       "relatedVerseOrders": [
-        685
+        684
       ],
       "showRefs": [
         "18.62",
         "18.73"
       ],
       "showVerseOrders": [
-        685,
-        696
+        684,
+        695
       ],
-      "mergedGroupId": "c156"
+      "mergedGroupId": "c146",
+      "confusingLines": [
+        {
+          "groupId": "c146",
+          "confusingLine": "तत्प्रसादात् / त्वत्प्रसादात्",
+          "refs": [
+            "18.62",
+            "18.73"
+          ]
+        }
+      ]
     },
     "18.75": {
       "anchorRef": "18.75",
-      "anchorVerseOrder": 698,
+      "anchorVerseOrder": 697,
       "relatedRefs": [
-        "15.20",
         "9.1",
+        "15.20",
         "18.64"
       ],
       "relatedVerseOrders": [
-        571,
         339,
-        687
+        570,
+        686
       ],
       "showRefs": [
-        "15.20",
         "9.1",
+        "15.20",
         "18.64",
         "18.75"
       ],
       "showVerseOrders": [
-        571,
         339,
-        687,
-        698
+        570,
+        686,
+        697
       ],
-      "mergedGroupId": "c137"
+      "mergedGroupId": "c127",
+      "confusingLines": [
+        {
+          "groupId": "c127",
+          "confusingLine": "गुह्यतमम्",
+          "refs": [
+            "9.1",
+            "15.20",
+            "18.64",
+            "18.75"
+          ]
+        }
+      ]
     },
     "18.76": {
       "anchorRef": "18.76",
-      "anchorVerseOrder": 699,
+      "anchorVerseOrder": 698,
       "relatedRefs": [
         "18.77"
-      ],
-      "relatedVerseOrders": [
-        700
-      ],
-      "showRefs": [
-        "18.76",
-        "18.77"
-      ],
-      "showVerseOrders": [
-        699,
-        700
-      ],
-      "mergedGroupId": "c157"
-    },
-    "18.77": {
-      "anchorRef": "18.77",
-      "anchorVerseOrder": 700,
-      "relatedRefs": [
-        "18.76"
       ],
       "relatedVerseOrders": [
         699
@@ -5968,10 +8915,49 @@
         "18.77"
       ],
       "showVerseOrders": [
-        699,
-        700
+        698,
+        699
       ],
-      "mergedGroupId": "c157"
+      "mergedGroupId": "c147",
+      "confusingLines": [
+        {
+          "groupId": "c147",
+          "confusingLine": "संस्मृत्य संस्मृत्य... हृष्यामि च",
+          "refs": [
+            "18.76",
+            "18.77"
+          ]
+        }
+      ]
+    },
+    "18.77": {
+      "anchorRef": "18.77",
+      "anchorVerseOrder": 699,
+      "relatedRefs": [
+        "18.76"
+      ],
+      "relatedVerseOrders": [
+        698
+      ],
+      "showRefs": [
+        "18.76",
+        "18.77"
+      ],
+      "showVerseOrders": [
+        698,
+        699
+      ],
+      "mergedGroupId": "c147",
+      "confusingLines": [
+        {
+          "groupId": "c147",
+          "confusingLine": "संस्मृत्य संस्मृत्य... हृष्यामि च",
+          "refs": [
+            "18.76",
+            "18.77"
+          ]
+        }
+      ]
     }
   }
 }

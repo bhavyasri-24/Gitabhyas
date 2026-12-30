@@ -4,7 +4,9 @@ export type ConfusionGroupBlock = {
   group_id: string
   verse_orders: number[]
   in_window_orders: number[]
+  focus_verse_order?: number | null
   hint?: string | null
+  hint_te?: string | null
 }
 
 export type ConfusionShowResponse = {

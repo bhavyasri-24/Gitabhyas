@@ -35,7 +35,7 @@ export const FILTER_DESCRIPTIONS = {
   askByNumber:
     'Ask shows chapter.verse only. All speakers = every śloka; specific speakers = numbered uvacha-heading ślokas only.',
   confusionOnly:
-    'On Show: mark confusing ślokas (★) and list similar-sounding pairs in your group. Ask still uses your other filters.',
+    'On Show: mark confusing ślokas in the 5-verse bar (★). Similar-sounding pairs appear below whenever your plan includes Hard ślokas.',
 } as const
 
 export function allowedChapterNumbers(maxChapter: number): number[] {

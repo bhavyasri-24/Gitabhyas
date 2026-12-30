@@ -7,6 +7,9 @@ export type ConfusionGroupView = {
   verses: ParsedVerse[]
   inWindowOrders: number[]
   hint: string | null
+  hintTe: string | null
+  /** Map anchor in this group — bold first in every panel from that śloka (e.g. 2.41). */
+  focusVerseOrder: number | null
 }
 
 export type ShowView = {
@@ -54,6 +57,11 @@ function mapConfusionGroups(
       verses: pickVerses(corpus, block.verse_orders),
       inWindowOrders: block.in_window_orders,
       hint: block.hint?.trim() ? block.hint.trim() : null,
+      hintTe: block.hint_te?.trim() ? block.hint_te.trim() : null,
+      focusVerseOrder:
+        block.focus_verse_order != null && Number.isInteger(block.focus_verse_order)
+          ? block.focus_verse_order
+          : null,
     }))
     .filter((g) => g.verses.length >= 2)
 }
@@ -85,11 +93,17 @@ export function buildShowViewFromApi(
   }
 }
 
-/** Bold first in confusion block: practice if in group, else member in the 5-śloka window. */
+/** Bold first in confusion block: map anchor when set, else practice / window fallback. */
 export function anchorOrderForConfusionGroup(
   group: ConfusionGroupView,
   practiceVerseOrder: number | undefined,
 ): number {
+  if (
+    group.focusVerseOrder != null &&
+    group.verses.some((v) => v.verseOrder === group.focusVerseOrder)
+  ) {
+    return group.focusVerseOrder
+  }
   const inWindowSet = new Set(group.inWindowOrders)
   if (
     practiceVerseOrder != null &&

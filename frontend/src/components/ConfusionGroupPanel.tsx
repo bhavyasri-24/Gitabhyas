@@ -8,8 +8,9 @@ type Props = {
   /** Bold first — usually the group member in the 5-śloka Show bar. */
   focusOrder: number
   script: GitaScript
-  /** Curator note: similar-sounding phrases (IAST, from API). */
+  /** Curator note (Devanagari from API). */
   hint?: string | null
+  hintTe?: string | null
 }
 
 function orderedForDisplay(
@@ -26,7 +27,7 @@ function orderedForDisplay(
   return [focus, ...rest]
 }
 
-export function ConfusionGroupPanel({ verses, focusOrder, script, hint }: Props) {
+export function ConfusionGroupPanel({ verses, focusOrder, script, hint, hintTe }: Props) {
   if (verses.length < 2) return null
 
   const ordered = orderedForDisplay(verses, focusOrder)
@@ -35,6 +36,7 @@ export function ConfusionGroupPanel({ verses, focusOrder, script, hint }: Props)
     ordered,
     script,
     hint,
+    hintTe,
   )
 
   return (
