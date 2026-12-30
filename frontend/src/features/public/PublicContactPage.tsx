@@ -1,4 +1,4 @@
-import { PublicChrome, onNav } from './PublicChrome'
+import { PublicChrome } from './PublicChrome'
 import { CONTACT_TOPICS, PUBLIC_BUSINESS } from './siteBusiness'
 import './PublicPages.css'
 
@@ -51,41 +51,6 @@ export function PublicContactPage() {
               </article>
             ))}
           </div>
-        </section>
-
-        <section className="store-section">
-          <h2>Useful links</h2>
-          <p className="store-section-lead">
-            Pricing and policies are on our public site—you do not need to sign in to read them.
-          </p>
-          <ul className="store-contact-links">
-            <li>
-              <a href="/plans" onClick={onNav('/plans')}>
-                Plans &amp; pricing
-              </a>
-            </li>
-            <li>
-              <a href="/terms#refunds" onClick={onNav('/terms#refunds')}>
-                Cancellation &amp; refunds
-              </a>
-            </li>
-            <li>
-              <a href="/terms" onClick={onNav('/terms')}>
-                Terms of use
-              </a>
-            </li>
-            <li>
-              <a href="/privacy" onClick={onNav('/privacy')}>
-                Privacy policy
-              </a>
-            </li>
-          </ul>
-        </section>
-
-        <section className="store-section store-contact-about">
-          <h2>About {PUBLIC_BUSINESS.name}</h2>
-          <p className="store-section-lead">{PUBLIC_BUSINESS.serviceLine}</p>
-          <p className="store-contact-meta">{PUBLIC_BUSINESS.otpNote}</p>
         </section>
       </div>
     </PublicChrome>

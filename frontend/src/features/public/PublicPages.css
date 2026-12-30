@@ -729,9 +729,8 @@
 
 .store-foot-copy {
   max-width: 72rem;
-  margin: 1.4rem auto 0;
-  padding-top: 0.9rem;
-  border-top: 1px solid rgba(230, 223, 200, 0.2);
+  margin: 0 auto;
+  text-align: center;
   font-size: 0.75rem !important;
   color: #b7b08e;
 }
@@ -768,7 +767,7 @@
 }
 
 .legal-updated {
-  margin: 0 0 1rem;
+  margin: 1.75rem 0 0;
   font-size: 0.82rem;
   color: var(--muted);
 }
