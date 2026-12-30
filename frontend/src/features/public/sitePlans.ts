@@ -64,8 +64,14 @@ export const SITE_PLANS: readonly SitePlan[] = [
     period: '/month',
     badge: null,
     featured: false,
-    summary: 'Pro + Ask by chapter.verse number (exam-style)',
-    points: ['Everything in Pro', 'Ask by śloka number'],
+    summary: 'All Pro features plus Ask by chapter.verse number (exam-style)',
+    points: [
+      'Chapters 1–18',
+      'Ask · Next word · Show',
+      'Practice by speaker (uvacha)',
+      'Similar-sounding ślokas',
+      'Ask by śloka number',
+    ],
     cta: 'Subscribe',
   },
 ] as const
@@ -126,6 +132,12 @@ export const PLAN_FEATURE_ROWS: readonly PlanFeatureRow[] = [
 
 export const PRICING_SUMMARY_LINE =
   'Monthly plans in Indian rupees (INR). Taxes as applicable at checkout.'
+
+/** In-app /plans hero line (scrolls with content). */
+export const PLANS_APP_TAGLINE = {
+  prefix: 'One subscription.',
+  emphasis: 'Access to everything.',
+} as const
 
 export const PRICING_BILLING_NOTE =
   'Paid plans renew every month until you cancel. You keep access through the period you already paid for. See cancellation and refunds in our Terms.'

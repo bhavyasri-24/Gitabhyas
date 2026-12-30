@@ -80,3 +80,15 @@ def cancel_subscription(
     except BillingError as exc:
         raise http_error_from_billing(exc) from exc
     return SubscriptionCancelResponse(**data)
+
+
+@router.post("/subscription/reactivate", response_model=SubscriptionCancelResponse)
+def reactivate_subscription(
+    user_id: uuid.UUID = Depends(get_current_user_id),
+    db: Session = Depends(get_db),
+) -> SubscriptionCancelResponse:
+    try:
+        data = billing_service.reactivate_subscription_renewal(db, user_id=user_id)
+    except BillingError as exc:
+        raise http_error_from_billing(exc) from exc
+    return SubscriptionCancelResponse(**data)
