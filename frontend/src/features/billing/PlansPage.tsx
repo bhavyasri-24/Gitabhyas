@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createCheckout, type CheckoutPlanId } from '../../api/billing'
 import { ApiError } from '../../api/http'
 import { isAuthEnabled } from '../../api/config'
@@ -11,6 +11,7 @@ import { PlanStatusTag } from '../profile/PlanStatusTag'
 import { formatProfileDate, planTagTone } from '../profile/profilePlanStatus'
 import { LoadingScreen } from '../../components/LoadingScreen'
 import '../../components/LoadingScreen.css'
+import { clearPlansAfterAuth } from '../../lib/checkoutIntent'
 import { ScreenHeader } from '../../components/ScreenHeader'
 import '../auth/Auth.css'
 import '../drill/Drill.css'
@@ -38,15 +39,19 @@ export function PlansPage() {
     [],
   )
 
+  const checkoutInFlight = useRef(false)
   const onChoose = useCallback(
     async (planId: CheckoutPlanId) => {
       if (!authApi || !accessToken) {
         setError('Sign in to subscribe.')
         return
       }
+      if (checkoutInFlight.current) return
+      checkoutInFlight.current = true
       const planMeta = planById.get(planId)!
 
       if (onPaidTier && planId === currentPlanId) {
+        checkoutInFlight.current = false
         setToast({
           variant: 'info',
           message:
@@ -58,6 +63,7 @@ export function PlansPage() {
       }
 
       if (onPaidTier && isSameOrLowerPlan(currentPlanId, planId)) {
+        checkoutInFlight.current = false
         setToast({
           variant: 'info',
           message: downgradeBlockMessage(planMeta.name),
@@ -71,6 +77,7 @@ export function PlansPage() {
         const res = await createCheckout(accessToken, planId)
         window.location.href = res.checkout_url
       } catch (err) {
+        checkoutInFlight.current = false
         const msg =
           err instanceof ApiError ? err.message : err instanceof Error ? err.message : 'Checkout failed'
         setToast({ variant: 'error', message: msg })
@@ -96,6 +103,19 @@ export function PlansPage() {
   }
 
   const planDisabled = loadingPlan !== null
+
+  useEffect(() => {
+    clearPlansAfterAuth()
+  }, [])
+
+  useEffect(() => {
+    const onPageShow = () => {
+      checkoutInFlight.current = false
+      setLoadingPlan(null)
+    }
+    window.addEventListener('pageshow', onPageShow)
+    return () => window.removeEventListener('pageshow', onPageShow)
+  }, [])
   const renewalCancelled = Boolean(me?.subscription.cancel_at_period_end)
   const accessEndsLabel = formatProfileDate(me?.subscription.access_ends_at)
   const showFreePlanHeader = Boolean(me && !onPaidTier)

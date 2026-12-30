@@ -1,4 +1,6 @@
 import { navigate } from '../../lib/navigate'
+import { loginPathForPlans, setPlansAfterAuth } from '../../lib/checkoutIntent'
+import { isPaidPlanId } from '../../lib/planTier'
 import { useAuth } from '../auth/AuthContext'
 import { HomeHeroHint } from './HomeHeroHint'
 import { PricingSection } from './PricingSection'
@@ -24,8 +26,13 @@ function onPlanAction(
     goToPracticeOrSignIn(authRequired, accessToken)
     return
   }
-  if (authRequired && !accessToken) {
-    navigate('/login')
+  if (isPaidPlanId(plan.id)) {
+    if (authRequired && !accessToken) {
+      setPlansAfterAuth()
+      navigate(loginPathForPlans())
+      return
+    }
+    navigate('/plans')
     return
   }
   navigate('/plans')

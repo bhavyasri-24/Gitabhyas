@@ -1,4 +1,6 @@
 import { navigate } from '../../lib/navigate'
+import { loginPathForPlans, setPlansAfterAuth } from '../../lib/checkoutIntent'
+import { isPaidPlanId } from '../../lib/planTier'
 import { useAuth } from '../auth/AuthContext'
 import type { SitePlan } from './sitePlans'
 import { PricingSection } from './PricingSection'
@@ -18,8 +20,13 @@ function goPlanAction(
     navigate('/practice')
     return
   }
-  if (authRequired && !accessToken) {
-    navigate('/login')
+  if (isPaidPlanId(plan.id)) {
+    if (authRequired && !accessToken) {
+      setPlansAfterAuth()
+      navigate(loginPathForPlans())
+      return
+    }
+    navigate('/plans')
     return
   }
   navigate('/plans')
