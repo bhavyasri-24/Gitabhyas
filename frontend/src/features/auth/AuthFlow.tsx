@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/http'
 import {
   completeOnboarding,
@@ -13,6 +13,7 @@ import { INDIAN_STATES_AND_UTS } from './indianStates'
 import { OtpStep } from './OtpStep'
 import { PASSWORD_MIN_LENGTH, PasswordField } from './PasswordField'
 import { navigate } from '../../lib/navigate'
+import { pathAfterAuth, setPlansAfterAuth } from '../../lib/checkoutIntent'
 import { BackChevron } from '../../components/BackChevron'
 import { LoadingScreen } from '../../components/LoadingScreen'
 import '../../components/LoadingScreen.css'
@@ -63,6 +64,12 @@ function progressAriaLabel(flow: ProgressFlow): string {
 
 export function AuthFlow() {
   const { setSession } = useAuth()
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('next') === 'plans') {
+      setPlansAfterAuth()
+    }
+  }, [])
   const [step, setStep] = useState<Step>('phone')
   const [phoneIntent, setPhoneIntent] = useState<PhoneIntent>('login')
   const [phone, setPhone] = useState('')
@@ -179,7 +186,7 @@ export function AuthFlow() {
         const tokens = await login(phone.trim(), password, getDeviceId())
         clearPasswordFields()
         setSession(tokens.access_token)
-        navigate('/practice')
+        navigate(pathAfterAuth())
       } catch (e) {
         clearPasswordFields()
         setError(e instanceof ApiError ? e.message : 'Something went wrong.')
@@ -207,7 +214,7 @@ export function AuthFlow() {
         device_id: getDeviceId(),
       })
       setSession(tokens.access_token)
-      navigate('/practice')
+      navigate(pathAfterAuth())
     })
   }
 
@@ -243,6 +250,10 @@ export function AuthFlow() {
 
   const goBack = () => {
     clearError()
+    if (step === 'phone') {
+      navigate('/')
+      return
+    }
     if (step === 'login' || step === 'otp') {
       backToPhone()
       return
@@ -258,8 +269,6 @@ export function AuthFlow() {
       setStep('otp')
     }
   }
-
-  const showBack = step !== 'phone'
 
   const authTitle =
     step === 'phone'
@@ -295,11 +304,14 @@ export function AuthFlow() {
   return (
     <div className="auth-shell">
       <div className="auth-card" key={step}>
-        {showBack ? (
-          <button type="button" className="auth-back" onClick={goBack} aria-label="Go back">
-            <BackChevron />
-          </button>
-        ) : null}
+        <button
+          type="button"
+          className="auth-back"
+          onClick={goBack}
+          aria-label={step === 'phone' ? 'Back to home' : 'Go back'}
+        >
+          <BackChevron />
+        </button>
         <header className="auth-header">
           <p className="auth-brand">Gitabhyas</p>
           <h1 className="auth-title">{authTitle}</h1>

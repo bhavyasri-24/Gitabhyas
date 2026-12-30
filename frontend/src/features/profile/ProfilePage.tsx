@@ -130,7 +130,7 @@ export function ProfilePage() {
   const showBusyOverlay = busy || subscriptionBusy
 
   return (
-    <div className="drill-shell drill-shell--loadable">
+    <div className="drill-shell drill-shell--loadable profile-page">
       {toast ? (
         <AppToast
           message={toast.message}
@@ -269,7 +269,7 @@ export function ProfilePage() {
               )}
               <button
                 type="button"
-                className="profile-update-plan"
+                className="btn primary"
                 onClick={() => navigate('/plans')}
               >
                 {onPaidPlan ? 'Change or upgrade plan' : 'View plans'}
@@ -288,10 +288,10 @@ export function ProfilePage() {
             <div className="profile-footer">
               <button
                 type="button"
-                className="btn ghost profile-logout"
+                className="btn primary profile-logout"
                 onClick={() => {
                   void signOut().then(() => {
-                    window.location.href = '/'
+                    navigate('/login')
                   })
                 }}
               >

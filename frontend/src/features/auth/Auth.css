@@ -215,6 +215,13 @@
   gap: 1.15rem;
 }
 
+.profile-page .btn {
+  min-height: 2.35rem;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.88rem;
+  border-radius: 10px;
+}
+
 .profile-meta-block {
   padding: 0;
   display: flex;

@@ -12,6 +12,7 @@ import { PublicContactPage } from './features/public/PublicContactPage'
 import { PublicPlansPage } from './features/public/PublicPlansPage'
 import { PrivacyPage, TermsPage } from './features/public/LegalPages'
 import { navigate } from './lib/navigate'
+import { pathAfterAuth, setPlansAfterAuth } from './lib/checkoutIntent'
 import './App.css'
 
 function Redirect({ to }: { to: string }) {
@@ -76,11 +77,14 @@ function AppGate() {
   }
 
   if (path === '/login') {
+    if (new URLSearchParams(window.location.search).get('next') === 'plans') {
+      setPlansAfterAuth()
+    }
     if (authRequired && !isReady) {
       return <LoadingScreen />
     }
     if (authRequired && accessToken) {
-      return <Redirect to="/practice" />
+      return <Redirect to={pathAfterAuth()} />
     }
     if (authRequired && !accessToken) {
       return <AuthFlow key={authFlowEpoch} />
