@@ -52,10 +52,6 @@ export function PublicChrome({ children, active }: Props) {
 
   return (
     <div className="store">
-      <p className="store-promo">
-        {PUBLIC_BUSINESS.name} · Free ch. 1–5 · Plus ₹20/mo · Pro ₹50/mo · Premium ₹80/mo ·{' '}
-        {PUBLIC_BUSINESS.email}
-      </p>
       <header className="store-head">
         <div className="store-head-inner">
           <a href="/" className="store-logo" onClick={onNav('/')}>
@@ -91,72 +87,9 @@ export function PublicChrome({ children, active }: Props) {
       </header>
       {children}
       <footer className="store-foot">
-        <div className="store-foot-grid">
-          <div>
-            <h2>{PUBLIC_BUSINESS.name}</h2>
-            <p>{PUBLIC_BUSINESS.serviceLine}</p>
-            <p>
-              <a href={`mailto:${PUBLIC_BUSINESS.email}`}>{PUBLIC_BUSINESS.email}</a>
-            </p>
-          </div>
-          <div>
-            <h2>Pricing (INR / month)</h2>
-            <ul>
-              <li>Free — ₹0 (ch. 1–5)</li>
-              <li>Plus — ₹20</li>
-              <li>Pro — ₹50</li>
-              <li>Premium — ₹80</li>
-            </ul>
-          </div>
-          <div>
-            <h2>Pages</h2>
-            <ul>
-              <li>
-                <a href="/" onClick={onNav('/')}>
-                  Home
-                </a>
-              </li>
-              <li>
-                <a href="/plans" onClick={onNav('/plans')}>
-                  Pricing
-                </a>
-              </li>
-              <li>
-                <a href="/contact" onClick={onNav('/contact')}>
-                  Contact
-                </a>
-              </li>
-              <li>
-                <a href="/#faq" onClick={onNav('/#faq')}>
-                  FAQ
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h2>Legal</h2>
-            <ul>
-              <li>
-                <a href="/terms" onClick={onNav('/terms')}>
-                  Terms of use
-                </a>
-              </li>
-              <li>
-                <a href="/terms#refunds" onClick={onNav('/terms#refunds')}>
-                  Cancellation &amp; refunds
-                </a>
-              </li>
-              <li>
-                <a href="/privacy" onClick={onNav('/privacy')}>
-                  Privacy policy
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
         <p className="store-foot-copy">
-          © {new Date().getFullYear()} {PUBLIC_BUSINESS.name} · {PUBLIC_BUSINESS.email} · Last updated{' '}
-          {PUBLIC_BUSINESS.lastUpdated}. {PUBLIC_BUSINESS.otpNote}
+          Contact:{' '}
+          <a href={`mailto:${PUBLIC_BUSINESS.email}`}>{PUBLIC_BUSINESS.email}</a>
         </p>
       </footer>
       <script

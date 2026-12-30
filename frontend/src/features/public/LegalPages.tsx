@@ -20,26 +20,26 @@ function LegalShell({
 }) {
   const { accessToken } = useAuth()
   const backToPractice = isAuthEnabled() && Boolean(accessToken)
-  const backHref = backToPractice ? '/practice' : '/'
-  const backLabel = backToPractice ? '← Practice' : '← Home'
 
   return (
     <PublicChrome active={active}>
       <article className="legal">
-        <p className="legal-back">
-          <a
-            href={backHref}
-            onClick={(ev) => {
-              ev.preventDefault()
-              navigate(backHref)
-            }}
-          >
-            {backLabel}
-          </a>
-        </p>
+        {backToPractice ? (
+          <p className="legal-back">
+            <a
+              href="/practice"
+              onClick={(ev) => {
+                ev.preventDefault()
+                navigate('/practice')
+              }}
+            >
+              ← Practice
+            </a>
+          </p>
+        ) : null}
         <h1>{title}</h1>
-        <p className="legal-updated">Effective and last updated: {updated}</p>
         {children}
+        <p className="legal-updated">Effective and last updated: {updated}</p>
       </article>
     </PublicChrome>
   )
@@ -163,11 +163,7 @@ export function TermsPage() {
       </p>
 
       <h2 id="eligibility">2. Who may use it</h2>
-      <ul>
-        <li>You need a mobile number you control to register.</li>
-        <li>You must be 18 or older to purchase Plus, Pro, or Premium.</li>
-        <li>One account per person. Keep your login details private.</li>
-      </ul>
+      <p>Anyone who wants to recite the Bhagavad Gita.</p>
 
       <h2 id="account">3. Your account</h2>
       <ul>
@@ -219,8 +215,9 @@ export function TermsPage() {
           appropriate.
         </li>
         <li>
-          For billing mistakes or duplicate charges, email {SUPPORT_EMAIL} with your registered
-          number and purchase date.
+          For billing mistakes or duplicate charges, email{' '}
+          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> with your registered number and
+          purchase date.
         </li>
       </ul>
 
@@ -258,8 +255,8 @@ export function TermsPage() {
 
       <h2 id="changes">12. Changes</h2>
       <p>
-        We may update these terms. The date at the top shows when they were last revised. Continued
-        use after an update means you accept the new terms for future use.
+        We may update these terms. The date at the bottom shows when they were last revised.
+        Continued use after an update means you accept the new terms for future use.
       </p>
 
       <h2 id="contact">13. Contact</h2>
