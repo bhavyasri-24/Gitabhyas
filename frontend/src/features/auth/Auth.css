@@ -248,6 +248,19 @@
   color: var(--muted);
 }
 
+.profile-plan-notice {
+  margin: 0;
+  width: 100%;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.profile-cancel-renewal {
+  width: 100%;
+  max-width: 18rem;
+}
+
 .profile-meta-row {
   display: flex;
   align-items: center;
@@ -341,10 +354,19 @@
   padding-top: 0.75rem;
   border-top: 1px solid var(--line);
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
 }
 
 .profile-logout {
   width: 100%;
+}
+
+.profile-footer .profile-cancel-renewal {
+  width: 100%;
+  max-width: none;
 }
 
 .auth-input--padded {

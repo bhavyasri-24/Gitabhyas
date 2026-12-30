@@ -31,6 +31,8 @@ type MeContextValue = {
   entitlements: Entitlements
   loading: boolean
   error: string | null
+  /** Apply a /api/me or PATCH /api/me/profile payload without another round trip. */
+  applyMe: (data: MeResponse) => void
   refetch: (options?: RefetchOptions) => Promise<void>
 }
 
@@ -55,6 +57,13 @@ export function MeProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(Boolean(authApi && accessToken && !loadMeSnapshot()))
   const [error, setError] = useState<string | null>(null)
   const hasLoadedRef = useRef(Boolean(loadMeSnapshot()))
+
+  const applyMe = useCallback((data: MeResponse) => {
+    setMe(data)
+    setEntitlements(entitlementsFromMe(data))
+    saveMeSnapshot(data)
+    hasLoadedRef.current = true
+  }, [])
 
   const refetch = useCallback(
     async (options?: RefetchOptions) => {
@@ -85,10 +94,7 @@ export function MeProvider({ children }: { children: ReactNode }) {
       setError(null)
       try {
         const data = await fetchMe(accessToken)
-        setMe(data)
-        setEntitlements(entitlementsFromMe(data))
-        saveMeSnapshot(data)
-        hasLoadedRef.current = true
+        applyMe(data)
       } catch (err) {
         if (!background) {
           setMe(null)
@@ -107,7 +113,7 @@ export function MeProvider({ children }: { children: ReactNode }) {
         setLoading(false)
       }
     },
-    [accessToken, authApi],
+    [accessToken, authApi, applyMe],
   )
 
   useEffect(() => {
@@ -115,7 +121,7 @@ export function MeProvider({ children }: { children: ReactNode }) {
   }, [refetch])
 
   return (
-    <MeContext.Provider value={{ me, entitlements, loading, error, refetch }}>
+    <MeContext.Provider value={{ me, entitlements, loading, error, applyMe, refetch }}>
       {children}
     </MeContext.Provider>
   )

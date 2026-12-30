@@ -1,3 +1,185 @@
+.plans-page {
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+.plans-lead {
+  margin: 0 0 1.1rem;
+  text-align: center;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.plans-intro {
+  margin: 0 0 1rem;
+  text-align: center;
+  width: 100%;
+}
+
+.plans-renewal-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+
+.plans-intro .plans-renewal-hint {
+  margin-top: 0.55rem;
+}
+
+.plans-current-line {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.55rem;
+}
+
+.plans-current-label {
+  font-size: 0.82rem;
+}
+
+.plans-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  width: 100%;
+}
+
+.plans-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.35rem 1.15rem;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line, rgba(42, 48, 24, 0.12));
+  box-shadow: var(--card-shadow, 0 2px 12px rgba(42, 48, 24, 0.06));
+}
+
+.plans-card--featured {
+  border-color: rgba(42, 48, 24, 0.28);
+  box-shadow:
+    var(--card-shadow, 0 2px 12px rgba(42, 48, 24, 0.06)),
+    0 6px 22px rgba(42, 48, 24, 0.08);
+}
+
+.plans-card-ribbon {
+  position: absolute;
+  top: -0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--gold, #f4be38);
+  color: var(--ink, #1a1c10);
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.plans-card-name {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.plans-card-price {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+}
+
+.plans-card-price-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink, #1a1c10);
+}
+
+.plans-card-price-period {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.plans-features {
+  margin: 0.2rem 0 0;
+  padding: 0 0 0 1.15rem;
+  list-style: disc;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--ink, #1a1c10);
+}
+
+.plans-features li {
+  margin: 0.12rem 0;
+  padding-left: 0.1rem;
+}
+
+.plans-features li::marker {
+  color: var(--olive-deep, #3d4a22);
+  font-size: 0.75rem;
+}
+
+.plans-card-action {
+  margin-top: 0.35rem;
+}
+
+.plans-card-action .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.plans-card-status {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  z-index: 1;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  max-width: 42%;
+  text-align: right;
+  line-height: 1.25;
+}
+
+.plans-card--current .plans-card-head {
+  padding-right: 4.75rem;
+}
+
+.plans-card-head {
+  margin: 0 0 0.1rem;
+}
+
+.plans-card-head .hint-kicker {
+  margin: 0;
+}
+
+.plans-included-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.plans-card--current {
+  border-color: rgba(244, 190, 56, 0.35);
+  box-shadow: 0 0 0 1px rgba(244, 190, 56, 0.12);
+}
+
 .billing-return-shell--with-header {
   flex: 1;
   display: flex;

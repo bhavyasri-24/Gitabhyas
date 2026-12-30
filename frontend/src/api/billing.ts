@@ -31,3 +31,26 @@ export async function fetchOrderStatus(accessToken: string, orderId: string) {
     accessToken,
   })
 }
+
+export type SubscriptionCancelResponse = {
+  plan_id: string
+  access_ends_at: string | null
+  cancel_at_period_end: boolean
+  canceled_at: string | null
+}
+
+export async function cancelSubscription(accessToken: string) {
+  return apiFetch<SubscriptionCancelResponse>('/api/billing/subscription/cancel', {
+    method: 'POST',
+    accessToken,
+    body: JSON.stringify({}),
+  })
+}
+
+export async function reactivateSubscriptionRenewal(accessToken: string) {
+  return apiFetch<SubscriptionCancelResponse>('/api/billing/subscription/reactivate', {
+    method: 'POST',
+    accessToken,
+    body: JSON.stringify({}),
+  })
+}

@@ -34,9 +34,18 @@ function shouldTrySessionRefresh(
 async function parseErrorResponse(res: Response): Promise<string> {
   let detail = res.statusText
   try {
-    const data = (await res.json()) as { detail?: string | { msg?: string }[] }
+    const data = (await res.json()) as {
+      detail?: string | { message?: string; code?: string } | { msg?: string }[]
+    }
     if (typeof data.detail === 'string') detail = data.detail
-    else if (Array.isArray(data.detail) && data.detail[0]?.msg) detail = data.detail[0].msg
+    else if (
+      typeof data.detail === 'object' &&
+      data.detail !== null &&
+      !Array.isArray(data.detail) &&
+      typeof data.detail.message === 'string'
+    ) {
+      detail = data.detail.message
+    } else if (Array.isArray(data.detail) && data.detail[0]?.msg) detail = data.detail[0].msg
   } catch {
     /* ignore */
   }

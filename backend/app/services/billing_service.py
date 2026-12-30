@@ -20,6 +20,7 @@ from app.repositories.payment_repo import (
     STATUS_PENDING,
     STATUS_SUCCEEDED,
 )
+from app.db.models.subscription import Subscription
 from app.repositories import subscription_repo
 from app.repositories.subscription_repo import FREE_PLAN_ID, upgrade_active_subscription
 from app.services import trial_service
@@ -27,6 +28,7 @@ from app.services import trial_service
 logger = logging.getLogger("gitabhyas.billing")
 
 PAID_PLAN_IDS: frozenset[str] = frozenset({"PLUS", "PRO", "PREMIUM"})
+PLAN_TIER: dict[str, int] = {"PLUS": 1, "PRO": 2, "PREMIUM": 3}
 
 
 def _paid_at_from_cf(cf_status: cashfree_adapter.CashfreeOrderStatus) -> datetime:
@@ -63,6 +65,21 @@ def _extract_order_and_payment(event: dict[str, Any]) -> tuple[str | None, str |
     )
 
 
+def _active_paid_subscription(
+    db: Session,
+    user_id: uuid.UUID,
+    *,
+    now: datetime | None = None,
+) -> Subscription | None:
+    at = now or datetime.now(UTC)
+    sub = subscription_repo.get_active_for_user(db, user_id)
+    if sub is None or sub.plan_id == FREE_PLAN_ID:
+        return None
+    if subscription_repo.paid_period_active(sub, now=at):
+        return sub
+    return None
+
+
 def _user_has_active_paid_plan(
     db: Session,
     user_id: uuid.UUID,
@@ -70,15 +87,8 @@ def _user_has_active_paid_plan(
     *,
     now: datetime | None = None,
 ) -> bool:
-    from app.repositories import subscription_repo
-
-    sub = subscription_repo.get_active_for_user(db, user_id)
-    if sub is None or sub.plan_id != plan_id or sub.plan_id == FREE_PLAN_ID:
-        return False
-    at = now or datetime.now(UTC)
-    if sub.current_period_end is None:
-        return True
-    return sub.current_period_end > at
+    sub = _active_paid_subscription(db, user_id, now=now)
+    return sub is not None and sub.plan_id == plan_id
 
 
 def create_checkout(
@@ -110,12 +120,24 @@ def create_checkout(
         raise BillingRateLimitedError(msg or "Rate limited.")
 
     now = datetime.now(UTC)
-    if _user_has_active_paid_plan(db, user_id, plan_id, now=now):
-        raise BillingError(
-            "You already have this plan active.",
-            code="plan_already_active",
-            status_code=409,
-        )
+    active = _active_paid_subscription(db, user_id, now=now)
+    if active is not None:
+        current = active.plan_id
+        if plan_id == current:
+            raise BillingError(
+                "You already have this plan active through your current billing period.",
+                code="plan_already_active",
+                status_code=409,
+            )
+        current_tier = PLAN_TIER.get(current, 0)
+        target_tier = PLAN_TIER.get(plan_id, 0)
+        if target_tier <= current_tier:
+            raise BillingError(
+                "Your current plan already includes these features. Choose a higher plan to upgrade, "
+                "or cancel renewal in Profile if you want to stop after this period.",
+                code="plan_downgrade_not_allowed",
+                status_code=409,
+            )
 
     order_id = f"gb_{user_id.hex[:8]}_{uuid.uuid4().hex[:12]}"
     meta = {
@@ -354,6 +376,38 @@ def get_order_status(
         "plan_id": payment.plan_id,
         "amount_inr": payment.amount_inr,
         "paid_at": payment.paid_at.isoformat() if payment.paid_at else None,
+    }
+
+
+def reactivate_subscription_renewal(
+    db: Session,
+    *,
+    user_id: uuid.UUID,
+) -> dict[str, Any]:
+    """Turn monthly renewal back on without a new payment (undo cancel at period end)."""
+    now = datetime.now(UTC)
+    sub = _active_paid_subscription(db, user_id, now=now)
+    if sub is None:
+        raise BillingError(
+            "No paid subscription to renew.",
+            code="no_paid_subscription",
+            status_code=404,
+        )
+    if not sub.cancel_at_period_end:
+        raise BillingError(
+            "Your plan is already set to renew.",
+            code="renewal_already_active",
+            status_code=409,
+        )
+    sub.cancel_at_period_end = False
+    sub.canceled_at = None
+    db.flush()
+    db.commit()
+    return {
+        "plan_id": sub.plan_id,
+        "access_ends_at": sub.current_period_end,
+        "cancel_at_period_end": sub.cancel_at_period_end,
+        "canceled_at": sub.canceled_at,
     }
 
 

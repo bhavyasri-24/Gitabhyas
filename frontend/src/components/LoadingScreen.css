@@ -75,16 +75,15 @@
 .loading-overlay {
   position: absolute;
   inset: 0;
-  z-index: 12;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 254, 248, 0.78);
-  backdrop-filter: blur(5px);
+  background: rgba(255, 254, 248, 0.82);
+  backdrop-filter: blur(6px);
   border-radius: inherit;
 }
 
-.loading-overlay--fixed {
-  position: fixed;
+.drill-shell--loadable > .loading-overlay {
   border-radius: 0;
 }
